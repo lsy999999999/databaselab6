@@ -1,0 +1,47 @@
+[
+  {
+    "case": "supplier_duplicates_and_names",
+    "candidate": "supplier_counts",
+    "passed": true
+  },
+  {
+    "case": "supplier_duplicates_and_names",
+    "candidate": "lateral_stats",
+    "passed": true
+  },
+  {
+    "case": "supplier_duplicates_and_names",
+    "candidate": "key_counts_join",
+    "passed": true
+  },
+  {
+    "case": "no_saudi",
+    "candidate": "supplier_counts",
+    "passed": true
+  },
+  {
+    "case": "no_saudi",
+    "candidate": "lateral_stats",
+    "passed": true
+  },
+  {
+    "case": "no_saudi",
+    "candidate": "key_counts_join",
+    "passed": true
+  },
+  {
+    "case": "all_unfinished",
+    "candidate": "supplier_counts",
+    "passed": true
+  },
+  {
+    "case": "all_unfinished",
+    "candidate": "lateral_stats",
+    "passed": true
+  },
+  {
+    "case": "all_unfinished",
+    "candidate": "key_counts_join",
+    "passed": true
+  }
+]

@@ -1,0 +1,55 @@
+URL https://wiki.postgresql.org/wiki/TPC-H
+TPC-H - PostgreSQL wiki
+[LINK https://wiki.postgresql.org/wiki/WikiEditing] Want to edit, but don't see an edit button when logged in?  Click here.
+TPC-H
+From PostgreSQL wiki
+[LINK #column-one] Jump to navigation [LINK #searchInput] Jump to search
+The  [LINK http://www.tpc.org/tpch/] TPC-H Benchmark is a popular one for comparing database vendors.  It's possible to run the TPC-H data set on PostgreSQL without having a formal testing kit, as demonstrated by the  [LINK /wiki/DBT-3] DBT-3 project's work to provide a full kit.  Commercial database vendors are famously so focused on this benchmark they will "game" TPC-H runs--add optimizations specifically aimed at it--to make absolutely sure they do well.
+PostgreSQL is still missing some features needed to seriously compete on this benchmark.  The parallel query features added in PostgreSQL 9.6 and later helped pull down run times for several queries, see EDB's  [LINK https://wiki.postgresql.org/images/9/92/Parallel-query-in-postgresql.pdf] Parallel Query in PostgreSQL and  [LINK https://www.2ndquadrant.com/en/blog/tpc-h-performance-since-postgresql-8-3/] TPC-H performance 8.3-13.
+Columnar storage with compression is a well known way to accelerate the TPC-H queries.  As covered below, Greenplum's PostgreSQL fork claimed some improved results against PG 8.4.  Crunchy claims large improvements over PG 16 with their commercial columnar  [LINK https://www.crunchydata.com/blog/running-tcp-h-queries-on-iceberg-tables-from-postgresql] Iceberg based extensions.
+Early reference notes about the benchmark:
+[LINK http://dsl.serc.iisc.ernet.in/projects/PICASSO/picasso_download/doc/Installation/tpch.htm] TPC-H data generation and loading
+[LINK https://web.archive.org/web/20110406233644/http://monetdb.cwi.nl/SQL/Benchmark/TPCH/] TPC-H Performance Study using an old version of PostgreSQL
+[LINK http://archives.postgresql.org/pgsql-hackers/2010-01/msg01867.php] Discussion of limitations started by the above
+[LINK http://m.tholis.webnode.com/news/tpc-h-fun-with-greenplum-single-node-edition-/] TPC-H fun with Greenplum (single node edition) - leads into the below and discusses what's needed to do well on TPC-H
+[LINK https://web.archive.org/web/20100212084437/http://community.greenplum.com/showthread.php?t=113] GP SNE versus Postgres 8.4.2 - 22 Query Benchmark Results (similar to TPC-H queries, tweaked to run better)
+[LINK http://www.slideshare.net/jkshah/postgresql-and-benchmarks] PostgreSQL and Benchmarks TPC-H, TPC-E, and EAStress 2004 review (2008)
+Retrieved from " [LINK https://wiki.postgresql.org/index.php?title=TPC-H&oldid=39638] https://wiki.postgresql.org/index.php?title=TPC-H&oldid=39638"
+[LINK /wiki/Special:Categories] Category:
+[LINK /wiki/Category:Benchmarking] Benchmarking
+Navigation menu
+Page actions
+[LINK /wiki/TPC-H] Page
+[LINK /index.php?title=Talk:TPC-H&action=edit&redlink=1] Discussion
+[LINK /wiki/TPC-H] Read
+[LINK /index.php?title=TPC-H&action=edit] View source
+[LINK /index.php?title=TPC-H&action=history] History
+Page actions
+[LINK /wiki/TPC-H] Page
+[LINK /index.php?title=Talk:TPC-H&action=edit&redlink=1] Discussion
+[LINK #p-cactions] More
+[LINK #p-tb] Tools
+Personal tools
+[LINK /index.php?title=Special:UserLogin&returnto=TPC-H] Log in
+[LINK /wiki/Main_Page]
+Navigation
+[LINK /wiki/Main_Page] Main Page
+[LINK /wiki/Special:Random] Random page
+[LINK /wiki/Special:RecentChanges] Recent changes
+[LINK https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Contents] Help
+Search
+Tools
+[LINK /wiki/Special:WhatLinksHere/TPC-H] What links here
+[LINK /wiki/Special:RecentChangesLinked/TPC-H] Related changes
+[LINK /wiki/Special:SpecialPages] Special pages
+[LINK javascript:print();] Printable version
+[LINK /index.php?title=TPC-H&oldid=39638] Permanent link
+[LINK /index.php?title=TPC-H&action=info] Page information
+[LINK #sidebar]
+[LINK #p-personal]
+[LINK #globalWrapper]
+[LINK https://www.mediawiki.org/]
+This page was last edited on 18 July 2024, at 19:31.
+[LINK /wiki/PostgreSQL_wiki:Privacy_policy] Privacy policy
+[LINK /wiki/PostgreSQL_wiki:About] About PostgreSQL wiki
+[LINK /wiki/PostgreSQL_wiki:General_disclaimer] Disclaimers

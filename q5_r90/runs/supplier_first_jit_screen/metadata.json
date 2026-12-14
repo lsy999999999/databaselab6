@@ -1,0 +1,25 @@
+{
+  "case": "supplier_first_jit_screen",
+  "started_at": "2026-12-08T23:52:32.856161+08:00",
+  "settings": {},
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 21322.97,
+      "planning_ms": 20.551,
+      "wall_seconds": 21.41442137490958,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 3787.256,
+      "planning_ms": 2.007,
+      "wall_seconds": 3.8726107086986303,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3787.256,
+  "completed_at": "2026-12-08T23:52:58.329711+08:00"
+}

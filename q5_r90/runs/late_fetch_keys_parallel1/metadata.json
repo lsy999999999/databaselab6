@@ -1,0 +1,41 @@
+{
+  "case": "late_fetch_keys_parallel1",
+  "started_at": "2026-12-08T22:24:08.629398+08:00",
+  "settings": {
+    "max_parallel_workers_per_gather": "1"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 3106.808,
+      "planning_ms": 7.152,
+      "wall_seconds": 3.195620207116008,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 2695.09,
+      "planning_ms": 3.256,
+      "wall_seconds": 2.796911833807826,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 3023.767,
+      "planning_ms": 2.875,
+      "wall_seconds": 3.14407308306545,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 3363.952,
+      "planning_ms": 2.902,
+      "wall_seconds": 3.4989827079698443,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3023.767,
+  "completed_at": "2026-12-08T22:24:21.366961+08:00"
+}

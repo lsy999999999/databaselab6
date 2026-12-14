@@ -1,0 +1,88 @@
+{
+  "correlation": [
+    {
+      "tablename": "orders",
+      "attname": "o_orderkey",
+      "correlation": 1
+    },
+    {
+      "tablename": "orders",
+      "attname": "o_orderdate",
+      "correlation": -0.004727502
+    },
+    {
+      "tablename": "lineitem",
+      "attname": "l_orderkey",
+      "correlation": 1
+    },
+    {
+      "tablename": "lineitem",
+      "attname": "l_suppkey",
+      "correlation": -0.010940582
+    }
+  ],
+  "sizes": [
+    {
+      "relname": "supplier",
+      "bytes": 18546688
+    },
+    {
+      "relname": "customer",
+      "bytes": 294780928
+    },
+    {
+      "relname": "orders",
+      "bytes": 2140340224
+    },
+    {
+      "relname": "lineitem",
+      "bytes": 9217179648
+    },
+    {
+      "relname": "lineitem_pkey",
+      "bytes": 1347420160
+    },
+    {
+      "relname": "idx_2024201568_q5_order_supplier",
+      "bytes": 1347420160
+    },
+    {
+      "relname": "idx_2024201568_q5_customer_nation",
+      "bytes": 33718272
+    },
+    {
+      "relname": "idx_2024201568_q5_orders_1994",
+      "bytes": 51142656
+    }
+  ],
+  "stats": [
+    {
+      "relname": "customer",
+      "heap_blks_read": 1006155,
+      "heap_blks_hit": 19685,
+      "idx_blks_read": 209034,
+      "idx_blks_hit": 159507
+    },
+    {
+      "relname": "lineitem",
+      "heap_blks_read": 49398947,
+      "heap_blks_hit": 12213900,
+      "idx_blks_read": 10796556,
+      "idx_blks_hit": 135637959
+    },
+    {
+      "relname": "orders",
+      "heap_blks_read": 3918470,
+      "heap_blks_hit": 9049740,
+      "idx_blks_read": 1269685,
+      "idx_blks_hit": 33488
+    },
+    {
+      "relname": "supplier",
+      "heap_blks_read": 540117,
+      "heap_blks_hit": 1144546,
+      "idx_blks_read": 1628,
+      "idx_blks_hit": 2162269
+    }
+  ]
+}

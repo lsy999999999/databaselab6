@@ -1,0 +1,38 @@
+{
+  "query_id": "tpch_q5",
+  "official_score": 90.16,
+  "target_score": 90,
+  "target_reached": true,
+  "status": "round4_complete_target_reached",
+  "task_id": "judge_Wa7A1WFMwrO3ph_t",
+  "completed_at": "2026-12-09T04:10:12.132967+00:00",
+  "timing": {
+    "amortized_setup_seconds": 0.518130125,
+    "baseline_seconds": 73.403864,
+    "effective_seconds": 2.102632125,
+    "effective_speedup": 34.91046442563033,
+    "index_build_seconds": 103.626025,
+    "measured_runs_ms": [
+      1738.731,
+      1601.643,
+      1583.874,
+      1584.502,
+      1580.814
+    ],
+    "raw_speedup": 46.32614158896612,
+    "setup_amortization_runs": 200,
+    "setup_seconds": 103.626025,
+    "speedup": 46.32614158896612,
+    "statistics_build_seconds": 0.0,
+    "tuned_seconds": 1.584502,
+    "warmup_ms": 11855.456
+  },
+  "files": {
+    "sql": "round3/double_initarray.sql",
+    "config": "round4/cache128_build256_worker1.conf",
+    "manifest": "r4_cache128_build256_worker1_manifest.yaml",
+    "official_receipt": "official_result_16_raw.json",
+    "equivalence": "r4_cache128_build256_worker1_equivalence.json"
+  },
+  "local_state": "Fourth-round final snapshot90.16 verified. User subsequently authorized direct64/32MiB comparisons in round5."
+}

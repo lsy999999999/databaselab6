@@ -1,0 +1,5 @@
+[
+  "CREATE INDEX idx_2024201568_q5_customer_nation ON customer (c_nationkey, c_custkey)",
+  "CREATE INDEX idx_2024201568_q5_order_supplier ON lineitem (l_orderkey, l_suppkey)",
+  "CREATE INDEX idx_2024201568_q5_orders_1994 ON orders (o_orderkey) INCLUDE (o_custkey) WHERE ((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))"
+]

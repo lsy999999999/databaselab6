@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "default_statistics_target": "100",
+    "effective_cache_size": "3GB",
+    "jit": "off",
+    "maintenance_work_mem": "512MB",
+    "max_parallel_workers_per_gather": "0",
+    "random_page_cost": "1.1",
+    "shared_buffers": "1GB",
+    "work_mem": "32MB"
+  },
+  "indexes": [
+    "CREATE INDEX idx_2024201568_q17_part_filter ON public.part USING btree (p_partkey) WHERE ((p_brand = 'Brand#23'::bpchar) AND (p_container = 'MED BOX'::bpchar))"
+  ],
+  "lineitem_orderkey_n_distinct": 420091
+}

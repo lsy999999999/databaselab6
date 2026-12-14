@@ -1,0 +1,171 @@
+{
+  "cases": [
+    {
+      "case": "baseline",
+      "first_ms": 65235.986,
+      "warm_ms": [
+        69447.985,
+        48371.856,
+        38388.556
+      ],
+      "warm_median_ms": 48371.856,
+      "local_speedup": 1.0
+    },
+    {
+      "case": "parameters_only",
+      "first_ms": 26554.771,
+      "warm_ms": [
+        58656.044,
+        30772.353,
+        27174.188
+      ],
+      "warm_median_ms": 30772.353,
+      "local_speedup": 1.571925812757965
+    },
+    {
+      "case": "sql_only",
+      "first_ms": 47747.07,
+      "warm_ms": [
+        53294.841,
+        28159.716,
+        63360.196
+      ],
+      "warm_median_ms": 53294.841,
+      "local_speedup": 0.9076273630312547
+    },
+    {
+      "case": "indexes_only",
+      "first_ms": 29038.53,
+      "warm_ms": [
+        15529.622,
+        19855.907,
+        13137.588
+      ],
+      "warm_median_ms": 15529.622,
+      "local_speedup": 3.1148121956864117
+    },
+    {
+      "case": "combined_lookup",
+      "first_ms": 9781.928,
+      "warm_ms": [
+        5768.126,
+        6020.215,
+        7495.43
+      ],
+      "warm_median_ms": 6020.215,
+      "local_speedup": 8.034905065682869
+    },
+    {
+      "case": "combined_statistics",
+      "first_ms": 5793.333,
+      "warm_ms": [
+        3787.287,
+        4814.054,
+        5495.839
+      ],
+      "warm_median_ms": 4814.054,
+      "local_speedup": 10.048050146508535
+    },
+    {
+      "case": "final_buffers_candidate",
+      "first_ms": 4446.643,
+      "warm_ms": [
+        2786.311,
+        2829.142,
+        3469.521
+      ],
+      "warm_median_ms": 2829.142,
+      "local_speedup": 17.097712309951216
+    },
+    {
+      "case": "final_with_statistics",
+      "first_ms": 9901.597,
+      "warm_ms": [
+        4799.6,
+        5950.842,
+        3644.472
+      ],
+      "warm_median_ms": 4799.6,
+      "local_speedup": 10.07830985915493
+    }
+  ],
+  "original_sql_sha256": "e347dd66db16a8acb4813f4230e959c850151b9c2f1ce9814371d09de30cd0ba",
+  "final_sql_sha256": "e347dd66db16a8acb4813f4230e959c850151b9c2f1ce9814371d09de30cd0ba",
+  "final_indexes": [
+    {
+      "table_name": "customer",
+      "index_name": "idx_2024201568_q5_customer_nation",
+      "access_method": "btree",
+      "is_unique": false,
+      "is_primary": false,
+      "is_valid": true,
+      "indexdef": "CREATE INDEX idx_2024201568_q5_customer_nation ON public.customer USING btree (c_nationkey, c_custkey)",
+      "size": "32 MB",
+      "columns": "c_nationkey, c_custkey"
+    },
+    {
+      "table_name": "lineitem",
+      "index_name": "idx_2024201568_q5_lineitem_cover",
+      "access_method": "btree",
+      "is_unique": false,
+      "is_primary": false,
+      "is_valid": true,
+      "indexdef": "CREATE INDEX idx_2024201568_q5_lineitem_cover ON public.lineitem USING btree (l_orderkey) INCLUDE (l_suppkey, l_extendedprice, l_discount)",
+      "size": "2319 MB",
+      "columns": "l_orderkey, l_suppkey, l_extendedprice, l_discount"
+    },
+    {
+      "table_name": "orders",
+      "index_name": "idx_2024201568_q5_orders_1994",
+      "access_method": "btree",
+      "is_unique": false,
+      "is_primary": false,
+      "is_valid": true,
+      "indexdef": "CREATE INDEX idx_2024201568_q5_orders_1994 ON public.orders USING btree (o_orderkey) INCLUDE (o_custkey) WHERE ((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))",
+      "size": "49 MB",
+      "columns": "o_orderkey, o_custkey"
+    }
+  ],
+  "official_result_status": "Completed: official score 78.48, above the 60-point full-mark threshold.",
+  "measurement_note": "One first execution and three subsequent executions per case. Runs were sequential. Host load and cache state varied; local ratios are descriptive, not official scores. Parameter-only and index-only cases predate the statistics refresh. The final stage adds the customer index and 1GB shared_buffers together; their individual effects were not isolated. The final statistics-enabled version was separately measured at 4.7996s median; earlier 2.829142s is retained as an earlier candidate, not substituted for the latest local measurement.",
+  "build_timing_note": "The orders index client wall time was 10.18s; the lineitem index request exceeded the initial 40s client timeout, subsequently finished valid, and was not rebuilt. Its exact local build duration is unavailable. Use the corrected official judge result for exact index/statistics amortization.",
+  "final_official_result": {
+    "status": "passed",
+    "query_id": "tpch_q5",
+    "submission_id": "sub_2024201568_tpch_q5_8de033ea",
+    "task_id": "judge__cTlg2dm1mHV6VM1",
+    "node_id": "judge-class2",
+    "official_score": 78.48,
+    "historical_best_score": 78.48,
+    "full_mark_threshold": 60,
+    "correctness_passed": true,
+    "timing": {
+      "amortized_setup_seconds": 0.8419533700000001,
+      "baseline_seconds": 73.403864,
+      "effective_seconds": 2.87785737,
+      "effective_speedup": 25.506428763702072,
+      "index_build_seconds": 134.78899,
+      "measured_runs_ms": [
+        2117.591,
+        2046.12,
+        2035.904,
+        1996.434,
+        2006.314
+      ],
+      "raw_speedup": 36.05467841312753,
+      "setup_amortization_runs": 200,
+      "setup_seconds": 168.39067400000002,
+      "speedup": 36.05467841312753,
+      "statistics_build_seconds": 33.601684,
+      "tuned_seconds": 2.035904,
+      "warmup_ms": 12937.994
+    },
+    "submitted_manifest": "final_manifest.yaml",
+    "sql": "final.sql",
+    "indexes": "final_indexes.sql",
+    "config": "final.conf",
+    "statistics": "final_statistics.sql",
+    "completed_at": "2026-12-08T12:15:04.556185+00:00",
+    "comparison_note": "Earlier official submissions ran on judge-class3; the successful final submission ran on judge-class2. Differences between submissions do not isolate a single optimization effect."
+  }
+}

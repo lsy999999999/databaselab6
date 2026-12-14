@@ -1,0 +1,18 @@
+[
+  "https://linkedin.com/in/thomaskejser",
+  "https://patreon.com/databasedoctor/membership",
+  "/",
+  "/posts",
+  "/about",
+  "/posts/tpch-q09",
+  "https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.database-doctor.com%2Fposts%2Ftpch-q09&t=TPC-H%20Query%209%20-%20Composite%20Key%20Joins%20and%20Pre-aggregation",
+  "https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.database-doctor.com%2Fposts%2Ftpch-q09&title=TPC-H%20Query%209%20-%20Composite%20Key%20Joins%20and%20Pre-aggregation&summary=%3Cp%3EToday%26%2339%3Bs%20query%20will%20give%20us%20a%20new%20insight%20about%20about%20query%20optimisers%20%E2%80%94%20because%20one%20of%20the%20joins%3Cbr%3Econtains%20a%20little%20extra%20surprise%3A%20Composite%20key%20joins.%20%0AWe%20will%20also%20learn%20about%20a%20new%2C%20strong%20optimisation%20that%20we%20haven%26%2339%3Bt%20seen%20before%3A%20Aggregating%20before%20joining.%3C%2Fp%3E%0A%3Cp%3EThis%20is%20the%20first%20time%20we%20encounter%20some%20series%20work%20on%20%3Ccode%3Epartsupp%3C%2Fcode%3E%20and%20its%20strange%20relationship%20to%20%3Ccode%3Elineitem%3C%2Fcode%3E%3C%2Fp%3E%0A%3Cp%3ELet%20us%20proceed%20in%20the%20familiar%20way.%3C%2Fp%3E%0A}",
+  "https://twitter.com/intent/tweet?text=TPC-H%20Query%209%20-%20Composite%20Key%20Joins%20and%20Pre-aggregation&url=https%3A%2F%2Fwww.database-doctor.com%2Fposts%2Ftpch-q09",
+  "https://www.reddit.com/submit?url=https%3A%2F%2Fwww.database-doctor.com%2Fposts%2Ftpch-q09&title=TPC-H%20Query%209%20-%20Composite%20Key%20Joins%20and%20Pre-aggregation",
+  "/tags/query-planning",
+  "/tags/tpch",
+  "/tags/aggregate",
+  "https://commitfest.postgresql.org/patch/1685/",
+  "https://www.postgresql.org/message-id/CAKJS1f9kw95K2pnCKAoPmNw%3D%3D7fgjSjC-82cy1RB%2B-x-Jz0QHA%40mail.gmail.com",
+  "tpch-q10"
+]

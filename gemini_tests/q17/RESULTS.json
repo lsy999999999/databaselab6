@@ -1,0 +1,86 @@
+[
+  {
+    "round": "1",
+    "candidate": {
+      "name": "gem_q17_wide_window",
+      "sql": "lateral_sum.sql",
+      "config": "wide768.conf",
+      "catalog": "gem_q17_wide_window_catalog.json"
+    },
+    "task_id": "judge_U8YvDznsQqnAdC6N",
+    "status": "succeeded",
+    "result": {
+      "best_updated": true,
+      "historical_best_score": 93.79,
+      "message": "TPCH_Q17 官方评测完成（节点 judge-class2）：5 次热启动中位数 0.076s，候选得分 93.79。 已刷新历史最佳！",
+      "node_id": "judge-class2",
+      "ok": true,
+      "query_id": "tpch_q17",
+      "query_score": 93.79,
+      "status": "accepted",
+      "timing": {
+        "amortized_setup_seconds": 0.004303455,
+        "baseline_seconds": 50.744620000000005,
+        "effective_seconds": 0.080346455,
+        "effective_speedup": 631.5726064080861,
+        "index_build_seconds": 0.860691,
+        "measured_runs_ms": [
+          83.728,
+          78.093,
+          76.043,
+          75.555,
+          75.216
+        ],
+        "raw_speedup": 667.3148087266416,
+        "setup_amortization_runs": 200,
+        "setup_seconds": 0.860691,
+        "speedup": 667.3148087266416,
+        "statistics_build_seconds": 0.0,
+        "tuned_seconds": 0.076043,
+        "warmup_ms": 13506.708
+      }
+    }
+  },
+  {
+    "round": "2",
+    "candidate": {
+      "name": "gem_q17_wide_array",
+      "sql": "array_sum.sql",
+      "config": "wide768.conf",
+      "catalog": "gem_q17_wide_array_catalog.json"
+    },
+    "task_id": "judge_TEcgmNhY9y2zyYbQ",
+    "status": "succeeded",
+    "result": {
+      "best_updated": false,
+      "historical_best_score": 93.79,
+      "message": "TPCH_Q17 官方评测完成（节点 judge-class2）：5 次热启动中位数 0.077s，候选得分 93.59。 未超过历史最佳 93.79。",
+      "node_id": "judge-class2",
+      "ok": true,
+      "query_id": "tpch_q17",
+      "query_score": 93.59,
+      "status": "accepted_not_best",
+      "timing": {
+        "amortized_setup_seconds": 0.00432104,
+        "baseline_seconds": 50.744620000000005,
+        "effective_seconds": 0.08106204,
+        "effective_speedup": 625.9973225445598,
+        "index_build_seconds": 0.864208,
+        "measured_runs_ms": [
+          83.327,
+          77.647,
+          76.741,
+          76.421,
+          76.212
+        ],
+        "raw_speedup": 661.2452274533822,
+        "setup_amortization_runs": 200,
+        "setup_seconds": 0.864208,
+        "speedup": 661.2452274533822,
+        "statistics_build_seconds": 0.0,
+        "tuned_seconds": 0.076741,
+        "warmup_ms": 14301.743
+      }
+    }
+  }
+]

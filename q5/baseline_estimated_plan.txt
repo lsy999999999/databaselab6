@@ -1,0 +1,59 @@
+                                                                                                                                                                                                QUERY PLAN                                                                                                                                                                                                
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=3011112.27..3011112.33 rows=25 width=58)
+   Output: nation.n_name, (sum((lineitem.l_extendedprice * ('1'::numeric - lineitem.l_discount))))
+   Sort Key: (sum((lineitem.l_extendedprice * ('1'::numeric - lineitem.l_discount)))) DESC
+   ->  GroupAggregate  (cost=3010197.03..3011111.69 rows=25 width=58)
+         Output: nation.n_name, sum((lineitem.l_extendedprice * ('1'::numeric - lineitem.l_discount)))
+         Group Key: nation.n_name
+         ->  Sort  (cost=3010197.03..3010379.90 rows=73148 width=38)
+               Output: nation.n_name, lineitem.l_extendedprice, lineitem.l_discount
+               Sort Key: nation.n_name
+               ->  Hash Join  (cost=607290.56..3002285.20 rows=73148 width=38)
+                     Output: nation.n_name, lineitem.l_extendedprice, lineitem.l_discount
+                     Inner Unique: true
+                     Hash Cond: ((orders.o_custkey = customer.c_custkey) AND (supplier.s_nationkey = customer.c_nationkey))
+                     ->  Hash Join  (cost=527950.56..2871757.23 rows=1829138 width=50)
+                           Output: orders.o_custkey, lineitem.l_extendedprice, lineitem.l_discount, supplier.s_nationkey, nation.n_name, nation.n_nationkey
+                           Inner Unique: true
+                           Hash Cond: (lineitem.l_orderkey = orders.o_orderkey)
+                           ->  Hash Join  (cost=4091.51..2073748.85 rows=11969264 width=50)
+                                 Output: lineitem.l_extendedprice, lineitem.l_discount, lineitem.l_orderkey, supplier.s_nationkey, nation.n_name, nation.n_nationkey
+                                 Hash Cond: (lineitem.l_suppkey = supplier.s_suppkey)
+                                 ->  Seq Scan on public.lineitem  (cost=0.00..1725013.60 rows=59986960 width=20)
+                                       Output: lineitem.l_orderkey, lineitem.l_partkey, lineitem.l_suppkey, lineitem.l_linenumber, lineitem.l_quantity, lineitem.l_extendedprice, lineitem.l_discount, lineitem.l_tax, lineitem.l_returnflag, lineitem.l_linestatus, lineitem.l_shipdate, lineitem.l_commitdate, lineitem.l_receiptdate, lineitem.l_shipinstruct, lineitem.l_shipmode, lineitem.l_comment
+                                 ->  Hash  (cost=3841.51..3841.51 rows=20000 width=38)
+                                       Output: supplier.s_suppkey, supplier.s_nationkey, nation.n_name, nation.n_nationkey
+                                       ->  Hash Join  (cost=2.51..3841.51 rows=20000 width=38)
+                                             Output: supplier.s_suppkey, supplier.s_nationkey, nation.n_name, nation.n_nationkey
+                                             Hash Cond: (supplier.s_nationkey = nation.n_nationkey)
+                                             ->  Seq Scan on public.supplier  (cost=0.00..3264.00 rows=100000 width=8)
+                                                   Output: supplier.s_suppkey, supplier.s_name, supplier.s_address, supplier.s_nationkey, supplier.s_phone, supplier.s_acctbal, supplier.s_comment
+                                             ->  Hash  (cost=2.45..2.45 rows=5 width=30)
+                                                   Output: nation.n_name, nation.n_nationkey
+                                                   ->  Hash Join  (cost=1.07..2.45 rows=5 width=30)
+                                                         Output: nation.n_name, nation.n_nationkey
+                                                         Inner Unique: true
+                                                         Hash Cond: (nation.n_regionkey = region.r_regionkey)
+                                                         ->  Seq Scan on public.nation  (cost=0.00..1.25 rows=25 width=34)
+                                                               Output: nation.n_nationkey, nation.n_name, nation.n_regionkey, nation.n_comment
+                                                         ->  Hash  (cost=1.06..1.06 rows=1 width=4)
+                                                               Output: region.r_regionkey
+                                                               ->  Seq Scan on public.region  (cost=0.00..1.06 rows=1 width=4)
+                                                                     Output: region.r_regionkey
+                                                                     Filter: (region.r_name = 'ASIA'::bpchar)
+                           ->  Hash  (cost=486253.71..486253.71 rows=2292107 width=8)
+                                 Output: orders.o_custkey, orders.o_orderkey
+                                 ->  Seq Scan on public.orders  (cost=0.00..486253.71 rows=2292107 width=8)
+                                       Output: orders.o_custkey, orders.o_orderkey
+                                       Filter: ((orders.o_orderdate >= '1994-01-01'::date) AND (orders.o_orderdate < '1995-01-01 00:00:00'::timestamp without time zone))
+                     ->  Hash  (cost=50982.80..50982.80 rows=1499880 width=8)
+                           Output: customer.c_custkey, customer.c_nationkey
+                           ->  Seq Scan on public.customer  (cost=0.00..50982.80 rows=1499880 width=8)
+                                 Output: customer.c_custkey, customer.c_nationkey
+ Settings: effective_cache_size = '512MB', max_parallel_workers = '2', max_parallel_workers_per_gather = '0'
+ JIT:
+   Functions: 54
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+(55 rows)
+

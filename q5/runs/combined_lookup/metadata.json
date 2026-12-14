@@ -1,0 +1,45 @@
+{
+  "case": "combined_lookup",
+  "started_at": "2026-12-08T19:50:39.886438+08:00",
+  "settings": {
+    "work_mem": "64MB",
+    "effective_cache_size": "3GB",
+    "max_parallel_workers_per_gather": "2",
+    "jit": "off",
+    "random_page_cost": "1.1"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 9781.928,
+      "planning_ms": 9.687,
+      "wall_seconds": 9.957015542313457,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 5768.126,
+      "planning_ms": 7.085,
+      "wall_seconds": 5.91082604136318,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 6020.215,
+      "planning_ms": 12.152,
+      "wall_seconds": 6.200692499987781,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 7495.43,
+      "planning_ms": 10.527,
+      "wall_seconds": 7.7436502911150455,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 6020.215,
+  "completed_at": "2026-12-08T19:51:09.724520+08:00"
+}

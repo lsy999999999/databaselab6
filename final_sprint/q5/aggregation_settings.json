@@ -1,0 +1,1 @@
+{ "enable_hashagg" : "on", "enable_incremental_sort" : "on", "enable_parallel_hash" : "on", "enable_sort" : "on", "hash_mem_multiplier" : "2", "work_mem" : "64MB" }

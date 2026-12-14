@@ -1,0 +1,46 @@
+{
+  "q21": {
+    "best_score": 98.22,
+    "attempts": [
+      {
+        "round": "1",
+        "task_id": "judge_K5rHhyOs-LsU4MMN",
+        "score": 85.37,
+        "correct": true,
+        "accepted_text_matches_saved": true
+      },
+      {
+        "round": "2",
+        "task_id": "judge_XvEOZJ4wPUG99I4-",
+        "score": 85.96,
+        "correct": true,
+        "accepted_text_matches_saved": true
+      }
+    ],
+    "best_manifest_valid": true
+  },
+  "q17": {
+    "best_score": 93.79,
+    "attempts": [
+      {
+        "round": "1",
+        "task_id": "judge_IX1HUsnQ2UYEG1xC",
+        "score": 91.73,
+        "correct": true,
+        "accepted_text_matches_saved": true
+      },
+      {
+        "round": "2",
+        "task_id": "judge_rj-ojaUoVXPKT-x2",
+        "score": 92.62,
+        "correct": true,
+        "accepted_text_matches_saved": true
+      }
+    ],
+    "best_manifest_valid": true
+  },
+  "local_q9_catalog_and_22_settings_match": true,
+  "q9_manifest_valid": true,
+  "total": 384.68,
+  "verified_at": "2026-12-11T01:08:23.487521+08:00"
+}

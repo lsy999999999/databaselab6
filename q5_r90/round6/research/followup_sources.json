@@ -1,0 +1,32 @@
+[
+  {
+    "name": "cmu_memory",
+    "url": "https://www.cs.cmu.edu/~213/lectures/09-memory-hierarchy.pdf",
+    "file": "cmu_memory.pdf",
+    "bytes": 2601872
+  },
+  {
+    "name": "cmu_cache",
+    "url": "https://www.cs.cmu.edu/~213/lectures/10-cache-memories.pdf",
+    "file": "cmu_cache.pdf",
+    "bytes": 3951498
+  },
+  {
+    "name": "cmu_optimization",
+    "url": "https://www.cs.cmu.edu/~213/lectures/15-optimization.pdf",
+    "file": "cmu_optimization.pdf",
+    "bytes": 1095110
+  },
+  {
+    "name": "rptplus_meta",
+    "url": "https://api.crossref.org/works/10.14778/3797919.3797934",
+    "file": "rptplus_meta.json",
+    "bytes": 17883
+  },
+  {
+    "name": "vldb2026",
+    "url": "https://www.vldb.org/pvldb/vol19.html",
+    "file": "vldb2026.html",
+    "bytes": 975029
+  }
+]

@@ -1,0 +1,4 @@
+{
+  "show_shared_buffers": "16MB",
+  "expected": "16MB"
+}

@@ -1,0 +1,393 @@
+[
+  {
+    "query": "Robust Predicate Transfer",
+    "items": [
+      {
+        "title": [
+          "Robust Predicate Transfer with Dynamic Execution"
+        ],
+        "DOI": "10.14778/3797919.3797934",
+        "URL": "https://doi.org/10.14778/3797919.3797934",
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              1
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "https://dl.acm.org/doi/pdf/10.14778/3797919.3797934",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": "<jats:p>Efficient join query execution remains a key challenge in modern database systems. Although a recent method, Robust Predicate Transfer (RPT), improves robustness against suboptimal join orders, it introduces significant overhead from redundant filter creation and inefficient data scanning. We present RPT+ that addresses these issues through three key improvements. First, we propose asymmetric transfer plans to reduce redundant Bloom filter constructions. Second, we design cascade filters to improve data scanning efficiency by enabling both block-level skipping and tuple-level filtering. Third, we introduce dynamic pipelines to allow runtime filter creation and transfer plan adjustment. We implemented RPT+ in DuckDB (v1.3.0) and evaluated it across multiple benchmarks, including the Join Order Benchmark (JOB), SQLStorm, TPC-H, and Appian. Compared to the baseline DuckDB, RPT+ achieves speedups of 1.47\u00d7 on JOB, 1.28\u00d7 on SQLStorm, 1.17\u00d7 on TPC-H, and 1.01\u00d7 on Appian. Importantly, it avoids the significant performance regressions observed with the original RPT. These results demonstrate that RPT+ not only improves query performance but also maintains the robustness of RPT across diverse workloads.</jats:p>"
+      },
+      {
+        "title": [
+          "Conceptual Inference and Predicate Transfer"
+        ],
+        "DOI": "10.4324/9780203495957-9",
+        "URL": "https://doi.org/10.4324/9780203495957-9",
+        "published": {
+          "date-parts": [
+            [
+              2005,
+              10,
+              20
+            ]
+          ]
+        },
+        "link": null,
+        "abstract": null
+      },
+      {
+        "title": [
+          "Accelerate Distributed Joins with Predicate Transfer"
+        ],
+        "DOI": "10.1145/3725259",
+        "URL": "https://doi.org/10.1145/3725259",
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              6,
+              17
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "https://dl.acm.org/doi/pdf/10.1145/3725259",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": "<jats:p>Join is one of the most critical operators in query processing. One effective way to optimize multi-join performance is to pre-filter rows that do not contribute to the query output. Techniques that reflect this principle include predicate pushdown, semi-join, Yannakakis algorithm, Bloom join, predicate transfer, etc. Among these, predicate transfer is the state-of-the-art pre-filtering technique that removes most non-contributing rows through a series of Bloom filters thereby delivering significant performance improvement. However, the existing predicate transfer technique has several limitations. First, the current algorithm works only on a single-threaded system while real analytics databases for large workloads are typically distributed across multiple nodes. Second, some predicate transfer steps may not filter out any rows in the destination table thus introduces performance overhead with no speedup. This issue is exacerbated in a distributed environment, where unnecessary predicate transfers lead to extra network latency and traffic. In this paper, we aim to address both limitations. First, we explore the design space of distributed predicate transfer and propose cost-based adaptive execution to maximize the performance for each individual transfer step. Second, we develop a pruning algorithm to effectively remove unnecessary transfers that do not have positive contribution to performance. We implement both techniques and evaluate on a distributed analytics query engine. Results on standard OLAP benchmarks including TPC-H and DSB with a scale factor up to 400 show that distributed predicate transfer can improve the query performance by over 3\u00d7, and reduce the amount of data exchange by over 2.7\u00d7.</jats:p>"
+      },
+      {
+        "title": [
+          "Predicate transfer and timeout in message passing systems"
+        ],
+        "DOI": "10.1016/0020-0190(87)90197-9",
+        "URL": "https://doi.org/10.1016/0020-0190(87)90197-9",
+        "published": {
+          "date-parts": [
+            [
+              1987,
+              1
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "https://api.elsevier.com/content/article/PII:0020019087901979?httpAccept=text/xml",
+            "content-type": "text/xml",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://api.elsevier.com/content/article/PII:0020019087901979?httpAccept=text/plain",
+            "content-type": "text/plain",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          }
+        ],
+        "abstract": null
+      },
+      {
+        "title": [
+          "Nominalization in context \u2013 conflicting readings and predicate transfer"
+        ],
+        "DOI": "10.1515/9783110226546.25",
+        "URL": "https://doi.org/10.1515/9783110226546.25",
+        "published": {
+          "date-parts": [
+            [
+              2010,
+              8,
+              16
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "https://www.degruyterbrill.com/document/doi/10.1515/9783110226546.25/xml",
+            "content-type": "application/xml",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://www.degruyterbrill.com/document/doi/10.1515/9783110226546.25/pdf",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "query": "PostgreSQL analytical query optimization 2025 2026",
+    "items": [
+      {
+        "title": [
+          "PostgreSQL Query Optimization"
+        ],
+        "DOI": "10.1007/978-1-4842-6885-8",
+        "URL": "https://doi.org/10.1007/978-1-4842-6885-8",
+        "published": {
+          "date-parts": [
+            [
+              2021
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "https://link.springer.com/content/pdf/10.1007/978-1-4842-6885-8.pdf",
+            "content-type": "application/pdf",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://link.springer.com/content/pdf/10.1007/978-1-4842-6885-8",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": null
+      },
+      {
+        "title": [
+          "PostgreSQL Query Optimization"
+        ],
+        "DOI": "10.1007/979-8-8688-0069-6",
+        "URL": "https://doi.org/10.1007/979-8-8688-0069-6",
+        "published": {
+          "date-parts": [
+            [
+              2024
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "https://link.springer.com/content/pdf/10.1007/979-8-8688-0069-6.pdf",
+            "content-type": "application/pdf",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://link.springer.com/content/pdf/10.1007/979-8-8688-0069-6",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": null
+      },
+      {
+        "title": [
+          "Adaptive Query Optimization with Artificial Intelligence in PostgreSQL"
+        ],
+        "DOI": "10.1145/3805862.3805874",
+        "URL": "https://doi.org/10.1145/3805862.3805874",
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              3,
+              5
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "https://dl.acm.org/doi/pdf/10.1145/3805862.3805874",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": null
+      },
+      {
+        "title": [
+          "PostgreSQL anomalous query detector"
+        ],
+        "DOI": "10.1145/2452376.2452469",
+        "URL": "https://doi.org/10.1145/2452376.2452469",
+        "published": {
+          "date-parts": [
+            [
+              2013,
+              3,
+              18
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "https://dl.acm.org/doi/10.1145/2452376.2452469",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://dl.acm.org/doi/pdf/10.1145/2452376.2452469",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": null
+      },
+      {
+        "title": [
+          "Runtime Specialization of\u00a0PostgreSQL Query Executor"
+        ],
+        "DOI": "10.1007/978-3-319-74313-4_27",
+        "URL": "https://doi.org/10.1007/978-3-319-74313-4_27",
+        "published": {
+          "date-parts": [
+            [
+              2018
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "http://link.springer.com/content/pdf/10.1007/978-3-319-74313-4_27",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": null
+      }
+    ]
+  },
+  {
+    "query": "cache conscious database join processing",
+    "items": [
+      {
+        "title": [
+          "Cache conscious star-join in MapReduce environments"
+        ],
+        "DOI": "10.1145/2501928.2501929",
+        "URL": "https://doi.org/10.1145/2501928.2501929",
+        "published": {
+          "date-parts": [
+            [
+              2013,
+              8,
+              26
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "https://dl.acm.org/doi/10.1145/2501928.2501929",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://dl.acm.org/doi/pdf/10.1145/2501928.2501929",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": null
+      },
+      {
+        "title": [
+          "Cache-Conscious Query Processing"
+        ],
+        "DOI": "10.1007/978-1-4899-7993-3_658-2",
+        "URL": "https://doi.org/10.1007/978-1-4899-7993-3_658-2",
+        "published": {
+          "date-parts": [
+            [
+              2017
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "http://link.springer.com/content/pdf/10.1007/978-1-4899-7993-3_658-2",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": null
+      },
+      {
+        "title": [
+          "Cache-Conscious Query Processing"
+        ],
+        "DOI": "10.1007/978-1-4614-8265-9_658",
+        "URL": "https://doi.org/10.1007/978-1-4614-8265-9_658",
+        "published": {
+          "date-parts": [
+            [
+              2018
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "https://link.springer.com/content/pdf/10.1007/978-1-4614-8265-9_658",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": null
+      },
+      {
+        "title": [
+          "Cache-Conscious Query Processing"
+        ],
+        "DOI": "10.1007/978-0-387-39940-9_658",
+        "URL": "https://doi.org/10.1007/978-0-387-39940-9_658",
+        "published": {
+          "date-parts": [
+            [
+              2009
+            ]
+          ]
+        },
+        "link": [
+          {
+            "URL": "https://link.springer.com/content/pdf/10.1007/978-0-387-39940-9_658",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "abstract": null
+      },
+      {
+        "title": [
+          "Cache-Conscious Query Processing"
+        ],
+        "DOI": "10.1007/springerreference_63736",
+        "URL": "https://doi.org/10.1007/springerreference_63736",
+        "published": null,
+        "link": null,
+        "abstract": null
+      }
+    ]
+  }
+]

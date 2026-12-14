@@ -1,0 +1,391 @@
+[
+  {
+    "depth": 0,
+    "Node Type": "Limit",
+    "Parallel Aware": false,
+    "Plan Rows": 2,
+    "Plan Width": 34,
+    "Total Cost": 456955.56
+  },
+  {
+    "depth": 1,
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Plan Rows": 2,
+    "Plan Width": 34,
+    "Total Cost": 456955.56
+  },
+  {
+    "depth": 2,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 2,
+    "Plan Width": 34,
+    "Total Cost": 456955.55
+  },
+  {
+    "depth": 3,
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Plan Rows": 2,
+    "Plan Width": 58,
+    "Total Cost": 456955.51
+  },
+  {
+    "depth": 4,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Join Type": "Inner",
+    "Plan Rows": 2,
+    "Plan Width": 58,
+    "Total Cost": 456955.49
+  },
+  {
+    "depth": 5,
+    "Node Type": "Append",
+    "Parallel Aware": false,
+    "Plan Rows": 2,
+    "Plan Width": 36,
+    "Total Cost": 456952.87
+  },
+  {
+    "depth": 6,
+    "Node Type": "Subquery Scan",
+    "Parallel Aware": false,
+    "Alias": "*SELECT* 1",
+    "Plan Rows": 1,
+    "Plan Width": 36,
+    "Total Cost": 227027.98
+  },
+  {
+    "depth": 7,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 36,
+    "Total Cost": 227027.97
+  },
+  {
+    "depth": 8,
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Plan Rows": 1,
+    "Plan Width": 12,
+    "Total Cost": 227027.95
+  },
+  {
+    "depth": 9,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Join Type": "Inner",
+    "Plan Rows": 1,
+    "Plan Width": 12,
+    "Total Cost": 227027.94
+  },
+  {
+    "depth": 10,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Join Type": "Semi",
+    "Plan Rows": 102,
+    "Plan Width": 20,
+    "Total Cost": 226930.54
+  },
+  {
+    "depth": 11,
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Plan Rows": 102,
+    "Plan Width": 16,
+    "Total Cost": 226784.96
+  },
+  {
+    "depth": 12,
+    "Node Type": "Gather Merge",
+    "Parallel Aware": false,
+    "Plan Rows": 2353,
+    "Workers Planned": 1,
+    "Plan Width": 4,
+    "Total Cost": 3189.46
+  },
+  {
+    "depth": 13,
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Plan Rows": 2353,
+    "Plan Width": 4,
+    "Total Cost": 3171.8
+  },
+  {
+    "depth": 14,
+    "Node Type": "Hash Join",
+    "Parallel Aware": false,
+    "Join Type": "Inner",
+    "Plan Rows": 2353,
+    "Plan Width": 4,
+    "Total Cost": 3034.15
+  },
+  {
+    "depth": 15,
+    "Node Type": "Seq Scan",
+    "Parallel Aware": true,
+    "Alias": "sk",
+    "Plan Rows": 58824,
+    "Plan Width": 8,
+    "Total Cost": 2852.24
+  },
+  {
+    "depth": 15,
+    "Node Type": "Hash",
+    "Parallel Aware": false,
+    "Plan Rows": 1,
+    "Plan Width": 4,
+    "Total Cost": 1.31
+  },
+  {
+    "depth": 16,
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Alias": "n",
+    "Plan Rows": 1,
+    "Plan Width": 4,
+    "Total Cost": 1.31
+  },
+  {
+    "depth": 12,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Finalize",
+    "Plan Rows": 102,
+    "Plan Width": 16,
+    "Total Cost": 223591.84
+  },
+  {
+    "depth": 13,
+    "Node Type": "Gather",
+    "Parallel Aware": false,
+    "Plan Rows": 415771,
+    "Workers Planned": 1,
+    "Plan Width": 20,
+    "Total Cost": 209039.85
+  },
+  {
+    "depth": 14,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Partial",
+    "Plan Rows": 415771,
+    "Plan Width": 20,
+    "Total Cost": 209039.85
+  },
+  {
+    "depth": 15,
+    "Node Type": "Index Only Scan",
+    "Parallel Aware": true,
+    "Index Name": "idx_2024201568_q21_late_order",
+    "Alias": "l",
+    "Plan Rows": 5839697,
+    "Plan Width": 8,
+    "Total Cost": 146485.17,
+    "Index Cond": "(l.l_orderkey < 30000000)"
+  },
+  {
+    "depth": 11,
+    "Node Type": "Index Scan",
+    "Parallel Aware": false,
+    "Index Name": "lineitem_pkey",
+    "Alias": "l2",
+    "Plan Rows": 144,
+    "Plan Width": 8,
+    "Total Cost": 36.09,
+    "Index Cond": "(l2.l_orderkey = l.l_orderkey)"
+  },
+  {
+    "depth": 10,
+    "Node Type": "Index Only Scan",
+    "Parallel Aware": false,
+    "Index Name": "idx_2024201568_q21_finished",
+    "Alias": "o",
+    "Plan Rows": 1,
+    "Plan Width": 4,
+    "Total Cost": 0.95,
+    "Index Cond": "(o.o_orderkey = l.l_orderkey)"
+  },
+  {
+    "depth": 6,
+    "Node Type": "Subquery Scan",
+    "Parallel Aware": false,
+    "Alias": "*SELECT* 2",
+    "Plan Rows": 1,
+    "Plan Width": 36,
+    "Total Cost": 229924.88
+  },
+  {
+    "depth": 7,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 36,
+    "Total Cost": 229924.87
+  },
+  {
+    "depth": 8,
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Plan Rows": 1,
+    "Plan Width": 12,
+    "Total Cost": 229924.85
+  },
+  {
+    "depth": 9,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Join Type": "Inner",
+    "Plan Rows": 1,
+    "Plan Width": 12,
+    "Total Cost": 229924.84
+  },
+  {
+    "depth": 10,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Join Type": "Semi",
+    "Plan Rows": 102,
+    "Plan Width": 20,
+    "Total Cost": 229827.44
+  },
+  {
+    "depth": 11,
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Plan Rows": 102,
+    "Plan Width": 16,
+    "Total Cost": 229681.86
+  },
+  {
+    "depth": 12,
+    "Node Type": "Gather Merge",
+    "Parallel Aware": false,
+    "Plan Rows": 2353,
+    "Workers Planned": 1,
+    "Plan Width": 4,
+    "Total Cost": 3189.46
+  },
+  {
+    "depth": 13,
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Plan Rows": 2353,
+    "Plan Width": 4,
+    "Total Cost": 3171.8
+  },
+  {
+    "depth": 14,
+    "Node Type": "Hash Join",
+    "Parallel Aware": false,
+    "Join Type": "Inner",
+    "Plan Rows": 2353,
+    "Plan Width": 4,
+    "Total Cost": 3034.15
+  },
+  {
+    "depth": 15,
+    "Node Type": "Seq Scan",
+    "Parallel Aware": true,
+    "Alias": "sk_1",
+    "Plan Rows": 58824,
+    "Plan Width": 8,
+    "Total Cost": 2852.24
+  },
+  {
+    "depth": 15,
+    "Node Type": "Hash",
+    "Parallel Aware": false,
+    "Plan Rows": 1,
+    "Plan Width": 4,
+    "Total Cost": 1.31
+  },
+  {
+    "depth": 16,
+    "Node Type": "Seq Scan",
+    "Parallel Aware": false,
+    "Alias": "n_1",
+    "Plan Rows": 1,
+    "Plan Width": 4,
+    "Total Cost": 1.31
+  },
+  {
+    "depth": 12,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Finalize",
+    "Plan Rows": 102,
+    "Plan Width": 16,
+    "Total Cost": 226488.74
+  },
+  {
+    "depth": 13,
+    "Node Type": "Gather",
+    "Parallel Aware": false,
+    "Plan Rows": 415771,
+    "Workers Planned": 1,
+    "Plan Width": 20,
+    "Total Cost": 211936.75
+  },
+  {
+    "depth": 14,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Partial",
+    "Plan Rows": 415771,
+    "Plan Width": 20,
+    "Total Cost": 211936.75
+  },
+  {
+    "depth": 15,
+    "Node Type": "Index Only Scan",
+    "Parallel Aware": true,
+    "Index Name": "idx_2024201568_q21_late_order",
+    "Alias": "l_1",
+    "Plan Rows": 5922274,
+    "Plan Width": 8,
+    "Total Cost": 148556.3,
+    "Index Cond": "(l_1.l_orderkey >= 30000000)"
+  },
+  {
+    "depth": 11,
+    "Node Type": "Index Scan",
+    "Parallel Aware": false,
+    "Index Name": "lineitem_pkey",
+    "Alias": "l2_1",
+    "Plan Rows": 144,
+    "Plan Width": 8,
+    "Total Cost": 36.09,
+    "Index Cond": "(l2_1.l_orderkey = l_1.l_orderkey)"
+  },
+  {
+    "depth": 10,
+    "Node Type": "Index Only Scan",
+    "Parallel Aware": false,
+    "Index Name": "idx_2024201568_q21_finished",
+    "Alias": "o_1",
+    "Plan Rows": 1,
+    "Plan Width": 4,
+    "Total Cost": 0.95,
+    "Index Cond": "(o_1.o_orderkey = l_1.l_orderkey)"
+  },
+  {
+    "depth": 5,
+    "Node Type": "Index Scan",
+    "Parallel Aware": false,
+    "Index Name": "supplier_pkey",
+    "Alias": "s",
+    "Plan Rows": 1,
+    "Plan Width": 30,
+    "Total Cost": 1.31,
+    "Index Cond": "(s.s_suppkey = \"*SELECT* 1\".l_suppkey)"
+  }
+]

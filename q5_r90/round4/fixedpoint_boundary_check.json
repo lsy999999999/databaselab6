@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "cases": 9,
+  "includes": [
+    "max/min numeric(15,2)",
+    "out-of-range discounts",
+    "NaN",
+    "zero",
+    "unit discounts"
+  ]
+}

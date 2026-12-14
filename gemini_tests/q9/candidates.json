@@ -1,0 +1,8 @@
+{
+  "1": {
+    "name": "gem_q9_int1g",
+    "sql": "integer_year.sql",
+    "config": "cache1g.conf",
+    "catalog": "gem_q9_int1g_catalog.json"
+  }
+}

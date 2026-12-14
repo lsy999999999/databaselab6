@@ -1,0 +1,4 @@
+{
+  "accepted": false,
+  "error": "HTTP 400: {\"ok\": false, \"error\": \"Parameter 'min_parallel_index_scan_size' has an invalid or unsafe value.; Parameter 'min_parallel_table_scan_size' has an invalid or unsafe value.\"}"
+}

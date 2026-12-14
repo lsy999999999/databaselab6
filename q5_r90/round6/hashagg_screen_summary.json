@@ -1,0 +1,58 @@
+[
+  {
+    "order": 1,
+    "name": "baseline",
+    "execution_ms": 2766.487,
+    "environment": {
+      "enable_sort": "on",
+      "jit": "off",
+      "max_parallel_workers_per_gather": "1",
+      "shared_buffers": "24MB",
+      "work_mem": "64MB"
+    },
+    "session_overrides": {}
+  },
+  {
+    "order": 2,
+    "name": "hashagg",
+    "execution_ms": 2135.361,
+    "environment": {
+      "enable_sort": "on",
+      "jit": "off",
+      "max_parallel_workers_per_gather": "1",
+      "shared_buffers": "24MB",
+      "work_mem": "64MB"
+    },
+    "session_overrides": {
+      "enable_sort": "off"
+    }
+  },
+  {
+    "order": 3,
+    "name": "hashagg",
+    "execution_ms": 2476.793,
+    "environment": {
+      "enable_sort": "on",
+      "jit": "off",
+      "max_parallel_workers_per_gather": "1",
+      "shared_buffers": "24MB",
+      "work_mem": "64MB"
+    },
+    "session_overrides": {
+      "enable_sort": "off"
+    }
+  },
+  {
+    "order": 4,
+    "name": "baseline",
+    "execution_ms": 2131.433,
+    "environment": {
+      "enable_sort": "on",
+      "jit": "off",
+      "max_parallel_workers_per_gather": "1",
+      "shared_buffers": "24MB",
+      "work_mem": "64MB"
+    },
+    "session_overrides": {}
+  }
+]

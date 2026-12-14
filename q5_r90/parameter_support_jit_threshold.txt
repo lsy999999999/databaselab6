@@ -1,0 +1,1 @@
+HTTP 400: {"ok": false, "error": "Parameter 'jit_optimize_above_cost' is not allowed."}

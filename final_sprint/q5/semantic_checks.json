@@ -1,0 +1,27 @@
+[
+  {
+    "candidate": "cover_direct",
+    "case": "duplicate_supplier_names_dates",
+    "passed": true
+  },
+  {
+    "candidate": "cover_direct",
+    "case": "nan_price",
+    "passed": true
+  },
+  {
+    "candidate": "cover_direct",
+    "case": "empty_region",
+    "passed": true
+  },
+  {
+    "candidate": "cover_direct",
+    "case": "null_price",
+    "passed": true
+  },
+  {
+    "candidate": "cover_direct",
+    "case": "null_discount",
+    "passed": true
+  }
+]

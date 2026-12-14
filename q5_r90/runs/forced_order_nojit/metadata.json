@@ -1,0 +1,27 @@
+{
+  "case": "forced_order_nojit",
+  "started_at": "2026-12-08T23:59:49.059910+08:00",
+  "settings": {
+    "jit": "off"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 3225.046,
+      "planning_ms": 1.337,
+      "wall_seconds": 3.3065029587596655,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 3957.749,
+      "planning_ms": 1.378,
+      "wall_seconds": 4.064625541679561,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3957.749,
+  "completed_at": "2026-12-08T23:59:56.501329+08:00"
+}

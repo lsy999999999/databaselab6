@@ -1,0 +1,21 @@
+Execution Time: 48371.856 ms
+Planning Time: 1.756 ms
+Sort  actual_ms=48336.17; rows=5; loops=1; estimated_rows=25; Shared Hit Blocks=2467; Shared Read Blocks=1422205; Temp Read Blocks=131416; Temp Written Blocks=131417
+  Aggregate  actual_ms=48336.095; rows=5; loops=1; estimated_rows=25; Shared Hit Blocks=2464; Shared Read Blocks=1422205; Temp Read Blocks=131416; Temp Written Blocks=131417
+    Sort  actual_ms=48314.645; rows=72985; loops=1; estimated_rows=73148; Shared Hit Blocks=2464; Shared Read Blocks=1422205; Temp Read Blocks=131416; Temp Written Blocks=131417
+      Hash Join  actual_ms=48249.029; rows=72985; loops=1; estimated_rows=73148; Shared Hit Blocks=2461; Shared Read Blocks=1422205; Temp Read Blocks=130973; Temp Written Blocks=130973
+        Hash Join  actual_ms=44864.124; rows=1825042; loops=1; estimated_rows=1829138; Shared Hit Blocks=2396; Shared Read Blocks=1386286; Temp Read Blocks=110485; Temp Written Blocks=110485
+          Hash Join  actual_ms=27586.703; rows=12021065; loops=1; estimated_rows=11969264; Shared Hit Blocks=2331; Shared Read Blocks=1125079; Temp Read Blocks=0; Temp Written Blocks=0
+            Seq Scan on lineitem  actual_ms=12475.688; rows=59986052; loops=1; estimated_rows=59986960; Shared Hit Blocks=65; Shared Read Blocks=1125079; Temp Read Blocks=0; Temp Written Blocks=0
+            Hash  actual_ms=92.037; rows=20037; loops=1; estimated_rows=20000; Shared Hit Blocks=2266; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0; Hash Batches=1
+              Hash Join  actual_ms=74.085; rows=20037; loops=1; estimated_rows=20000; Shared Hit Blocks=2266; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0
+                Seq Scan on supplier  actual_ms=37.062; rows=100000; loops=1; estimated_rows=100000; Shared Hit Blocks=2264; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0
+                Hash  actual_ms=0.492; rows=5; loops=1; estimated_rows=5; Shared Hit Blocks=2; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0; Hash Batches=1
+                  Hash Join  actual_ms=0.478; rows=5; loops=1; estimated_rows=5; Shared Hit Blocks=2; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0
+                    Seq Scan on nation  actual_ms=0.083; rows=25; loops=1; estimated_rows=25; Shared Hit Blocks=1; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0
+                    Hash  actual_ms=0.291; rows=1; loops=1; estimated_rows=1; Shared Hit Blocks=1; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0; Hash Batches=1
+                      Seq Scan on region  actual_ms=0.262; rows=1; loops=1; estimated_rows=1; Shared Hit Blocks=1; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0
+          Hash  actual_ms=6804.744; rows=2275919; loops=1; estimated_rows=2292107; Shared Hit Blocks=65; Shared Read Blocks=261207; Temp Read Blocks=0; Temp Written Blocks=7284; Hash Batches=16
+            Seq Scan on orders  actual_ms=5839.457; rows=2275919; loops=1; estimated_rows=2292107; Shared Hit Blocks=65; Shared Read Blocks=261207; Temp Read Blocks=0; Temp Written Blocks=0
+        Hash  actual_ms=1577.055; rows=1500000; loops=1; estimated_rows=1499880; Shared Hit Blocks=65; Shared Read Blocks=35919; Temp Read Blocks=0; Temp Written Blocks=4800; Hash Batches=16
+          Seq Scan on customer  actual_ms=1219.359; rows=1500000; loops=1; estimated_rows=1499880; Shared Hit Blocks=65; Shared Read Blocks=35919; Temp Read Blocks=0; Temp Written Blocks=0

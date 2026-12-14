@@ -1,0 +1,9 @@
+{
+  "shared_buffers": "16MB",
+  "maintenance_work_mem": "256MB",
+  "max_parallel_workers": "1",
+  "max_parallel_workers_per_gather": "1",
+  "enable_parallel_hash": "on",
+  "jit": "off",
+  "work_mem": "64MB"
+}

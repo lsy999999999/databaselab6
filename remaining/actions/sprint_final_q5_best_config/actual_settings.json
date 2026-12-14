@@ -1,0 +1,12 @@
+{
+  "default_statistics_target": "100",
+  "effective_cache_size": "3GB",
+  "enable_parallel_hash": "on",
+  "jit": "off",
+  "maintenance_work_mem": "256MB",
+  "max_parallel_workers": "1",
+  "max_parallel_workers_per_gather": "1",
+  "random_page_cost": "0.5",
+  "shared_buffers": "16MB",
+  "work_mem": "64MB"
+}

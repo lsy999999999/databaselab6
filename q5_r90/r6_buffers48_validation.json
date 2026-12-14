@@ -1,0 +1,46 @@
+{
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "manifest": {
+    "student_id": "2024201568",
+    "benchmark": "postgres_tpch_course",
+    "scale_factor": "tpch_sf10",
+    "indexes": [
+      {
+        "name": "idx_2024201568_q5_customer_nation",
+        "sql": "CREATE INDEX idx_2024201568_q5_customer_nation ON customer (c_nationkey, c_custkey)\n",
+        "target_queries": [
+          "tpch_q5"
+        ],
+        "rationale": "Live student-owned index captured from local PostgreSQL for TPCH_Q5."
+      },
+      {
+        "name": "idx_2024201568_q5_order_supplier",
+        "sql": "CREATE INDEX idx_2024201568_q5_order_supplier ON lineitem (l_orderkey, l_suppkey)\n",
+        "target_queries": [
+          "tpch_q5"
+        ],
+        "rationale": "Live student-owned index captured from local PostgreSQL for TPCH_Q5."
+      },
+      {
+        "name": "idx_2024201568_q5_orders_1994",
+        "sql": "CREATE INDEX idx_2024201568_q5_orders_1994 ON orders (o_orderkey) INCLUDE (o_custkey) WHERE ((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))\n",
+        "target_queries": [
+          "tpch_q5"
+        ],
+        "rationale": "Live student-owned index captured from local PostgreSQL for TPCH_Q5."
+      }
+    ],
+    "statistics": [],
+    "rewrites": [
+      {
+        "query_id": "tpch_q5",
+        "sql": "SELECT n.n_name, SUM(totals.revenue) AS revenue\nFROM (\n SELECT hits.c_nationkey, SUM(hits.line_revenue) AS revenue\n FROM (\n  SELECT c.c_nationkey, li.l_orderkey, li.l_linenumber,\n         MAX(li.l_extendedprice * (1 - li.l_discount)) AS line_revenue\n  FROM customer c\n  JOIN orders o ON o.o_custkey = c.c_custkey\n  JOIN lineitem k ON k.l_orderkey = o.o_orderkey\n    AND k.l_orderkey >= o.o_orderkey AND k.l_orderkey <= o.o_orderkey\n  JOIN supplier s ON s.s_suppkey = k.l_suppkey AND s.s_nationkey = c.c_nationkey\n  JOIN lineitem li ON li.l_orderkey = k.l_orderkey AND li.l_suppkey = k.l_suppkey\n  WHERE c.c_nationkey = ANY (ARRAY(\n      SELECT cn.n_nationkey FROM nation cn JOIN region cr ON cr.r_regionkey=cn.n_regionkey\n      WHERE cr.r_name='ASIA'\n    ))\n    AND s.s_nationkey = ANY (ARRAY(\n      SELECT sn.n_nationkey FROM nation sn JOIN region sr ON sr.r_regionkey=sn.n_regionkey\n      WHERE sr.r_name='ASIA'\n    ))\n    AND o.o_orderdate >= DATE '1994-01-01'\n    AND o.o_orderdate < DATE '1995-01-01'\n  GROUP BY c.c_nationkey, li.l_orderkey, li.l_linenumber\n ) hits GROUP BY hits.c_nationkey\n) totals JOIN nation n ON n.n_nationkey=totals.c_nationkey\nGROUP BY n.n_name\nORDER BY revenue DESC\n",
+        "rationale": "Current browser SQL rewrite for TPCH_Q5."
+      }
+    ],
+    "config": "default_statistics_target = 100\neffective_cache_size = 3GB\nenable_parallel_hash = on\njit = off\nmaintenance_work_mem = 256MB\nmax_parallel_workers = 1\nmax_parallel_workers_per_gather = 1\nrandom_page_cost = 0.5\nshared_buffers = 48MB\nwork_mem = 64MB\n",
+    "notes": "Replaced from a live local-runner PostgreSQL catalog snapshot before official evaluation."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "case": "filtered_lookup_merge_screen",
+  "started_at": "2026-12-08T22:56:51.466887+08:00",
+  "settings": {
+    "enable_hashjoin": "off"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 42165.002,
+      "planning_ms": 1.575,
+      "wall_seconds": 42.24862370919436,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 34152.796,
+      "planning_ms": 9.04,
+      "wall_seconds": 34.288338291458786,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 34152.796,
+  "completed_at": "2026-12-08T22:58:08.106901+08:00"
+}

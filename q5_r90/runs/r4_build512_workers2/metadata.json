@@ -1,0 +1,41 @@
+{
+  "case": "r4_build512_workers2",
+  "started_at": "2026-12-09T12:00:26.079674+08:00",
+  "settings": {
+    "statement_timeout": "45000"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 11736.474,
+      "planning_ms": 10.247,
+      "wall_seconds": 11.904303125105798,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 6948.409,
+      "planning_ms": 9.586,
+      "wall_seconds": 7.109743541106582,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 8314.463,
+      "planning_ms": 28.465,
+      "wall_seconds": 8.79369662515819,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 5397.958,
+      "planning_ms": 12.705,
+      "wall_seconds": 5.583064083009958,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 6948.409,
+  "completed_at": "2026-12-09T12:00:59.658643+08:00"
+}

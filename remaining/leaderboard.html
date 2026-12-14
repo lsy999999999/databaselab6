@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>得分排行榜 · 查询调优实验平台</title>
+  <link rel="icon" type="image/png" href="/static/images/dbqo-logo.png">
+  <link rel="stylesheet" href="/static/css/app.css?v=20261209b">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="实验导航">
+    <div class="brand"><span class="brand-mark"><img class="brand-logo-image" src="/static/images/dbqo-logo.png" alt="" aria-hidden="true"></span><span><strong>查询调优实验</strong><small>PostgreSQL 17 · 纯 TPC-H (4 题)</small></span></div>
+    <nav class="nav-list"><a class="" href="/workspace" title="调优工作台" aria-label="调优工作台"><svg viewBox="0 0 24 24"><path d="M12 3v4M7 8h10a3 3 0 0 1 3 3v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5a3 3 0 0 1 3-3Z"/></svg>调优工作台</a>
+<a class="" href="/plan-visualizer" title="可视化执行计划" aria-label="可视化执行计划"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-7M5 8h2M11 5h2M17 3h2"/></svg>可视化执行计划</a>
+<a class="" href="/agent" title="调优智能体" aria-label="调优智能体"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5ZM8 9h8M8 13h5"/></svg>调优智能体</a>
+<a class="" href="/benchmark" title="成绩总览" aria-label="成绩总览"><svg viewBox="0 0 24 24"><path d="M5 19V5M5 19h14M9 16v-5M13 16V8M17 16v-9"/></svg>成绩总览</a>
+<a class="active" href="/leaderboard" title="得分排行榜" aria-label="得分排行榜"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>得分排行榜</a></nav>
+    <div class="sidebar-footer"><span class="status-dot"></span><span>2024201568 · 学生已登录</span><a href="/logout">退出</a></div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar"><div><h1>得分排行榜</h1><p>2024201568 · tpch_sf10 · 2 vCPU / 4 GiB</p></div><div class="topbar-metrics"><span>已测查询 <strong>2/4</strong></span><span>已达满分线 <strong>2/4</strong></span><span>汇总得分 <strong>185.17</strong></span><span>数据集 <strong>PG17 · TPC-H SF=10</strong></span></div></header>
+    <section class="grid teacher-stack"><div class="panel" id="leaderboard" data-leaderboard-tabs-root>
+        <div class="panel-heading compact">
+          <div><h2>得分排行榜</h2><p>本班排名 · 数据库系统概论03班（陈晋川）（仅展示姓名、班级与得分，隐藏学号）</p></div>
+          <div class="leaderboard-tabs" role="tablist" aria-label="排行榜范围切换">
+            <button class="leaderboard-tab is-active" type="button" role="tab" aria-selected="true" data-leaderboard-tab="classroom">班级得分排行榜</button>
+            <button class="leaderboard-tab" type="button" role="tab" aria-selected="false" data-leaderboard-tab="course">课程得分排行榜（全院）</button>
+          </div>
+        </div>
+        <div data-leaderboard-panel="classroom">
+          <table class="data-table compact-table leaderboard-table"><thead><tr><th>排名</th><th>姓名</th><th>班级</th><th>TPCH_Q5</th><th>TPCH_Q17</th><th>TPCH_Q21</th><th>TPCH_Q9</th><th>汇总得分</th><th>正确数</th></tr></thead><tbody><tr><td>1</td><td><strong>李明蔚</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td><td>400.00</td><td>4/4</td></tr>
+<tr><td>2</td><td><strong>叶明锐</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td><td>400.00</td><td>4/4</td></tr>
+<tr><td>3</td><td><strong>颜韬</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>95.74</td><td>97.81</td><td>100.00</td><td>100.00</td><td>393.56</td><td>4/4</td></tr>
+<tr><td>4</td><td><strong>谭清灿</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>96.95</td><td>92.00</td><td>100.00</td><td>93.72</td><td>382.67</td><td>4/4</td></tr>
+<tr><td>5</td><td><strong>王琪博</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>87.63</td><td>96.37</td><td>100.00</td><td>96.14</td><td>380.13</td><td>4/4</td></tr>
+<tr><td>6</td><td><strong>景年泽</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>83.57</td><td>95.19</td><td>100.00</td><td>94.08</td><td>372.83</td><td>4/4</td></tr>
+<tr><td>7</td><td><strong>胡翔</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>90.21</td><td>94.97</td><td>90.10</td><td>92.39</td><td>367.67</td><td>4/4</td></tr>
+<tr><td>8</td><td><strong>宋文韬</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>91.19</td><td>92.12</td><td>89.88</td><td>94.26</td><td>367.45</td><td>4/4</td></tr>
+<tr><td>9</td><td><strong>杨天宇</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>81.46</td><td>90.96</td><td>87.15</td><td>93.01</td><td>352.57</td><td>4/4</td></tr>
+<tr><td>10</td><td><strong>纪力宁</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>78.58</td><td>93.35</td><td>86.75</td><td>84.79</td><td>343.45</td><td>4/4</td></tr>
+<tr><td>11</td><td><strong>汪相君</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>76.16</td><td>92.66</td><td>86.84</td><td>81.80</td><td>337.46</td><td>4/4</td></tr>
+<tr><td>12</td><td><strong>赵李源</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>79.92</td><td>89.69</td><td>70.15</td><td>79.00</td><td>318.76</td><td>4/4</td></tr>
+<tr><td>13</td><td><strong>廖展慧</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>70.38</td><td>75.98</td><td>89.50</td><td>75.68</td><td>311.53</td><td>4/4</td></tr>
+<tr class="leaderboard-current-row"><td>14</td><td><strong>刘师妤</strong> <span class="tag current-score-tag">我的成绩</span></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>92.67</td><td>92.50</td><td>-</td><td>-</td><td>185.17</td><td>2/4</td></tr>
+<tr><td>15</td><td><strong>田轩岩</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>-</td><td>90.85</td><td>-</td><td>-</td><td>90.85</td><td>1/4</td></tr>
+<tr><td>16</td><td><strong>陈飞涵</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>-</td><td>87.47</td><td>-</td><td>-</td><td>87.47</td><td>1/4</td></tr></tbody></table>
+        </div>
+        <div data-leaderboard-panel="course" hidden>
+          <p class="leaderboard-scope-note">汇总全部正式教学班（01 / 02 / 03 班）的已提交成绩，不含测试账号；仅展示姓名、班级与得分，不公开学号。</p>
+          <table class="data-table compact-table leaderboard-table"><thead><tr><th>排名</th><th>姓名</th><th>班级</th><th>TPCH_Q5</th><th>TPCH_Q17</th><th>TPCH_Q21</th><th>TPCH_Q9</th><th>汇总得分</th><th>正确数</th></tr></thead><tbody><tr><td>1</td><td><strong>李明蔚</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td><td>400.00</td><td>4/4</td></tr>
+<tr><td>2</td><td><strong>叶明锐</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td><td>400.00</td><td>4/4</td></tr>
+<tr><td>3</td><td><strong>颜韬</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>95.74</td><td>97.81</td><td>100.00</td><td>100.00</td><td>393.56</td><td>4/4</td></tr>
+<tr><td>4</td><td><strong>李浩天</strong></td><td><span class="tag neutral leaderboard-class-tag">02班</span></td><td>92.79</td><td>94.59</td><td>100.00</td><td>96.15</td><td>383.54</td><td>4/4</td></tr>
+<tr><td>5</td><td><strong>谭清灿</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>96.95</td><td>92.00</td><td>100.00</td><td>93.72</td><td>382.67</td><td>4/4</td></tr>
+<tr><td>6</td><td><strong>王琪博</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>87.63</td><td>96.37</td><td>100.00</td><td>96.14</td><td>380.13</td><td>4/4</td></tr>
+<tr><td>7</td><td><strong>景年泽</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>83.57</td><td>95.19</td><td>100.00</td><td>94.08</td><td>372.83</td><td>4/4</td></tr>
+<tr><td>8</td><td><strong>李瑞杰</strong></td><td><span class="tag neutral leaderboard-class-tag">02班</span></td><td>81.52</td><td>96.47</td><td>94.96</td><td>97.03</td><td>369.97</td><td>4/4</td></tr>
+<tr><td>9</td><td><strong>王志超</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>84.80</td><td>97.99</td><td>92.54</td><td>93.69</td><td>369.02</td><td>4/4</td></tr>
+<tr><td>10</td><td><strong>胡翔</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>90.21</td><td>94.97</td><td>90.10</td><td>92.39</td><td>367.67</td><td>4/4</td></tr>
+<tr><td>11</td><td><strong>宋文韬</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>91.19</td><td>92.12</td><td>89.88</td><td>94.26</td><td>367.45</td><td>4/4</td></tr>
+<tr><td>12</td><td><strong>陈之朴</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>81.94</td><td>91.88</td><td>95.56</td><td>96.05</td><td>365.42</td><td>4/4</td></tr>
+<tr><td>13</td><td><strong>胡晓锋</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>81.65</td><td>95.07</td><td>94.47</td><td>93.61</td><td>364.81</td><td>4/4</td></tr>
+<tr><td>14</td><td><strong>肖翔天</strong></td><td><span class="tag neutral leaderboard-class-tag">02班</span></td><td>83.73</td><td>92.70</td><td>92.65</td><td>92.58</td><td>361.65</td><td>4/4</td></tr>
+<tr><td>15</td><td><strong>卫兴铎</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>79.68</td><td>91.07</td><td>90.37</td><td>93.51</td><td>354.64</td><td>4/4</td></tr>
+<tr><td>16</td><td><strong>杨天宇</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>81.46</td><td>90.96</td><td>87.15</td><td>93.01</td><td>352.57</td><td>4/4</td></tr>
+<tr><td>17</td><td><strong>张念昊</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>74.44</td><td>89.59</td><td>92.76</td><td>89.77</td><td>346.57</td><td>4/4</td></tr>
+<tr><td>18</td><td><strong>纪力宁</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>78.58</td><td>93.35</td><td>86.75</td><td>84.79</td><td>343.45</td><td>4/4</td></tr>
+<tr><td>19</td><td><strong>汪相君</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>76.16</td><td>92.66</td><td>86.84</td><td>81.80</td><td>337.46</td><td>4/4</td></tr>
+<tr><td>20</td><td><strong>董青沣</strong></td><td><span class="tag neutral leaderboard-class-tag">02班</span></td><td>69.03</td><td>76.33</td><td>86.02</td><td>88.99</td><td>320.38</td><td>4/4</td></tr>
+<tr><td>21</td><td><strong>翁敏琪</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>73.94</td><td>76.09</td><td>84.08</td><td>84.91</td><td>319.02</td><td>4/4</td></tr>
+<tr><td>22</td><td><strong>赵李源</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>79.92</td><td>89.69</td><td>70.15</td><td>79.00</td><td>318.76</td><td>4/4</td></tr>
+<tr><td>23</td><td><strong>廖展慧</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>70.38</td><td>75.98</td><td>89.50</td><td>75.68</td><td>311.53</td><td>4/4</td></tr>
+<tr><td>24</td><td><strong>蔡松洋</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>68.41</td><td>72.50</td><td>80.40</td><td>80.71</td><td>302.03</td><td>4/4</td></tr>
+<tr><td>25</td><td><strong>林佳豪</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>70.59</td><td>93.92</td><td>48.29</td><td>71.56</td><td>284.37</td><td>4/4</td></tr>
+<tr><td>26</td><td><strong>刘潍嘉</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>68.24</td><td>71.77</td><td>63.41</td><td>64.62</td><td>268.03</td><td>4/4</td></tr>
+<tr><td>27</td><td><strong>王正良</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>76.53</td><td>52.72</td><td>50.03</td><td>60.37</td><td>239.64</td><td>4/4</td></tr>
+<tr><td>28</td><td><strong>吴松庭</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>79.87</td><td>65.39</td><td>83.36</td><td>-</td><td>228.63</td><td>3/4</td></tr>
+<tr><td>29</td><td><strong>喻昌霖</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>32.06</td><td>76.93</td><td>31.49</td><td>59.30</td><td>199.77</td><td>4/4</td></tr>
+<tr class="leaderboard-current-row"><td>30</td><td><strong>刘师妤</strong> <span class="tag current-score-tag">我的成绩</span></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>92.67</td><td>92.50</td><td>-</td><td>-</td><td>185.17</td><td>2/4</td></tr>
+<tr><td>31</td><td><strong>肖鸣冉</strong></td><td><span class="tag neutral leaderboard-class-tag">02班</span></td><td>62.10</td><td>87.85</td><td>-</td><td>-</td><td>149.95</td><td>2/4</td></tr>
+<tr><td>32</td><td><strong>徐非拙</strong></td><td><span class="tag neutral leaderboard-class-tag">02班</span></td><td>0.48</td><td>51.79</td><td>40.31</td><td>0.00</td><td>92.58</td><td>4/4</td></tr>
+<tr><td>33</td><td><strong>田轩岩</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>-</td><td>90.85</td><td>-</td><td>-</td><td>90.85</td><td>1/4</td></tr>
+<tr><td>34</td><td><strong>陈飞涵</strong></td><td><span class="tag neutral leaderboard-class-tag">03班</span></td><td>-</td><td>87.47</td><td>-</td><td>-</td><td>87.47</td><td>1/4</td></tr>
+<tr><td>35</td><td><strong>谢佳伊</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>76.98</td><td>-</td><td>-</td><td>-</td><td>76.98</td><td>1/4</td></tr>
+<tr><td>36</td><td><strong>曾翎一</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>76.89</td><td>-</td><td>-</td><td>-</td><td>76.89</td><td>1/4</td></tr>
+<tr><td>37</td><td><strong>闫麒宇</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>69.19</td><td>-</td><td>-</td><td>-</td><td>69.19</td><td>1/4</td></tr>
+<tr><td>38</td><td><strong>昝佳君</strong></td><td><span class="tag neutral leaderboard-class-tag">01班</span></td><td>0.01</td><td>-</td><td>-</td><td>-</td><td>0.01</td><td>1/4</td></tr></tbody></table>
+        </div>
+      </div></section>
+  </main>
+</div>
+<dialog class="submission-dialog" id="submission-dialog" aria-labelledby="submission-dialog-title">
+      <div class="submission-dialog-state" id="submission-dialog-state" aria-hidden="true"></div>
+      <div class="submission-dialog-copy">
+        <h2 id="submission-dialog-title">方案提交结果</h2>
+        <p id="submission-dialog-detail">等待服务器返回。</p>
+      </div>
+      <button class="primary-button" type="button" data-action="close-submission-dialog">确定</button>
+    </dialog>
+<dialog class="operation-progress-dialog" id="operation-progress-dialog" aria-labelledby="operation-progress-title">
+      <div class="operation-progress-copy">
+        <div class="operation-progress-heading"><span class="operation-progress-state" id="operation-progress-state" aria-hidden="true"></span><div><h2 id="operation-progress-title">服务器正在处理</h2><p id="operation-progress-detail">任务已排队。</p></div></div>
+        <div class="operation-progress-track" id="operation-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="operation-progress-value"></span></div>
+        <strong class="operation-progress-percent" id="operation-progress-percent">0%</strong>
+        <ol class="operation-progress-events" id="operation-progress-events"></ol>
+        <p class="operation-progress-error" id="operation-progress-error" hidden></p>
+      </div>
+      <div class="operation-progress-actions">
+        <button class="secondary-button" type="button" data-action="close-operation-progress" id="operation-progress-close">关闭</button>
+        <button class="secondary-button" type="button" data-action="retry-operation-task" id="operation-progress-retry" hidden>重试</button>
+      </div>
+    </dialog>
+<dialog class="operation-progress-dialog execution-progress-dialog" id="execution-progress-dialog" aria-labelledby="execution-progress-title">
+      <div class="operation-progress-copy">
+        <div class="operation-progress-heading"><span class="operation-progress-state" aria-hidden="true"></span><div><h2 id="execution-progress-title">正在执行验证</h2><p id="execution-progress-detail">正在连接本机 PostgreSQL 容器。</p></div></div>
+        <div class="operation-progress-track indeterminate" id="execution-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuetext="正在执行"><span id="execution-progress-value"></span></div>
+        <ol class="operation-progress-events" id="execution-progress-events"><li>执行期间已锁定工作台操作。</li></ol>
+        <p class="operation-progress-error" id="execution-progress-error" hidden></p>
+      </div>
+      <div class="operation-progress-actions"><button class="primary-button" type="button" data-action="close-execution-progress" id="execution-progress-close" hidden>查看结果</button></div>
+    </dialog>
+<script id="course-query-sql" type="application/json">{"tpch_q5": "SELECT n_name, SUM(l_extendedprice * (1 - l_discount)) AS revenue\nFROM customer, orders, lineitem, supplier, nation, region\nWHERE c_custkey = o_custkey\n  AND l_orderkey = o_orderkey\n  AND l_suppkey = s_suppkey\n  AND c_nationkey = s_nationkey\n  AND s_nationkey = n_nationkey\n  AND n_regionkey = r_regionkey\n  AND r_name = 'ASIA'\n  AND o_orderdate \u003e= DATE '1994-01-01'\n  AND o_orderdate \u003c DATE '1994-01-01' + INTERVAL '1 year'\nGROUP BY n_name\nORDER BY revenue DESC;", "tpch_q17": "SELECT SUM(l_extendedprice) / 7.0 AS avg_yearly\nFROM lineitem, part\nWHERE p_partkey = l_partkey\n  AND p_brand = 'Brand#23'\n  AND p_container = 'MED BOX'\n  AND l_quantity \u003c (\n    SELECT 0.2 * AVG(l_quantity)\n    FROM lineitem\n    WHERE l_partkey = p_partkey\n  );", "tpch_q21": "SELECT s_name, COUNT(*) AS numwait\nFROM supplier, lineitem l1, orders, nation\nWHERE s_suppkey = l1.l_suppkey\n  AND o_orderkey = l1.l_orderkey\n  AND o_orderstatus = 'F'\n  AND l1.l_receiptdate \u003e l1.l_commitdate\n  AND EXISTS (\n    SELECT *\n    FROM lineitem l2\n    WHERE l2.l_orderkey = l1.l_orderkey\n      AND l2.l_suppkey \u003c\u003e l1.l_suppkey\n  )\n  AND NOT EXISTS (\n    SELECT *\n    FROM lineitem l3\n    WHERE l3.l_orderkey = l1.l_orderkey\n      AND l3.l_suppkey \u003c\u003e l1.l_suppkey\n      AND l3.l_receiptdate \u003e l3.l_commitdate\n  )\n  AND s_nationkey = n_nationkey\n  AND n_name = 'SAUDI ARABIA'\nGROUP BY s_name\nORDER BY numwait DESC, s_name\nLIMIT 100;", "tpch_q9": "SELECT nation, o_year, SUM(amount) AS sum_profit\nFROM (\n  SELECT n_name AS nation, EXTRACT(YEAR FROM o_orderdate) AS o_year,\n         l_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity AS amount\n  FROM part, supplier, lineitem, partsupp, orders, nation\n  WHERE s_suppkey = l_suppkey\n    AND ps_suppkey = l_suppkey\n    AND ps_partkey = l_partkey\n    AND p_partkey = l_partkey\n    AND o_orderkey = l_orderkey\n    AND s_nationkey = n_nationkey\n    AND p_name LIKE '%green%'\n) AS profit\nGROUP BY nation, o_year\nORDER BY nation, o_year DESC;"}</script>
+<script id="course-meta" type="application/json">{"student_id": "2024201568", "tpch_database": "tpch_sf10", "tpch_label": "TPC-H SF=10", "dataset": "postgres_tpch_course", "thresholds": {"tpch_q5": 60.0, "tpch_q17": 60.0, "tpch_q21": 60.0, "tpch_q9": 60.0}, "query_ids": ["tpch_q5", "tpch_q17", "tpch_q21", "tpch_q9"], "byok_providers": [{"id": "deepseek", "label": "DeepSeek 官方", "base_url": "https://api.deepseek.com/v1", "default_model": "deepseek-chat", "models": ["deepseek-chat", "deepseek-flash", "deepseek-reasoner"]}, {"id": "dashscope", "label": "阿里云百炼 (DashScope)", "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1", "default_model": "qwen-plus", "models": ["qwen-plus", "qwen-max", "qwen-turbo"]}, {"id": "zhipu", "label": "智谱 GLM", "base_url": "https://open.bigmodel.cn/api/paas/v4", "default_model": "glm-4-plus", "models": ["glm-4-plus", "glm-4-flash"]}, {"id": "siliconflow", "label": "硅基流动 (SiliconFlow)", "base_url": "https://api.siliconflow.cn/v1", "default_model": "deepseek-ai/DeepSeek-V3", "models": ["deepseek-ai/DeepSeek-V3", "Qwen/Qwen2.5-72B-Instruct"]}, {"id": "openai", "label": "OpenAI 官方", "base_url": "https://api.openai.com/v1", "default_model": "gpt-4o-mini", "models": ["gpt-4o-mini", "gpt-4o", "gpt-5-mini"]}, {"id": "custom", "label": "自定义 OpenAI 兼容 HTTPS", "base_url": "", "default_model": "", "models": []}], "mock_llm_stream": false}</script>
+<script src="/static/js/app.js?v=20261209c" defer></script>
+</body>
+</html>

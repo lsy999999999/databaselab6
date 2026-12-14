@@ -1,0 +1,23 @@
+{
+  "calibrated_at": "2026-12-03T13:11:45Z",
+  "host": "dbqo-platform (Alibaba Cloud cn-hangzhou-f ecs.c9i.2xlarge)",
+  "storage": "100 GiB ESSD AutoPL (burst disabled), XFS reflink=1, vmtouch -e eviction",
+  "image": "crpi-vlfwgbu9m7r9aakd.cn-hangzhou.personal.cr.aliyuncs.com/dbqo-course/dbqo-course-image:pg17.11-tpch-sf10-v1",
+  "judge_runtime_image": "postgres:17.11",
+  "resources": {
+    "cpus": 2,
+    "cpuset_cpus": "4,5",
+    "memory_bytes": 4294967296,
+    "memory_swap_bytes": 4294967296,
+    "shm_bytes": 536870912
+  },
+  "repeats": 3,
+  "warmup_runs": 1,
+  "timing": "PostgreSQL EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) Execution Time in milliseconds (single-slot c9i calibration; pending Monday dual-slot <=3% verification)",
+  "search_path": "public",
+  "baseline_indexes": {
+    "tpch_sf10": [
+      "dbqo_baseline_lineitem_partkey_idx"
+    ]
+  }
+}

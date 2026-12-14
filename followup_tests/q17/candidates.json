@@ -1,0 +1,14 @@
+{
+  "1": {
+    "name": "follow_q17_narrow_w1",
+    "sql": "baseline.sql",
+    "config": "narrow_worker1.conf",
+    "catalog": "follow_q17_narrow_w1_catalog.json"
+  },
+  "2": {
+    "name": "follow_q17_narrow_w0",
+    "sql": "baseline.sql",
+    "config": "narrow_worker0.conf",
+    "catalog": "follow_q17_narrow_w0_catalog.json"
+  }
+}

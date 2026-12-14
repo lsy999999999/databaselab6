@@ -1,0 +1,162 @@
+[
+  {
+    "case": "duplicates_strict_cutoff_empty_part_negative_key",
+    "candidate": "window",
+    "passed": true
+  },
+  {
+    "case": "duplicates_strict_cutoff_empty_part_negative_key",
+    "candidate": "lateral_window",
+    "passed": true
+  },
+  {
+    "case": "duplicates_strict_cutoff_empty_part_negative_key",
+    "candidate": "lateral_sum",
+    "passed": true
+  },
+  {
+    "case": "duplicates_strict_cutoff_empty_part_negative_key",
+    "candidate": "lateral_twopass",
+    "passed": true
+  },
+  {
+    "case": "duplicates_strict_cutoff_empty_part_negative_key",
+    "candidate": "array_record",
+    "passed": true
+  },
+  {
+    "case": "duplicates_strict_cutoff_empty_part_negative_key",
+    "candidate": "group_array_record",
+    "passed": true
+  },
+  {
+    "case": "duplicates_strict_cutoff_empty_part_negative_key",
+    "candidate": "group_array_inline",
+    "passed": true
+  },
+  {
+    "case": "duplicates_strict_cutoff_empty_part_negative_key",
+    "candidate": "means_lateral",
+    "passed": true
+  },
+  {
+    "case": "nan_quantity",
+    "candidate": "window",
+    "passed": true
+  },
+  {
+    "case": "nan_quantity",
+    "candidate": "lateral_window",
+    "passed": true
+  },
+  {
+    "case": "nan_quantity",
+    "candidate": "lateral_sum",
+    "passed": true
+  },
+  {
+    "case": "nan_quantity",
+    "candidate": "lateral_twopass",
+    "passed": true
+  },
+  {
+    "case": "nan_quantity",
+    "candidate": "array_record",
+    "passed": true
+  },
+  {
+    "case": "nan_quantity",
+    "candidate": "group_array_record",
+    "passed": true
+  },
+  {
+    "case": "nan_quantity",
+    "candidate": "group_array_inline",
+    "passed": true
+  },
+  {
+    "case": "nan_quantity",
+    "candidate": "means_lateral",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "window",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "lateral_window",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "lateral_sum",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "lateral_twopass",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "array_record",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "group_array_record",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "group_array_inline",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "means_lateral",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "window",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "lateral_window",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "lateral_sum",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "lateral_twopass",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "array_record",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "group_array_record",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "group_array_inline",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "means_lateral",
+    "passed": true
+  }
+]

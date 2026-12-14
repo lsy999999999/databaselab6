@@ -1,0 +1,14 @@
+[
+  {
+    "case": "duplicate_late_lines_names",
+    "passed": true
+  },
+  {
+    "case": "no_saudi",
+    "passed": true
+  },
+  {
+    "case": "all_unfinished",
+    "passed": true
+  }
+]

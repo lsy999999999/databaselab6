@@ -1,0 +1,1 @@
+The client timed out after 40 seconds; the database index subsequently completed and indisvalid=true. Exact local build time is unavailable. No duplicate build was issued. Official judge build time will be reported independently.

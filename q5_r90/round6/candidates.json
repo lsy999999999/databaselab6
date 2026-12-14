@@ -1,0 +1,20 @@
+{
+  "19": {
+    "name": "r6_buffers16",
+    "cache_mb": 16,
+    "sql": "round3/double_initarray.sql",
+    "config": "round6/buffers16.conf"
+  },
+  "20": {
+    "name": "r6_buffers24",
+    "cache_mb": 24,
+    "sql": "round3/double_initarray.sql",
+    "config": "round6/buffers24.conf"
+  },
+  "21": {
+    "name": "r6_buffers48",
+    "cache_mb": 48,
+    "sql": "round3/double_initarray.sql",
+    "config": "round6/buffers48.conf"
+  }
+}

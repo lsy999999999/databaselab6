@@ -1,0 +1,46 @@
+                                                                             QUERY PLAN                                                                              
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=23506638.99..23506639.00 rows=1 width=136)
+   Sort Key: (sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))) DESC
+   CTE country_suppliers
+     ->  GroupAggregate  (cost=5270.28..5420.59 rows=25 width=62)
+           Group Key: n.n_nationkey
+           ->  Sort  (cost=5270.28..5320.28 rows=20000 width=34)
+                 Sort Key: n.n_nationkey, s.s_suppkey
+                 ->  Hash Join  (cost=2.51..3841.51 rows=20000 width=34)
+                       Hash Cond: (s.s_nationkey = n.n_nationkey)
+                       ->  Seq Scan on supplier s  (cost=0.00..3264.00 rows=100000 width=8)
+                       ->  Hash  (cost=2.45..2.45 rows=5 width=30)
+                             ->  Hash Join  (cost=1.07..2.45 rows=5 width=30)
+                                   Hash Cond: (n.n_regionkey = r.r_regionkey)
+                                   ->  Seq Scan on nation n  (cost=0.00..1.25 rows=25 width=34)
+                                   ->  Hash  (cost=1.06..1.06 rows=1 width=4)
+                                         ->  Seq Scan on region r  (cost=0.00..1.06 rows=1 width=4)
+                                               Filter: (r_name = 'ASIA'::bpchar)
+   CTE eligible_pairs
+     ->  HashAggregate  (cost=23500229.60..23500233.10 rows=350 width=112)
+           Group Key: cs.n_name, l_1.l_orderkey, l_1.l_suppkey
+           ->  Nested Loop  (cost=45845.83..23259538.73 rows=32092116 width=112)
+                 ->  Hash Join  (cost=45845.27..124561.54 rows=2292294 width=140)
+                       Hash Cond: (c.c_nationkey = cs.n_nationkey)
+                       ->  Hash Join  (cost=45844.45..93041.68 rows=2292294 width=8)
+                             Hash Cond: (o.o_custkey = c.c_custkey)
+                             ->  Index Only Scan using idx_2024201568_q5_orders_1994 on orders o  (cost=0.43..41180.36 rows=2292294 width=8)
+                             ->  Hash  (cost=27094.02..27094.02 rows=1500000 width=8)
+                                   ->  Index Only Scan using idx_2024201568_q5_customer_nation on customer c  (cost=0.43..27094.02 rows=1500000 width=8)
+                       ->  Hash  (cost=0.50..0.50 rows=25 width=140)
+                             ->  CTE Scan on country_suppliers cs  (cost=0.00..0.50 rows=25 width=140)
+                 ->  Index Scan using lineitem_pkey on lineitem l_1  (cost=0.56..9.95 rows=14 width=8)
+                       Index Cond: (l_orderkey = o.o_orderkey)
+                       Filter: (l_suppkey = ANY (cs.supplier_keys))
+   ->  GroupAggregate  (cost=985.26..985.29 rows=1 width=136)
+         Group Key: p.n_name
+         ->  Sort  (cost=985.26..985.26 rows=1 width=116)
+               Sort Key: p.n_name
+               ->  Nested Loop  (cost=0.56..985.25 rows=1 width=116)
+                     ->  CTE Scan on eligible_pairs p  (cost=0.00..7.00 rows=350 width=112)
+                     ->  Index Scan using idx_2024201568_q5_order_supplier on lineitem l  (cost=0.56..2.78 rows=1 width=20)
+                           Index Cond: ((l_orderkey = p.l_orderkey) AND (l_suppkey = p.l_suppkey))
+ Settings: max_parallel_workers = '2', effective_cache_size = '3GB', jit = 'off', max_parallel_workers_per_gather = '1', random_page_cost = '1.1', work_mem = '64MB'
+(42 rows)
+

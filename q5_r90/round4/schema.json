@@ -1,0 +1,34 @@
+{
+  "columns": [
+    {
+      "attname": "l_discount",
+      "type": "numeric(15,2)",
+      "attnotnull": true
+    },
+    {
+      "attname": "l_extendedprice",
+      "type": "numeric(15,2)",
+      "attnotnull": true
+    },
+    {
+      "attname": "l_linenumber",
+      "type": "integer",
+      "attnotnull": true
+    },
+    {
+      "attname": "l_orderkey",
+      "type": "integer",
+      "attnotnull": true
+    },
+    {
+      "attname": "l_suppkey",
+      "type": "integer",
+      "attnotnull": true
+    }
+  ],
+  "constraints": [
+    "FOREIGN KEY (l_orderkey) REFERENCES orders(o_orderkey)",
+    "FOREIGN KEY (l_partkey, l_suppkey) REFERENCES partsupp(ps_partkey, ps_suppkey)",
+    "PRIMARY KEY (l_orderkey, l_linenumber)"
+  ]
+}

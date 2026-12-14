@@ -1,0 +1,64 @@
+student_id: "2024201568"
+benchmark: postgres_tpch_course
+scale_factor: tpch_sf10
+indexes:
+  - name: idx_2024201568_q5_customer_nation
+    sql: |
+      CREATE INDEX idx_2024201568_q5_customer_nation ON customer (c_nationkey, c_custkey)
+    target_queries: [tpch_q5]
+    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q5.
+  - name: idx_2024201568_q5_order_supplier
+    sql: |
+      CREATE INDEX idx_2024201568_q5_order_supplier ON lineitem (l_orderkey, l_suppkey)
+    target_queries: [tpch_q5]
+    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q5.
+  - name: idx_2024201568_q5_orders_1994
+    sql: |
+      CREATE INDEX idx_2024201568_q5_orders_1994 ON orders (o_orderkey) INCLUDE (o_custkey) WHERE ((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))
+    target_queries: [tpch_q5]
+    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q5.
+statistics:
+  []
+rewrites:
+  - query_id: tpch_q5
+    sql: |
+      SELECT n.n_name, SUM(totals.revenue) AS revenue
+      FROM (
+       SELECT hits.c_nationkey, SUM(hits.line_revenue) AS revenue
+       FROM (
+        SELECT c.c_nationkey, li.l_orderkey, li.l_linenumber,
+               MAX(li.l_extendedprice * (1 - li.l_discount)) AS line_revenue
+        FROM customer c
+        JOIN orders o ON o.o_custkey = c.c_custkey
+        JOIN lineitem k ON k.l_orderkey = o.o_orderkey
+          AND k.l_orderkey >= o.o_orderkey AND k.l_orderkey <= o.o_orderkey
+        JOIN supplier s ON s.s_suppkey = k.l_suppkey AND s.s_nationkey = c.c_nationkey
+        JOIN lineitem li ON li.l_orderkey = k.l_orderkey AND li.l_suppkey = k.l_suppkey
+        WHERE c.c_nationkey = ANY (ARRAY(
+            SELECT cn.n_nationkey FROM nation cn JOIN region cr ON cr.r_regionkey=cn.n_regionkey
+            WHERE cr.r_name='ASIA'
+          ))
+          AND s.s_nationkey = ANY (ARRAY(
+            SELECT sn.n_nationkey FROM nation sn JOIN region sr ON sr.r_regionkey=sn.n_regionkey
+            WHERE sr.r_name='ASIA'
+          ))
+          AND o.o_orderdate >= DATE '1994-01-01'
+          AND o.o_orderdate < DATE '1995-01-01'
+        GROUP BY c.c_nationkey, li.l_orderkey, li.l_linenumber
+       ) hits GROUP BY hits.c_nationkey
+      ) totals JOIN nation n ON n.n_nationkey=totals.c_nationkey
+      GROUP BY n.n_name
+      ORDER BY revenue DESC
+    rationale: Current browser SQL rewrite for TPCH_Q5.
+config: |
+  default_statistics_target = 100
+  effective_cache_size = 3GB
+  enable_parallel_hash = on
+  jit = off
+  maintenance_work_mem = 256MB
+  max_parallel_workers = 1
+  max_parallel_workers_per_gather = 1
+  random_page_cost = 0.5
+  shared_buffers = 24MB
+  work_mem = 64MB
+notes: Replaced from a live local-runner PostgreSQL catalog snapshot before official evaluation.

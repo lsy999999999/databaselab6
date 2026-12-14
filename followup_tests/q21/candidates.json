@@ -1,0 +1,14 @@
+{
+  "1": {
+    "name": "follow_q21_late_with",
+    "sql": "late_status.sql",
+    "config": "baseline.conf",
+    "catalog": "follow_q21_late_with_catalog.json"
+  },
+  "2": {
+    "name": "follow_q21_late_without",
+    "sql": "late_status.sql",
+    "config": "baseline.conf",
+    "catalog": "follow_q21_late_without_catalog.json"
+  }
+}

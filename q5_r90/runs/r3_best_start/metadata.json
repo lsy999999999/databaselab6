@@ -1,0 +1,27 @@
+{
+  "case": "r3_best_start",
+  "started_at": "2026-12-09T01:40:08.923976+08:00",
+  "settings": {
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 11073.974,
+      "planning_ms": 8.372,
+      "wall_seconds": 11.204084209166467,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 5121.191,
+      "planning_ms": 28.572,
+      "wall_seconds": 5.540003292262554,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 5121.191,
+  "completed_at": "2026-12-09T01:40:25.766188+08:00"
+}

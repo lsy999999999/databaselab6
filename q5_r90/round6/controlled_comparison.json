@@ -1,0 +1,14 @@
+[
+  {
+    "cache_mb": 16,
+    "only_shared_buffers_differs": true
+  },
+  {
+    "cache_mb": 24,
+    "only_shared_buffers_differs": true
+  },
+  {
+    "cache_mb": 48,
+    "only_shared_buffers_differs": true
+  }
+]

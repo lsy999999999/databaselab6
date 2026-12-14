@@ -1,0 +1,4 @@
+{
+  "query_id": "tpch_q21",
+  "sql": "SELECT s.s_name,SUM(c.numwait)::bigint AS numwait\nFROM (\n SELECT x.l_suppkey,COUNT(*) AS numwait\n FROM (\n  SELECT l1.l_orderkey,l1.l_suppkey\n  FROM supplier sk JOIN nation n ON n.n_nationkey=sk.s_nationkey\n  JOIN lineitem l1 ON l1.l_suppkey=sk.s_suppkey\n  WHERE n.n_name='SAUDI ARABIA' AND l1.l_receiptdate>l1.l_commitdate\n  AND NOT EXISTS(SELECT 1 FROM lineitem l3 WHERE l3.l_orderkey=l1.l_orderkey\n   AND l3.l_suppkey<>l1.l_suppkey AND l3.l_receiptdate>l3.l_commitdate)\n  OFFSET 0\n ) x\n JOIN orders o ON o.o_orderkey=x.l_orderkey\n WHERE o.o_orderstatus='F'\n AND EXISTS(SELECT 1 FROM lineitem l2 WHERE l2.l_orderkey=x.l_orderkey\n  AND l2.l_suppkey<>x.l_suppkey)\n GROUP BY x.l_suppkey\n) c JOIN supplier s ON s.s_suppkey=c.l_suppkey\nGROUP BY s.s_name ORDER BY numwait DESC,s.s_name LIMIT 100;\n"
+}

@@ -1,0 +1,35 @@
+{
+  "query_id": "tpch_q17",
+  "official_score": 92.5,
+  "status": "completed_improved",
+  "task_id": "judge_R3wWnOdH41aMLUW8",
+  "timing": {
+    "amortized_setup_seconds": 0.00430392,
+    "baseline_seconds": 50.744620000000005,
+    "effective_seconds": 0.08523692000000001,
+    "effective_speedup": 595.3361524560015,
+    "index_build_seconds": 0.860784,
+    "measured_runs_ms": [
+      89.282,
+      82.012,
+      80.933,
+      79.702,
+      78.832
+    ],
+    "raw_speedup": 626.9954159613508,
+    "setup_amortization_runs": 200,
+    "setup_seconds": 0.860784,
+    "speedup": 626.9954159613508,
+    "statistics_build_seconds": 0.0,
+    "tuned_seconds": 0.080933,
+    "warmup_ms": 13686.323
+  },
+  "files": {
+    "sql": "window.sql",
+    "config": "cache512_3.conf",
+    "manifest": "ics_window_cache512_manifest.yaml",
+    "official_receipt": "official_result_4_raw.json",
+    "catalog": "ics_window_cache512_catalog.json"
+  },
+  "local_state": "Local actual settings, Q17 partial index and platform draft match highest official Q17 version; exact Decimal and manifest checks passed. No pending official Q17 task. Q5 saved best remains92.67, shared local database now serves Q17."
+}

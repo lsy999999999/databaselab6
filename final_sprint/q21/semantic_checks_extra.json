@@ -1,0 +1,77 @@
+[
+  {
+    "candidate": "group_range2_ordered",
+    "case": "duplicates",
+    "passed": true
+  },
+  {
+    "candidate": "group_range4_ordered",
+    "case": "duplicates",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2_outer_saudi",
+    "case": "duplicates",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2_ordered",
+    "case": "empty",
+    "passed": true
+  },
+  {
+    "candidate": "group_range4_ordered",
+    "case": "empty",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2_outer_saudi",
+    "case": "empty",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2_ordered",
+    "case": "unfinished",
+    "passed": true
+  },
+  {
+    "candidate": "group_range4_ordered",
+    "case": "unfinished",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2_outer_saudi",
+    "case": "unfinished",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2_ordered",
+    "case": "range_edges",
+    "passed": true
+  },
+  {
+    "candidate": "group_range4_ordered",
+    "case": "range_edges",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2_outer_saudi",
+    "case": "range_edges",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2_ordered",
+    "case": "null_supplier",
+    "passed": true
+  },
+  {
+    "candidate": "group_range4_ordered",
+    "case": "null_supplier",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2_outer_saudi",
+    "case": "null_supplier",
+    "passed": true
+  }
+]

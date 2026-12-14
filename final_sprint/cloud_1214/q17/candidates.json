@@ -1,0 +1,14 @@
+{
+  "1": {
+    "name": "c1214_q17_paired",
+    "sql": "paired.sql",
+    "config": "settings.conf",
+    "catalog": "c1214_q17_paired_catalog.json"
+  },
+  "2": {
+    "name": "c1214_q17_single",
+    "sql": "single.sql",
+    "config": "settings.conf",
+    "catalog": "c1214_q17_single_catalog.json"
+  }
+}

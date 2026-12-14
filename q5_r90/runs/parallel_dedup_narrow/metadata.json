@@ -1,0 +1,42 @@
+{
+  "case": "parallel_dedup_narrow",
+  "started_at": "2026-12-09T00:25:45.065805+08:00",
+  "settings": {
+    "max_parallel_workers_per_gather": "1",
+    "jit": "on"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 14254.672,
+      "planning_ms": 11.801,
+      "wall_seconds": 14.441357708536088,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 4024.555,
+      "planning_ms": 17.739,
+      "wall_seconds": 4.20735558308661,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 2916.963,
+      "planning_ms": 8.928,
+      "wall_seconds": 3.05887483432889,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 3717.721,
+      "planning_ms": 17.383,
+      "wall_seconds": 3.896770041435957,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3717.721,
+  "completed_at": "2026-12-09T00:26:10.785894+08:00"
+}

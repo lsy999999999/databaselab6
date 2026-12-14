@@ -1,0 +1,28 @@
+{
+  "case": "r2_batch512_hash_supplier",
+  "started_at": "2026-12-09T01:11:31.294453+08:00",
+  "settings": {
+    "jit": "off",
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 20426.892,
+      "planning_ms": 3.256,
+      "wall_seconds": 20.676807207986712,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 15171.369,
+      "planning_ms": 5.886,
+      "wall_seconds": 15.503221666440368,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 15171.369,
+  "completed_at": "2026-12-09T01:12:07.733775+08:00"
+}

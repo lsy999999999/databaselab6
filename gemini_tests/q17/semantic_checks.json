@@ -1,0 +1,50 @@
+[
+  {
+    "query": "q17",
+    "case": "duplicates_threshold_empty_negative",
+    "candidate": "lateral_sum",
+    "passed": true
+  },
+  {
+    "query": "q17",
+    "case": "duplicates_threshold_empty_negative",
+    "candidate": "array_sum",
+    "passed": true
+  },
+  {
+    "query": "q17",
+    "case": "nan_quantity",
+    "candidate": "lateral_sum",
+    "passed": true
+  },
+  {
+    "query": "q17",
+    "case": "nan_quantity",
+    "candidate": "array_sum",
+    "passed": true
+  },
+  {
+    "query": "q17",
+    "case": "nan_price",
+    "candidate": "lateral_sum",
+    "passed": true
+  },
+  {
+    "query": "q17",
+    "case": "nan_price",
+    "candidate": "array_sum",
+    "passed": true
+  },
+  {
+    "query": "q17",
+    "case": "empty",
+    "candidate": "lateral_sum",
+    "passed": true
+  },
+  {
+    "query": "q17",
+    "case": "empty",
+    "candidate": "array_sum",
+    "passed": true
+  }
+]

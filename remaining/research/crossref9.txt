@@ -1,0 +1,42 @@
+[
+  {
+    "title": [
+      "Advanced Join Query Optimization Using Firefly and Reinforcement Learning Techniques on TPC-H Dataset"
+    ],
+    "DOI": "10.62441/nano-ntp.v20is14.57",
+    "URL": "https://doi.org/10.62441/nano-ntp.v20is14.57",
+    "abstract": null
+  },
+  {
+    "title": [
+      "Advanced Join Query Optimization Using Firefly and Reinforcement Learning Techniques on TPC-H Dataset"
+    ],
+    "DOI": "10.62441/nano-ntp.vi.2860",
+    "URL": "https://doi.org/10.62441/nano-ntp.vi.2860",
+    "abstract": "<jats:p>Join query optimization is a critical component of database management systems (DBMS), significantly influencing their performance and efficiency. This study delves into advanced optimization techniques by employing the Firefly Algorithm and its hybrid integrations with Deep Q-Network (DQN) and Double Deep Q-Network (DDQN) methodologies. Utilizing the TPC-H benchmark dataset, we rigorously evaluate the efficacy of these algorithms in optimizing complex join queries. The Firefly Algorithm, inspired by the luminescent communication of fireflies, serves as a powerful metaheuristic optimization technique, adept at navigating vast search spaces. To augment this method, we incorporate reinforcement learning via DQN and DDQN, enhancing the algorithm's capability to balance exploration and exploitation during the optimization process. Our empirical analysis reveals substantial performance gains with the hybrid DQN-Firefly and DDQN-Firefly approaches compared to the standalone Firefly Algorithm. These findings underscore the potential of these hybrid methods for practical implementation in database management systems, promising improved query optimization and overall system performance.</jats:p>"
+  },
+  {
+    "title": [
+      "Reinforcement Learning for Join Order Optimization in PostgreSQL: Query Rewriting and Evaluation on JOB and TPC-H Benchmarks"
+    ],
+    "DOI": "10.38094/jastt7031087",
+    "URL": "https://doi.org/10.38094/jastt7031087",
+    "abstract": "<jats:p>Join order optimization is a critical combinatorial problem in query processing. This paper applies reinforcement learning (RL) techniques to the join order optimization task in PostgreSQL by implementing and evaluating three separate RL-based optimizers: Proximal Policy Optimization (PPO), Deep Q-Network (DQN), and Advantage Actor-Critic (A2C). Each method is trained on the Join Order Benchmark (JOB) and evaluated on both JOB and TPC-H workloads. Performance is compared against PostgreSQL’s default planner without join reordering (PG-Old) and the built-in PostgreSQL optimizer with reordering enabled (PG-Join). Results show that RL-based methods significantly reduce execution times compared to PG-Old and often perform on par with or better than PG-Join, especially for complex multi-join queries. Among the tested methods, PPO achieves the most consistent improvements, with up to 4.47× average speedup over PG-Old on JOB and measurable gains on TPC-H. These findings demonstrate the potential of reinforcement learning as a practical and adaptive approach to join order optimization in relational databases.</jats:p>"
+  },
+  {
+    "title": [
+      "MySQL Select Query Optimization Using Self-Join"
+    ],
+    "DOI": "10.36227/techrxiv.22336240.v1",
+    "URL": "https://doi.org/10.36227/techrxiv.22336240.v1",
+    "abstract": "<jats:p>The challenge of query execution in MySQL involves the efficient and\naccurate processing of SQL queries to retrieve, manipulate, and store\ndata in a database. It requires optimizing the query execution plan,\nidentifying and resolving performance issues, and ensuring data\nintegrity and security. The challenge lies in balancing the trade-offs\nbetween query complexity, database size, system resources, and user\nrequirements. Choosing the right approach depends on the specific\ncharacteristics of the data and workload. Therefore, in this paper, we\nhave applied various techniques to get optimized results.</jats:p>"
+  },
+  {
+    "title": [
+      "MySQL Select Query Optimization Using Self-Join"
+    ],
+    "DOI": "10.36227/techrxiv.22336240",
+    "URL": "https://doi.org/10.36227/techrxiv.22336240",
+    "abstract": "<jats:p>&lt;p&gt; The challenge of query execution in MySQL involves the efficient and accurate processing of SQL queries to retrieve, manipulate, and store data in a database. It requires optimizing the query execution plan, identifying and resolving performance issues, and ensuring data integrity and security. The challenge lies in balancing the trade-offs between query complexity, database size, system resources, and user requirements. Choosing the right approach depends on the specific characteristics of the data and workload. Therefore, in this paper, we have applied various techniques to get optimized results. &lt;/p&gt;</jats:p>"
+  }
+]

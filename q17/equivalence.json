@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "methods": [
+    "original",
+    "window",
+    "aggregate"
+  ],
+  "comparison": "Original SQL, both rewrites and teacher expected CSV match exactly using Decimal.",
+  "avg_yearly": "3295493.512857142857"
+}

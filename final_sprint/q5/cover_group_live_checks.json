@@ -1,0 +1,5 @@
+{
+  "cover_index_only_scan": true,
+  "partial_aggregate_under_gather": true,
+  "partial_aggregate_strategy": "Sorted"
+}

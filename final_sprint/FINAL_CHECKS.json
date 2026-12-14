@@ -1,0 +1,41 @@
+{
+  "q17": {
+    "best_score": 93.79,
+    "attempts": [],
+    "best_manifest_valid": true
+  },
+  "q21": {
+    "best_score": 98.22,
+    "attempts": [
+      {
+        "round": "1",
+        "task_id": "judge_f2ojYsCm7c6y0pJI",
+        "status": "succeeded",
+        "correct": true,
+        "score": 98.12,
+        "accepted_manifest_matches_saved": true
+      }
+    ],
+    "best_manifest_valid": true
+  },
+  "q5": {
+    "best_score": 92.67,
+    "attempts": [
+      {
+        "round": "1",
+        "task_id": "judge_J11NcBl5nQhtHgJj",
+        "status": "succeeded",
+        "correct": true,
+        "score": 89.01,
+        "accepted_manifest_matches_saved": true
+      }
+    ],
+    "best_manifest_valid": true
+  },
+  "q9_no_new_submission": true,
+  "current_local_query": "tpch_q5",
+  "q5_best_catalog_and_22_settings_match": true,
+  "q5_final_draft_valid": true,
+  "total": 384.68,
+  "verified_at": "2026-12-11T13:37:37.008661+08:00"
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "case": "duplicate_supplier_and_names_boundaries",
+    "candidate": "dedup_keys",
+    "passed": true
+  },
+  {
+    "case": "duplicate_supplier_and_names_boundaries",
+    "candidate": "dedup_keys_group",
+    "passed": true
+  },
+  {
+    "case": "duplicate_supplier_and_names_boundaries",
+    "candidate": "dedup_keys_nation",
+    "passed": true
+  },
+  {
+    "case": "duplicate_supplier_and_names_boundaries",
+    "candidate": "dedup_keys_ordered",
+    "passed": true
+  },
+  {
+    "case": "duplicate_supplier_and_names_boundaries",
+    "candidate": "dedup_keys_nation_group",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "dedup_keys",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "dedup_keys_group",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "dedup_keys_nation",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "dedup_keys_ordered",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "dedup_keys_nation_group",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "dedup_keys",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "dedup_keys_group",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "dedup_keys_nation",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "dedup_keys_ordered",
+    "passed": true
+  },
+  {
+    "case": "empty_qualifying",
+    "candidate": "dedup_keys_nation_group",
+    "passed": true
+  }
+]

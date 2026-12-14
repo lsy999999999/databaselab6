@@ -1,0 +1,878 @@
+{
+  "ok": true,
+  "query_id": "tpch_q5",
+  "database": "tpch_sf10",
+  "source": "local-runner",
+  "sql": "SELECT n.n_name, SUM(totals.revenue) AS revenue\nFROM (\n SELECT hits.c_nationkey, SUM(hits.line_revenue) AS revenue\n FROM (\n  SELECT c.c_nationkey, li.l_orderkey, li.l_linenumber,\n         MAX(li.l_extendedprice * (1 - li.l_discount)) AS line_revenue\n  FROM customer c\n  JOIN orders o ON o.o_custkey = c.c_custkey\n  JOIN lineitem k ON k.l_orderkey = o.o_orderkey\n    AND k.l_orderkey >= o.o_orderkey AND k.l_orderkey <= o.o_orderkey\n  JOIN supplier s ON s.s_suppkey = k.l_suppkey AND s.s_nationkey = c.c_nationkey\n  JOIN lineitem li ON li.l_orderkey = k.l_orderkey AND li.l_suppkey = k.l_suppkey\n  WHERE c.c_nationkey = ANY (ARRAY(\n      SELECT cn.n_nationkey FROM nation cn JOIN region cr ON cr.r_regionkey=cn.n_regionkey\n      WHERE cr.r_name='ASIA'\n    ))\n    AND s.s_nationkey = ANY (ARRAY(\n      SELECT sn.n_nationkey FROM nation sn JOIN region sr ON sr.r_regionkey=sn.n_regionkey\n      WHERE sr.r_name='ASIA'\n    ))\n    AND o.o_orderdate >= DATE '1994-01-01'\n    AND o.o_orderdate < DATE '1995-01-01'\n  GROUP BY c.c_nationkey, li.l_orderkey, li.l_linenumber\n ) hits GROUP BY hits.c_nationkey\n) totals JOIN nation n ON n.n_nationkey=totals.c_nationkey\nGROUP BY n.n_name\nORDER BY revenue DESC",
+  "analyze": false,
+  "plan_json": {
+    "Plan": {
+      "Node Type": "Sort",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 736579.06,
+      "Total Cost": 736579.07,
+      "Plan Rows": 1,
+      "Plan Width": 58,
+      "Sort Key": [
+        "(sum((sum((max((li.l_extendedprice * ('1'::numeric - li.l_discount)))))))) DESC"
+      ],
+      "Plans": [
+        {
+          "Node Type": "Aggregate",
+          "Strategy": "Sorted",
+          "Partial Mode": "Simple",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 736579.03,
+          "Total Cost": 736579.05,
+          "Plan Rows": 1,
+          "Plan Width": 58,
+          "Group Key": [
+            "n.n_name"
+          ],
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 736579.03,
+              "Total Cost": 736579.03,
+              "Plan Rows": 1,
+              "Plan Width": 58,
+              "Sort Key": [
+                "n.n_name"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Nested Loop",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Inner",
+                  "Startup Cost": 736577.86,
+                  "Total Cost": 736579.02,
+                  "Plan Rows": 1,
+                  "Plan Width": 58,
+                  "Inner Unique": true,
+                  "Plans": [
+                    {
+                      "Node Type": "Aggregate",
+                      "Strategy": "Sorted",
+                      "Partial Mode": "Simple",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 736577.72,
+                      "Total Cost": 736577.78,
+                      "Plan Rows": 1,
+                      "Plan Width": 36,
+                      "Group Key": [
+                        "c.c_nationkey"
+                      ],
+                      "Plans": [
+                        {
+                          "Node Type": "Aggregate",
+                          "Strategy": "Sorted",
+                          "Partial Mode": "Simple",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Startup Cost": 736577.72,
+                          "Total Cost": 736577.75,
+                          "Plan Rows": 1,
+                          "Plan Width": 44,
+                          "Group Key": [
+                            "c.c_nationkey",
+                            "li.l_orderkey",
+                            "li.l_linenumber"
+                          ],
+                          "Plans": [
+                            {
+                              "Node Type": "Hash Join",
+                              "Parent Relationship": "InitPlan",
+                              "Subplan Name": "InitPlan 1",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Join Type": "Inner",
+                              "Startup Cost": 1.07,
+                              "Total Cost": 2.45,
+                              "Plan Rows": 5,
+                              "Plan Width": 4,
+                              "Inner Unique": true,
+                              "Hash Cond": "(cn.n_regionkey = cr.r_regionkey)",
+                              "Plans": [
+                                {
+                                  "Node Type": "Seq Scan",
+                                  "Parent Relationship": "Outer",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Relation Name": "nation",
+                                  "Alias": "cn",
+                                  "Startup Cost": 0.0,
+                                  "Total Cost": 1.25,
+                                  "Plan Rows": 25,
+                                  "Plan Width": 8
+                                },
+                                {
+                                  "Node Type": "Hash",
+                                  "Parent Relationship": "Inner",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Startup Cost": 1.06,
+                                  "Total Cost": 1.06,
+                                  "Plan Rows": 1,
+                                  "Plan Width": 4,
+                                  "Plans": [
+                                    {
+                                      "Node Type": "Seq Scan",
+                                      "Parent Relationship": "Outer",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Relation Name": "region",
+                                      "Alias": "cr",
+                                      "Startup Cost": 0.0,
+                                      "Total Cost": 1.06,
+                                      "Plan Rows": 1,
+                                      "Plan Width": 4,
+                                      "Filter": "(r_name = 'ASIA'::bpchar)"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "Node Type": "Hash Join",
+                              "Parent Relationship": "InitPlan",
+                              "Subplan Name": "InitPlan 2",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Join Type": "Inner",
+                              "Startup Cost": 1.07,
+                              "Total Cost": 2.45,
+                              "Plan Rows": 5,
+                              "Plan Width": 4,
+                              "Inner Unique": true,
+                              "Hash Cond": "(sn.n_regionkey = sr.r_regionkey)",
+                              "Plans": [
+                                {
+                                  "Node Type": "Seq Scan",
+                                  "Parent Relationship": "Outer",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Relation Name": "nation",
+                                  "Alias": "sn",
+                                  "Startup Cost": 0.0,
+                                  "Total Cost": 1.25,
+                                  "Plan Rows": 25,
+                                  "Plan Width": 8
+                                },
+                                {
+                                  "Node Type": "Hash",
+                                  "Parent Relationship": "Inner",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Startup Cost": 1.06,
+                                  "Total Cost": 1.06,
+                                  "Plan Rows": 1,
+                                  "Plan Width": 4,
+                                  "Plans": [
+                                    {
+                                      "Node Type": "Seq Scan",
+                                      "Parent Relationship": "Outer",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Relation Name": "region",
+                                      "Alias": "sr",
+                                      "Startup Cost": 0.0,
+                                      "Total Cost": 1.06,
+                                      "Plan Rows": 1,
+                                      "Plan Width": 4,
+                                      "Filter": "(r_name = 'ASIA'::bpchar)"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "Node Type": "Sort",
+                              "Parent Relationship": "Outer",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Startup Cost": 736572.83,
+                              "Total Cost": 736572.83,
+                              "Plan Rows": 1,
+                              "Plan Width": 24,
+                              "Sort Key": [
+                                "c.c_nationkey",
+                                "li.l_orderkey",
+                                "li.l_linenumber"
+                              ],
+                              "Plans": [
+                                {
+                                  "Node Type": "Gather",
+                                  "Parent Relationship": "Outer",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Startup Cost": 16279.09,
+                                  "Total Cost": 736572.82,
+                                  "Plan Rows": 1,
+                                  "Plan Width": 24,
+                                  "Workers Planned": 1,
+                                  "Single Copy": false,
+                                  "Plans": [
+                                    {
+                                      "Node Type": "Nested Loop",
+                                      "Parent Relationship": "Outer",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Join Type": "Inner",
+                                      "Startup Cost": 15279.09,
+                                      "Total Cost": 735572.72,
+                                      "Plan Rows": 1,
+                                      "Plan Width": 24,
+                                      "Inner Unique": false,
+                                      "Join Filter": "(s.s_suppkey = li.l_suppkey)",
+                                      "Plans": [
+                                        {
+                                          "Node Type": "Hash Join",
+                                          "Parent Relationship": "Outer",
+                                          "Parallel Aware": true,
+                                          "Async Capable": false,
+                                          "Join Type": "Inner",
+                                          "Startup Cost": 15278.52,
+                                          "Total Cost": 731706.95,
+                                          "Plan Rows": 2661,
+                                          "Plan Width": 20,
+                                          "Inner Unique": true,
+                                          "Hash Cond": "((k.l_suppkey = s.s_suppkey) AND (c.c_nationkey = s.s_nationkey))",
+                                          "Plans": [
+                                            {
+                                              "Node Type": "Nested Loop",
+                                              "Parent Relationship": "Outer",
+                                              "Parallel Aware": false,
+                                              "Async Capable": false,
+                                              "Join Type": "Inner",
+                                              "Startup Cost": 11395.26,
+                                              "Total Cost": 726769.4,
+                                              "Plan Rows": 200816,
+                                              "Plan Width": 16,
+                                              "Inner Unique": false,
+                                              "Plans": [
+                                                {
+                                                  "Node Type": "Hash Join",
+                                                  "Parent Relationship": "Outer",
+                                                  "Parallel Aware": true,
+                                                  "Async Capable": false,
+                                                  "Join Type": "Inner",
+                                                  "Startup Cost": 11394.69,
+                                                  "Total Cost": 42928.95,
+                                                  "Plan Rows": 451942,
+                                                  "Plan Width": 8,
+                                                  "Inner Unique": true,
+                                                  "Hash Cond": "(o.o_custkey = c.c_custkey)",
+                                                  "Plans": [
+                                                    {
+                                                      "Node Type": "Index Only Scan",
+                                                      "Parent Relationship": "Outer",
+                                                      "Parallel Aware": true,
+                                                      "Async Capable": false,
+                                                      "Scan Direction": "Forward",
+                                                      "Index Name": "idx_2024201568_q5_orders_1994",
+                                                      "Relation Name": "orders",
+                                                      "Alias": "o",
+                                                      "Startup Cost": 0.43,
+                                                      "Total Cost": 27995.11,
+                                                      "Plan Rows": 1348408,
+                                                      "Plan Width": 8
+                                                    },
+                                                    {
+                                                      "Node Type": "Hash",
+                                                      "Parent Relationship": "Inner",
+                                                      "Parallel Aware": true,
+                                                      "Async Capable": false,
+                                                      "Startup Cost": 7697.56,
+                                                      "Total Cost": 7697.56,
+                                                      "Plan Rows": 295736,
+                                                      "Plan Width": 8,
+                                                      "Plans": [
+                                                        {
+                                                          "Node Type": "Index Only Scan",
+                                                          "Parent Relationship": "Outer",
+                                                          "Parallel Aware": true,
+                                                          "Async Capable": false,
+                                                          "Scan Direction": "Forward",
+                                                          "Index Name": "idx_2024201568_q5_customer_nation",
+                                                          "Relation Name": "customer",
+                                                          "Alias": "c",
+                                                          "Startup Cost": 0.43,
+                                                          "Total Cost": 7697.56,
+                                                          "Plan Rows": 295736,
+                                                          "Plan Width": 8,
+                                                          "Index Cond": "(c_nationkey = ANY ((InitPlan 1).col1))"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "Node Type": "Index Only Scan",
+                                                  "Parent Relationship": "Inner",
+                                                  "Parallel Aware": false,
+                                                  "Async Capable": false,
+                                                  "Scan Direction": "Forward",
+                                                  "Index Name": "idx_2024201568_q5_order_supplier",
+                                                  "Relation Name": "lineitem",
+                                                  "Alias": "k",
+                                                  "Startup Cost": 0.56,
+                                                  "Total Cost": 1.35,
+                                                  "Plan Rows": 16,
+                                                  "Plan Width": 8,
+                                                  "Index Cond": "((l_orderkey >= o.o_orderkey) AND (l_orderkey <= o.o_orderkey) AND (l_orderkey = o.o_orderkey))"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "Node Type": "Hash",
+                                              "Parent Relationship": "Inner",
+                                              "Parallel Aware": true,
+                                              "Async Capable": false,
+                                              "Startup Cost": 3587.53,
+                                              "Total Cost": 3587.53,
+                                              "Plan Rows": 19716,
+                                              "Plan Width": 8,
+                                              "Plans": [
+                                                {
+                                                  "Node Type": "Seq Scan",
+                                                  "Parent Relationship": "Outer",
+                                                  "Parallel Aware": true,
+                                                  "Async Capable": false,
+                                                  "Relation Name": "supplier",
+                                                  "Alias": "s",
+                                                  "Startup Cost": 0.0,
+                                                  "Total Cost": 3587.53,
+                                                  "Plan Rows": 19716,
+                                                  "Plan Width": 8,
+                                                  "Filter": "(s_nationkey = ANY ((InitPlan 2).col1))"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "Node Type": "Index Scan",
+                                          "Parent Relationship": "Inner",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Scan Direction": "Forward",
+                                          "Index Name": "idx_2024201568_q5_order_supplier",
+                                          "Relation Name": "lineitem",
+                                          "Alias": "li",
+                                          "Startup Cost": 0.56,
+                                          "Total Cost": 1.44,
+                                          "Plan Rows": 1,
+                                          "Plan Width": 24,
+                                          "Index Cond": "((l_orderkey = k.l_orderkey) AND (l_suppkey = k.l_suppkey))"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "nation_pkey",
+                      "Relation Name": "nation",
+                      "Alias": "n",
+                      "Startup Cost": 0.14,
+                      "Total Cost": 1.15,
+                      "Plan Rows": 1,
+                      "Plan Width": 30,
+                      "Index Cond": "(n_nationkey = c.c_nationkey)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_text": "Sort (cost=736579.06..736579.07 rows=1 width=58)\n  Sort Key: (sum((sum((max((li.l_extendedprice * ('1'::numeric - li.l_discount)))))))) DESC\n  ->  Aggregate (cost=736579.03..736579.05 rows=1 width=58)\n      Group Key: n.n_name\n      ->  Sort (cost=736579.03..736579.03 rows=1 width=58)\n          Sort Key: n.n_name\n          ->  Nested Loop (cost=736577.86..736579.02 rows=1 width=58)\n              ->  Aggregate (cost=736577.72..736577.78 rows=1 width=36)\n                  Group Key: c.c_nationkey\n                  ->  Aggregate (cost=736577.72..736577.75 rows=1 width=44)\n                      Group Key: c.c_nationkey, li.l_orderkey, li.l_linenumber\n                      ->  Hash Join (cost=1.07..2.45 rows=5 width=4)\n                          Hash Cond: (cn.n_regionkey = cr.r_regionkey)\n                          SubPlan: InitPlan 1\n                          ->  Seq Scan on nation cn (cost=0.00..1.25 rows=25 width=8)\n                          ->  Hash (cost=1.06..1.06 rows=1 width=4)\n                              ->  Seq Scan on region cr (cost=0.00..1.06 rows=1 width=4)\n                                  Filter: (r_name = 'ASIA'::bpchar)\n                      ->  Hash Join (cost=1.07..2.45 rows=5 width=4)\n                          Hash Cond: (sn.n_regionkey = sr.r_regionkey)\n                          SubPlan: InitPlan 2\n                          ->  Seq Scan on nation sn (cost=0.00..1.25 rows=25 width=8)\n                          ->  Hash (cost=1.06..1.06 rows=1 width=4)\n                              ->  Seq Scan on region sr (cost=0.00..1.06 rows=1 width=4)\n                                  Filter: (r_name = 'ASIA'::bpchar)\n                      ->  Sort (cost=736572.83..736572.83 rows=1 width=24)\n                          Sort Key: c.c_nationkey, li.l_orderkey, li.l_linenumber\n                          ->  Gather (cost=16279.09..736572.82 rows=1 width=24)\n                              Workers Planned: 1\n                              ->  Nested Loop (cost=15279.09..735572.72 rows=1 width=24)\n                                  Join Filter: (s.s_suppkey = li.l_suppkey)\n                                  ->  Hash Join (cost=15278.52..731706.95 rows=2661 width=20)\n                                      Hash Cond: ((k.l_suppkey = s.s_suppkey) AND (c.c_nationkey = s.s_nationkey))\n                                      ->  Nested Loop (cost=11395.26..726769.40 rows=200816 width=16)\n                                          ->  Hash Join (cost=11394.69..42928.95 rows=451942 width=8)\n                                              Hash Cond: (o.o_custkey = c.c_custkey)\n                                              ->  Index Only Scan using idx_2024201568_q5_orders_1994 on orders o (cost=0.43..27995.11 rows=1348408 width=8)\n                                              ->  Hash (cost=7697.56..7697.56 rows=295736 width=8)\n                                                  ->  Index Only Scan using idx_2024201568_q5_customer_nation on customer c (cost=0.43..7697.56 rows=295736 width=8)\n                                                      Index Cond: (c_nationkey = ANY ((InitPlan 1).col1))\n                                          ->  Index Only Scan using idx_2024201568_q5_order_supplier on lineitem k (cost=0.56..1.35 rows=16 width=8)\n                                              Index Cond: ((l_orderkey >= o.o_orderkey) AND (l_orderkey <= o.o_orderkey) AND (l_orderkey = o.o_orderkey))\n                                      ->  Hash (cost=3587.53..3587.53 rows=19716 width=8)\n                                          ->  Seq Scan on supplier s (cost=0.00..3587.53 rows=19716 width=8)\n                                              Filter: (s_nationkey = ANY ((InitPlan 2).col1))\n                                  ->  Index Scan using idx_2024201568_q5_order_supplier on lineitem li (cost=0.56..1.44 rows=1 width=24)\n                                      Index Cond: ((l_orderkey = k.l_orderkey) AND (l_suppkey = k.l_suppkey))\n              ->  Index Scan using nation_pkey on nation n (cost=0.14..1.15 rows=1 width=30)\n                  Index Cond: (n_nationkey = c.c_nationkey)",
+  "plan_summary": {
+    "node_type": "Sort",
+    "relation": null,
+    "index": null,
+    "join_type": null,
+    "plan_rows": 1,
+    "actual_rows": null,
+    "actual_loops": null,
+    "actual_total_time_ms": null,
+    "shared_hit_blocks": 0,
+    "shared_read_blocks": 0,
+    "temp_read_blocks": 0,
+    "temp_written_blocks": 0,
+    "children": [
+      {
+        "node_type": "Aggregate",
+        "relation": null,
+        "index": null,
+        "join_type": null,
+        "plan_rows": 1,
+        "actual_rows": null,
+        "actual_loops": null,
+        "actual_total_time_ms": null,
+        "shared_hit_blocks": 0,
+        "shared_read_blocks": 0,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0,
+        "children": [
+          {
+            "node_type": "Sort",
+            "relation": null,
+            "index": null,
+            "join_type": null,
+            "plan_rows": 1,
+            "actual_rows": null,
+            "actual_loops": null,
+            "actual_total_time_ms": null,
+            "shared_hit_blocks": 0,
+            "shared_read_blocks": 0,
+            "temp_read_blocks": 0,
+            "temp_written_blocks": 0,
+            "children": [
+              {
+                "node_type": "Nested Loop",
+                "relation": null,
+                "index": null,
+                "join_type": "Inner",
+                "plan_rows": 1,
+                "actual_rows": null,
+                "actual_loops": null,
+                "actual_total_time_ms": null,
+                "shared_hit_blocks": 0,
+                "shared_read_blocks": 0,
+                "temp_read_blocks": 0,
+                "temp_written_blocks": 0,
+                "children": [
+                  {
+                    "node_type": "Aggregate",
+                    "relation": null,
+                    "index": null,
+                    "join_type": null,
+                    "plan_rows": 1,
+                    "actual_rows": null,
+                    "actual_loops": null,
+                    "actual_total_time_ms": null,
+                    "shared_hit_blocks": 0,
+                    "shared_read_blocks": 0,
+                    "temp_read_blocks": 0,
+                    "temp_written_blocks": 0,
+                    "children": [
+                      {
+                        "node_type": "Aggregate",
+                        "relation": null,
+                        "index": null,
+                        "join_type": null,
+                        "plan_rows": 1,
+                        "actual_rows": null,
+                        "actual_loops": null,
+                        "actual_total_time_ms": null,
+                        "shared_hit_blocks": 0,
+                        "shared_read_blocks": 0,
+                        "temp_read_blocks": 0,
+                        "temp_written_blocks": 0,
+                        "children": [
+                          {
+                            "node_type": "Hash Join",
+                            "relation": null,
+                            "index": null,
+                            "join_type": "Inner",
+                            "plan_rows": 5,
+                            "actual_rows": null,
+                            "actual_loops": null,
+                            "actual_total_time_ms": null,
+                            "shared_hit_blocks": 0,
+                            "shared_read_blocks": 0,
+                            "temp_read_blocks": 0,
+                            "temp_written_blocks": 0,
+                            "children": [
+                              {
+                                "node_type": "Seq Scan",
+                                "relation": "nation",
+                                "index": null,
+                                "join_type": null,
+                                "plan_rows": 25,
+                                "actual_rows": null,
+                                "actual_loops": null,
+                                "actual_total_time_ms": null,
+                                "shared_hit_blocks": 0,
+                                "shared_read_blocks": 0,
+                                "temp_read_blocks": 0,
+                                "temp_written_blocks": 0,
+                                "children": []
+                              },
+                              {
+                                "node_type": "Hash",
+                                "relation": null,
+                                "index": null,
+                                "join_type": null,
+                                "plan_rows": 1,
+                                "actual_rows": null,
+                                "actual_loops": null,
+                                "actual_total_time_ms": null,
+                                "shared_hit_blocks": 0,
+                                "shared_read_blocks": 0,
+                                "temp_read_blocks": 0,
+                                "temp_written_blocks": 0,
+                                "children": [
+                                  {
+                                    "node_type": "Seq Scan",
+                                    "relation": "region",
+                                    "index": null,
+                                    "join_type": null,
+                                    "plan_rows": 1,
+                                    "actual_rows": null,
+                                    "actual_loops": null,
+                                    "actual_total_time_ms": null,
+                                    "shared_hit_blocks": 0,
+                                    "shared_read_blocks": 0,
+                                    "temp_read_blocks": 0,
+                                    "temp_written_blocks": 0,
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "node_type": "Hash Join",
+                            "relation": null,
+                            "index": null,
+                            "join_type": "Inner",
+                            "plan_rows": 5,
+                            "actual_rows": null,
+                            "actual_loops": null,
+                            "actual_total_time_ms": null,
+                            "shared_hit_blocks": 0,
+                            "shared_read_blocks": 0,
+                            "temp_read_blocks": 0,
+                            "temp_written_blocks": 0,
+                            "children": [
+                              {
+                                "node_type": "Seq Scan",
+                                "relation": "nation",
+                                "index": null,
+                                "join_type": null,
+                                "plan_rows": 25,
+                                "actual_rows": null,
+                                "actual_loops": null,
+                                "actual_total_time_ms": null,
+                                "shared_hit_blocks": 0,
+                                "shared_read_blocks": 0,
+                                "temp_read_blocks": 0,
+                                "temp_written_blocks": 0,
+                                "children": []
+                              },
+                              {
+                                "node_type": "Hash",
+                                "relation": null,
+                                "index": null,
+                                "join_type": null,
+                                "plan_rows": 1,
+                                "actual_rows": null,
+                                "actual_loops": null,
+                                "actual_total_time_ms": null,
+                                "shared_hit_blocks": 0,
+                                "shared_read_blocks": 0,
+                                "temp_read_blocks": 0,
+                                "temp_written_blocks": 0,
+                                "children": [
+                                  {
+                                    "node_type": "Seq Scan",
+                                    "relation": "region",
+                                    "index": null,
+                                    "join_type": null,
+                                    "plan_rows": 1,
+                                    "actual_rows": null,
+                                    "actual_loops": null,
+                                    "actual_total_time_ms": null,
+                                    "shared_hit_blocks": 0,
+                                    "shared_read_blocks": 0,
+                                    "temp_read_blocks": 0,
+                                    "temp_written_blocks": 0,
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "node_type": "Sort",
+                            "relation": null,
+                            "index": null,
+                            "join_type": null,
+                            "plan_rows": 1,
+                            "actual_rows": null,
+                            "actual_loops": null,
+                            "actual_total_time_ms": null,
+                            "shared_hit_blocks": 0,
+                            "shared_read_blocks": 0,
+                            "temp_read_blocks": 0,
+                            "temp_written_blocks": 0,
+                            "children": [
+                              {
+                                "node_type": "Gather",
+                                "relation": null,
+                                "index": null,
+                                "join_type": null,
+                                "plan_rows": 1,
+                                "actual_rows": null,
+                                "actual_loops": null,
+                                "actual_total_time_ms": null,
+                                "shared_hit_blocks": 0,
+                                "shared_read_blocks": 0,
+                                "temp_read_blocks": 0,
+                                "temp_written_blocks": 0,
+                                "children": [
+                                  {
+                                    "node_type": "Nested Loop",
+                                    "relation": null,
+                                    "index": null,
+                                    "join_type": "Inner",
+                                    "plan_rows": 1,
+                                    "actual_rows": null,
+                                    "actual_loops": null,
+                                    "actual_total_time_ms": null,
+                                    "shared_hit_blocks": 0,
+                                    "shared_read_blocks": 0,
+                                    "temp_read_blocks": 0,
+                                    "temp_written_blocks": 0,
+                                    "children": [
+                                      {
+                                        "node_type": "Hash Join",
+                                        "relation": null,
+                                        "index": null,
+                                        "join_type": "Inner",
+                                        "plan_rows": 2661,
+                                        "actual_rows": null,
+                                        "actual_loops": null,
+                                        "actual_total_time_ms": null,
+                                        "shared_hit_blocks": 0,
+                                        "shared_read_blocks": 0,
+                                        "temp_read_blocks": 0,
+                                        "temp_written_blocks": 0,
+                                        "children": [
+                                          {
+                                            "node_type": "Nested Loop",
+                                            "relation": null,
+                                            "index": null,
+                                            "join_type": "Inner",
+                                            "plan_rows": 200816,
+                                            "actual_rows": null,
+                                            "actual_loops": null,
+                                            "actual_total_time_ms": null,
+                                            "shared_hit_blocks": 0,
+                                            "shared_read_blocks": 0,
+                                            "temp_read_blocks": 0,
+                                            "temp_written_blocks": 0,
+                                            "children": [
+                                              {
+                                                "node_type": "Hash Join",
+                                                "relation": null,
+                                                "index": null,
+                                                "join_type": "Inner",
+                                                "plan_rows": 451942,
+                                                "actual_rows": null,
+                                                "actual_loops": null,
+                                                "actual_total_time_ms": null,
+                                                "shared_hit_blocks": 0,
+                                                "shared_read_blocks": 0,
+                                                "temp_read_blocks": 0,
+                                                "temp_written_blocks": 0,
+                                                "children": [
+                                                  {
+                                                    "node_type": "Index Only Scan",
+                                                    "relation": "orders",
+                                                    "index": "idx_2024201568_q5_orders_1994",
+                                                    "join_type": null,
+                                                    "plan_rows": 1348408,
+                                                    "actual_rows": null,
+                                                    "actual_loops": null,
+                                                    "actual_total_time_ms": null,
+                                                    "shared_hit_blocks": 0,
+                                                    "shared_read_blocks": 0,
+                                                    "temp_read_blocks": 0,
+                                                    "temp_written_blocks": 0,
+                                                    "children": []
+                                                  },
+                                                  {
+                                                    "node_type": "Hash",
+                                                    "relation": null,
+                                                    "index": null,
+                                                    "join_type": null,
+                                                    "plan_rows": 295736,
+                                                    "actual_rows": null,
+                                                    "actual_loops": null,
+                                                    "actual_total_time_ms": null,
+                                                    "shared_hit_blocks": 0,
+                                                    "shared_read_blocks": 0,
+                                                    "temp_read_blocks": 0,
+                                                    "temp_written_blocks": 0,
+                                                    "children": [
+                                                      {
+                                                        "node_type": "Index Only Scan",
+                                                        "relation": "customer",
+                                                        "index": "idx_2024201568_q5_customer_nation",
+                                                        "join_type": null,
+                                                        "plan_rows": 295736,
+                                                        "actual_rows": null,
+                                                        "actual_loops": null,
+                                                        "actual_total_time_ms": null,
+                                                        "shared_hit_blocks": 0,
+                                                        "shared_read_blocks": 0,
+                                                        "temp_read_blocks": 0,
+                                                        "temp_written_blocks": 0,
+                                                        "children": []
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "node_type": "Index Only Scan",
+                                                "relation": "lineitem",
+                                                "index": "idx_2024201568_q5_order_supplier",
+                                                "join_type": null,
+                                                "plan_rows": 16,
+                                                "actual_rows": null,
+                                                "actual_loops": null,
+                                                "actual_total_time_ms": null,
+                                                "shared_hit_blocks": 0,
+                                                "shared_read_blocks": 0,
+                                                "temp_read_blocks": 0,
+                                                "temp_written_blocks": 0,
+                                                "children": []
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "node_type": "Hash",
+                                            "relation": null,
+                                            "index": null,
+                                            "join_type": null,
+                                            "plan_rows": 19716,
+                                            "actual_rows": null,
+                                            "actual_loops": null,
+                                            "actual_total_time_ms": null,
+                                            "shared_hit_blocks": 0,
+                                            "shared_read_blocks": 0,
+                                            "temp_read_blocks": 0,
+                                            "temp_written_blocks": 0,
+                                            "children": [
+                                              {
+                                                "node_type": "Seq Scan",
+                                                "relation": "supplier",
+                                                "index": null,
+                                                "join_type": null,
+                                                "plan_rows": 19716,
+                                                "actual_rows": null,
+                                                "actual_loops": null,
+                                                "actual_total_time_ms": null,
+                                                "shared_hit_blocks": 0,
+                                                "shared_read_blocks": 0,
+                                                "temp_read_blocks": 0,
+                                                "temp_written_blocks": 0,
+                                                "children": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "node_type": "Index Scan",
+                                        "relation": "lineitem",
+                                        "index": "idx_2024201568_q5_order_supplier",
+                                        "join_type": null,
+                                        "plan_rows": 1,
+                                        "actual_rows": null,
+                                        "actual_loops": null,
+                                        "actual_total_time_ms": null,
+                                        "shared_hit_blocks": 0,
+                                        "shared_read_blocks": 0,
+                                        "temp_read_blocks": 0,
+                                        "temp_written_blocks": 0,
+                                        "children": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "node_type": "Index Scan",
+                    "relation": "nation",
+                    "index": "nation_pkey",
+                    "join_type": null,
+                    "plan_rows": 1,
+                    "actual_rows": null,
+                    "actual_loops": null,
+                    "actual_total_time_ms": null,
+                    "shared_hit_blocks": 0,
+                    "shared_read_blocks": 0,
+                    "temp_read_blocks": 0,
+                    "temp_written_blocks": 0,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "planning_time_ms": null,
+  "execution_time_ms": null,
+  "settings": {},
+  "workspace": {
+    "student_id": "2024201568",
+    "container_name": "dbqo-pg-2024201568",
+    "database": "tpch_sf10",
+    "db_host": "127.0.0.1",
+    "db_port": 57971,
+    "engine": "postgresql",
+    "runner_username": "student",
+    "container_network": "dbqo_2024201568_net",
+    "data_volume": "dbqo_2024201568_pgdata",
+    "isolation_mode": "local-runner",
+    "local_runner_port": 17890,
+    "status": "running",
+    "provider": "local-runner",
+    "execution_available": true,
+    "image": "dbqo/postgres-tpch10:pg17.11-tpch-sf10-v1",
+    "resources": {
+      "cpus": "2",
+      "memory": "4g",
+      "memory_swap": "4g",
+      "shm": "512m"
+    }
+  }
+}

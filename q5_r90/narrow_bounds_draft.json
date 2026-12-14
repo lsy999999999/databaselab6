@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "saved": true,
+  "query_id": "tpch_q5",
+  "synced_from_local": true,
+  "draft": {
+    "updated_at": "2026-12-08T16:05:57.097608+00:00",
+    "bytes": 2496
+  },
+  "message": "TPCH_Q5 \u5df2\u4ece\u672c\u5730\u5bb9\u5668\u72b6\u6001\u81ea\u52a8\u751f\u6210\u5e76\u4fdd\u5b58\u63d0\u4ea4\u8349\u7a3f\u3002",
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "manifest": {
+    "student_id": "2024201568",
+    "benchmark": "postgres_tpch_course",
+    "scale_factor": "tpch_sf10",
+    "indexes": [
+      {
+        "name": "idx_2024201568_q5_customer_nation",
+        "sql": "CREATE INDEX idx_2024201568_q5_customer_nation ON customer (c_nationkey, c_custkey)\n",
+        "target_queries": [
+          "tpch_q5"
+        ],
+        "rationale": "Live student-owned index captured from local PostgreSQL for TPCH_Q5."
+      },
+      {
+        "name": "idx_2024201568_q5_order_supplier",
+        "sql": "CREATE INDEX idx_2024201568_q5_order_supplier ON lineitem (l_orderkey, l_suppkey)\n",
+        "target_queries": [
+          "tpch_q5"
+        ],
+        "rationale": "Live student-owned index captured from local PostgreSQL for TPCH_Q5."
+      },
+      {
+        "name": "idx_2024201568_q5_orders_1994",
+        "sql": "CREATE INDEX idx_2024201568_q5_orders_1994 ON orders (o_orderkey) INCLUDE (o_custkey) WHERE ((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))\n",
+        "target_queries": [
+          "tpch_q5"
+        ],
+        "rationale": "Live student-owned index captured from local PostgreSQL for TPCH_Q5."
+      }
+    ],
+    "statistics": [],
+    "rewrites": [
+      {
+        "query_id": "tpch_q5",
+        "sql": "WITH eligible_pairs AS MATERIALIZED (\n    SELECT DISTINCT l.l_orderkey, l.l_suppkey, n.n_name\n    FROM region AS r\n    JOIN nation AS n ON n.n_regionkey = r.r_regionkey\n    JOIN customer AS c ON c.c_nationkey = n.n_nationkey\n    JOIN orders AS o ON o.o_custkey = c.c_custkey\n    JOIN lineitem AS l ON l.l_orderkey = o.o_orderkey\n      AND l.l_orderkey >= o.o_orderkey AND l.l_orderkey <= o.o_orderkey\n    JOIN supplier AS s ON s.s_suppkey = l.l_suppkey\n                      AND s.s_nationkey = c.c_nationkey\n    WHERE r.r_name = 'ASIA'\n      AND o.o_orderdate >= DATE '1994-01-01'\n      AND o.o_orderdate < DATE '1995-01-01'\n)\nSELECT p.n_name,\n       SUM(l.l_extendedprice * (1 - l.l_discount)) AS revenue\nFROM eligible_pairs AS p\nJOIN LATERAL (\n    SELECT li.l_extendedprice, li.l_discount FROM lineitem li\n    WHERE li.l_orderkey = p.l_orderkey AND li.l_suppkey = p.l_suppkey\n    OFFSET 0\n) AS l ON true\nGROUP BY p.n_name\nORDER BY revenue DESC\n",
+        "rationale": "Current browser SQL rewrite for TPCH_Q5."
+      }
+    ],
+    "config": "default_statistics_target = 100\neffective_cache_size = 3GB\njit = off\nmaintenance_work_mem = 512MB\nmax_parallel_workers = 2\nmax_parallel_workers_per_gather = 1\nrandom_page_cost = 0.5\nshared_buffers = 1GB\nwork_mem = 64MB\n",
+    "notes": "Replaced from a live local-runner PostgreSQL catalog snapshot before official evaluation."
+  },
+  "text": "student_id: \"2024201568\"\nbenchmark: postgres_tpch_course\nscale_factor: tpch_sf10\nindexes:\n  - name: idx_2024201568_q5_customer_nation\n    sql: |\n      CREATE INDEX idx_2024201568_q5_customer_nation ON customer (c_nationkey, c_custkey)\n    target_queries: [tpch_q5]\n    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q5.\n  - name: idx_2024201568_q5_order_supplier\n    sql: |\n      CREATE INDEX idx_2024201568_q5_order_supplier ON lineitem (l_orderkey, l_suppkey)\n    target_queries: [tpch_q5]\n    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q5.\n  - name: idx_2024201568_q5_orders_1994\n    sql: |\n      CREATE INDEX idx_2024201568_q5_orders_1994 ON orders (o_orderkey) INCLUDE (o_custkey) WHERE ((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))\n    target_queries: [tpch_q5]\n    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q5.\nstatistics:\n  []\nrewrites:\n  - query_id: tpch_q5\n    sql: |\n      WITH eligible_pairs AS MATERIALIZED (\n          SELECT DISTINCT l.l_orderkey, l.l_suppkey, n.n_name\n          FROM region AS r\n          JOIN nation AS n ON n.n_regionkey = r.r_regionkey\n          JOIN customer AS c ON c.c_nationkey = n.n_nationkey\n          JOIN orders AS o ON o.o_custkey = c.c_custkey\n          JOIN lineitem AS l ON l.l_orderkey = o.o_orderkey\n            AND l.l_orderkey >= o.o_orderkey AND l.l_orderkey <= o.o_orderkey\n          JOIN supplier AS s ON s.s_suppkey = l.l_suppkey\n                            AND s.s_nationkey = c.c_nationkey\n          WHERE r.r_name = 'ASIA'\n            AND o.o_orderdate >= DATE '1994-01-01'\n            AND o.o_orderdate < DATE '1995-01-01'\n      )\n      SELECT p.n_name,\n             SUM(l.l_extendedprice * (1 - l.l_discount)) AS revenue\n      FROM eligible_pairs AS p\n      JOIN LATERAL (\n          SELECT li.l_extendedprice, li.l_discount FROM lineitem li\n          WHERE li.l_orderkey = p.l_orderkey AND li.l_suppkey = p.l_suppkey\n          OFFSET 0\n      ) AS l ON true\n      GROUP BY p.n_name\n      ORDER BY revenue DESC\n    rationale: Current browser SQL rewrite for TPCH_Q5.\nconfig: |\n  default_statistics_target = 100\n  effective_cache_size = 3GB\n  jit = off\n  maintenance_work_mem = 512MB\n  max_parallel_workers = 2\n  max_parallel_workers_per_gather = 1\n  random_page_cost = 0.5\n  shared_buffers = 1GB\n  work_mem = 64MB\nnotes: Replaced from a live local-runner PostgreSQL catalog snapshot before official evaluation.\n",
+  "snapshot": {
+    "indexes": 3,
+    "statistics": 0,
+    "has_rewrite": true
+  }
+}

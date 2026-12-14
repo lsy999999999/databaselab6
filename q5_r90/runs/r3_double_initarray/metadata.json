@@ -1,0 +1,27 @@
+{
+  "case": "r3_double_initarray",
+  "started_at": "2026-12-09T01:49:32.604675+08:00",
+  "settings": {
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 7233.709,
+      "planning_ms": 9.207,
+      "wall_seconds": 7.343672292307019,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 9383.867,
+      "planning_ms": 9.719,
+      "wall_seconds": 9.710423083975911,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 9383.867,
+  "completed_at": "2026-12-09T01:49:49.746969+08:00"
+}

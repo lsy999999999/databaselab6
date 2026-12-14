@@ -1,0 +1,27 @@
+{
+  "case": "bulk_semijoin_merge_screen",
+  "started_at": "2026-12-08T22:47:08.333605+08:00",
+  "settings": {
+    "enable_hashjoin": "off"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 5010.527,
+      "planning_ms": 3.687,
+      "wall_seconds": 5.073465250432491,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 2980.675,
+      "planning_ms": 1.154,
+      "wall_seconds": 3.063753915950656,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 2980.675,
+  "completed_at": "2026-12-08T22:47:16.633794+08:00"
+}

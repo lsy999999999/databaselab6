@@ -1,0 +1,16 @@
+{
+  "case": "r2_batch512_dual_array",
+  "started_at": "2026-12-09T01:10:45.747626+08:00",
+  "settings": {
+    "jit": "off",
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "error": "ERROR:  canceling statement due to statement timeout"
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only."
+}

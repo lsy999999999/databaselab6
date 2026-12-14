@@ -1,0 +1,10 @@
+{
+  "effective_cache_size": "3GB",
+  "jit": "off",
+  "maintenance_work_mem": "512MB",
+  "max_parallel_workers": "2",
+  "max_parallel_workers_per_gather": "0",
+  "random_page_cost": "1.1",
+  "shared_buffers": "768MB",
+  "work_mem": "32MB"
+}

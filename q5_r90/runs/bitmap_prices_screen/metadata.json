@@ -1,0 +1,25 @@
+{
+  "case": "bitmap_prices_screen",
+  "started_at": "2026-12-08T22:41:42.292266+08:00",
+  "settings": {},
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 5287.209,
+      "planning_ms": 1.627,
+      "wall_seconds": 5.345437875017524,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 3392.482,
+      "planning_ms": 4.125,
+      "wall_seconds": 3.498753416351974,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3392.482,
+  "completed_at": "2026-12-08T22:41:51.214133+08:00"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "case": "duplicate_lines_country_names_missing_pairs",
+    "candidate": "late_nation",
+    "passed": true
+  },
+  {
+    "case": "duplicate_lines_country_names_missing_pairs",
+    "candidate": "early_partsupp",
+    "passed": true
+  },
+  {
+    "case": "empty",
+    "candidate": "late_nation",
+    "passed": true
+  },
+  {
+    "case": "empty",
+    "candidate": "early_partsupp",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "late_nation",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "candidate": "early_partsupp",
+    "passed": true
+  }
+]

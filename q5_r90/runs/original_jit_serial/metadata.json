@@ -1,0 +1,42 @@
+{
+  "case": "original_jit_serial",
+  "started_at": "2026-12-08T23:04:21.481379+08:00",
+  "settings": {
+    "jit": "on",
+    "max_parallel_workers_per_gather": "0"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 3580.247,
+      "planning_ms": 1.979,
+      "wall_seconds": 3.64122683275491,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 3345.206,
+      "planning_ms": 6.408,
+      "wall_seconds": 3.433915665373206,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 2539.294,
+      "planning_ms": 2.614,
+      "wall_seconds": 2.614691624417901,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 3156.398,
+      "planning_ms": 2.246,
+      "wall_seconds": 3.2418717918917537,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3156.398,
+  "completed_at": "2026-12-08T23:04:34.511791+08:00"
+}

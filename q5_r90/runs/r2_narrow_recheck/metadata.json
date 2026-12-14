@@ -1,0 +1,27 @@
+{
+  "case": "r2_narrow_recheck",
+  "started_at": "2026-12-09T01:23:49.497931+08:00",
+  "settings": {
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 12977.643,
+      "planning_ms": 31.373,
+      "wall_seconds": 13.31243500020355,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 8552.347,
+      "planning_ms": 22.869,
+      "wall_seconds": 8.80612479057163,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 8552.347,
+  "completed_at": "2026-12-09T01:24:12.023605+08:00"
+}

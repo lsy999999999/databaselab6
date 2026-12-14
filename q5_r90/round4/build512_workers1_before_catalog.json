@@ -1,0 +1,372 @@
+{
+  "ok": true,
+  "source": "local-runner",
+  "database": "tpch_sf10",
+  "workspace": {
+    "student_id": "2024201568",
+    "container_name": "dbqo-pg-2024201568",
+    "database": "tpch_sf10",
+    "db_host": "127.0.0.1",
+    "db_port": 57971,
+    "engine": "postgresql",
+    "runner_username": "student",
+    "container_network": "dbqo_2024201568_net",
+    "data_volume": "dbqo_2024201568_pgdata",
+    "isolation_mode": "local-runner",
+    "local_runner_port": 17890,
+    "status": "running",
+    "provider": "local-runner",
+    "execution_available": true,
+    "image": "dbqo/postgres-tpch10:pg17.11-tpch-sf10-v1",
+    "resources": {
+      "cpus": "2",
+      "memory": "4g",
+      "memory_swap": "4g",
+      "shm": "512m"
+    }
+  },
+  "tables": [
+    {
+      "table_name": "customer"
+    },
+    {
+      "table_name": "lineitem"
+    },
+    {
+      "table_name": "nation"
+    },
+    {
+      "table_name": "orders"
+    },
+    {
+      "table_name": "part"
+    },
+    {
+      "table_name": "partsupp"
+    },
+    {
+      "table_name": "region"
+    },
+    {
+      "table_name": "supplier"
+    }
+  ],
+  "indexes": [
+    {
+      "table_name": "customer",
+      "index_name": "customer_pkey",
+      "access_method": "btree",
+      "is_unique": true,
+      "is_primary": true,
+      "is_valid": true,
+      "indexdef": "CREATE UNIQUE INDEX customer_pkey ON public.customer USING btree (c_custkey)",
+      "size": "32 MB",
+      "columns": "c_custkey"
+    },
+    {
+      "table_name": "customer",
+      "index_name": "idx_2024201568_q5_customer_nation",
+      "access_method": "btree",
+      "is_unique": false,
+      "is_primary": false,
+      "is_valid": true,
+      "indexdef": "CREATE INDEX idx_2024201568_q5_customer_nation ON public.customer USING btree (c_nationkey, c_custkey)",
+      "size": "32 MB",
+      "columns": "c_nationkey, c_custkey"
+    },
+    {
+      "table_name": "lineitem",
+      "index_name": "dbqo_baseline_lineitem_partkey_idx",
+      "access_method": "btree",
+      "is_unique": false,
+      "is_primary": false,
+      "is_valid": true,
+      "indexdef": "CREATE INDEX dbqo_baseline_lineitem_partkey_idx ON public.lineitem USING btree (l_partkey)",
+      "size": "430 MB",
+      "columns": "l_partkey"
+    },
+    {
+      "table_name": "lineitem",
+      "index_name": "idx_2024201568_q5_order_supplier",
+      "access_method": "btree",
+      "is_unique": false,
+      "is_primary": false,
+      "is_valid": true,
+      "indexdef": "CREATE INDEX idx_2024201568_q5_order_supplier ON public.lineitem USING btree (l_orderkey, l_suppkey)",
+      "size": "1285 MB",
+      "columns": "l_orderkey, l_suppkey"
+    },
+    {
+      "table_name": "lineitem",
+      "index_name": "lineitem_pkey",
+      "access_method": "btree",
+      "is_unique": true,
+      "is_primary": true,
+      "is_valid": true,
+      "indexdef": "CREATE UNIQUE INDEX lineitem_pkey ON public.lineitem USING btree (l_orderkey, l_linenumber)",
+      "size": "1285 MB",
+      "columns": "l_orderkey, l_linenumber"
+    },
+    {
+      "table_name": "nation",
+      "index_name": "nation_pkey",
+      "access_method": "btree",
+      "is_unique": true,
+      "is_primary": true,
+      "is_valid": true,
+      "indexdef": "CREATE UNIQUE INDEX nation_pkey ON public.nation USING btree (n_nationkey)",
+      "size": "16 kB",
+      "columns": "n_nationkey"
+    },
+    {
+      "table_name": "orders",
+      "index_name": "idx_2024201568_q5_orders_1994",
+      "access_method": "btree",
+      "is_unique": false,
+      "is_primary": false,
+      "is_valid": true,
+      "indexdef": "CREATE INDEX idx_2024201568_q5_orders_1994 ON public.orders USING btree (o_orderkey) INCLUDE (o_custkey) WHERE ((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))",
+      "size": "49 MB",
+      "columns": "o_orderkey, o_custkey"
+    },
+    {
+      "table_name": "orders",
+      "index_name": "orders_pkey",
+      "access_method": "btree",
+      "is_unique": true,
+      "is_primary": true,
+      "is_valid": true,
+      "indexdef": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (o_orderkey)",
+      "size": "321 MB",
+      "columns": "o_orderkey"
+    },
+    {
+      "table_name": "part",
+      "index_name": "part_pkey",
+      "access_method": "btree",
+      "is_unique": true,
+      "is_primary": true,
+      "is_valid": true,
+      "indexdef": "CREATE UNIQUE INDEX part_pkey ON public.part USING btree (p_partkey)",
+      "size": "43 MB",
+      "columns": "p_partkey"
+    },
+    {
+      "table_name": "partsupp",
+      "index_name": "partsupp_pkey",
+      "access_method": "btree",
+      "is_unique": true,
+      "is_primary": true,
+      "is_valid": true,
+      "indexdef": "CREATE UNIQUE INDEX partsupp_pkey ON public.partsupp USING btree (ps_partkey, ps_suppkey)",
+      "size": "171 MB",
+      "columns": "ps_partkey, ps_suppkey"
+    },
+    {
+      "table_name": "region",
+      "index_name": "region_pkey",
+      "access_method": "btree",
+      "is_unique": true,
+      "is_primary": true,
+      "is_valid": true,
+      "indexdef": "CREATE UNIQUE INDEX region_pkey ON public.region USING btree (r_regionkey)",
+      "size": "16 kB",
+      "columns": "r_regionkey"
+    },
+    {
+      "table_name": "supplier",
+      "index_name": "supplier_pkey",
+      "access_method": "btree",
+      "is_unique": true,
+      "is_primary": true,
+      "is_valid": true,
+      "indexdef": "CREATE UNIQUE INDEX supplier_pkey ON public.supplier USING btree (s_suppkey)",
+      "size": "2208 kB",
+      "columns": "s_suppkey"
+    }
+  ],
+  "statistics": [],
+  "settings": [
+    {
+      "name": "cpu_index_tuple_cost",
+      "setting": "0.005",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "cpu_operator_cost",
+      "setting": "0.0025",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "cpu_tuple_cost",
+      "setting": "0.01",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "default_statistics_target",
+      "setting": "100",
+      "unit": "",
+      "source": "configuration file",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "effective_cache_size",
+      "setting": "393216",
+      "unit": "8kB",
+      "source": "configuration file",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "enable_bitmapscan",
+      "setting": "on",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "enable_hashjoin",
+      "setting": "on",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "enable_indexonlyscan",
+      "setting": "on",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "enable_indexscan",
+      "setting": "on",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "enable_mergejoin",
+      "setting": "on",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "enable_nestloop",
+      "setting": "on",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "enable_seqscan",
+      "setting": "on",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "jit",
+      "setting": "off",
+      "unit": "",
+      "source": "configuration file",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "maintenance_work_mem",
+      "setting": "524288",
+      "unit": "kB",
+      "source": "configuration file",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "max_parallel_workers",
+      "setting": "1",
+      "unit": "",
+      "source": "configuration file",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "max_parallel_workers_per_gather",
+      "setting": "1",
+      "unit": "",
+      "source": "configuration file",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "parallel_setup_cost",
+      "setting": "1000",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "parallel_tuple_cost",
+      "setting": "0.1",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "random_page_cost",
+      "setting": "0.5",
+      "unit": "",
+      "source": "configuration file",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "seq_page_cost",
+      "setting": "1",
+      "unit": "",
+      "source": "default",
+      "context": "user",
+      "pending_restart": false
+    },
+    {
+      "name": "shared_buffers",
+      "setting": "131072",
+      "unit": "8kB",
+      "source": "configuration file",
+      "context": "postmaster",
+      "pending_restart": false
+    },
+    {
+      "name": "work_mem",
+      "setting": "65536",
+      "unit": "kB",
+      "source": "configuration file",
+      "context": "user",
+      "pending_restart": false
+    }
+  ],
+  "config_text": "default_statistics_target = 100\neffective_cache_size = 3GB\nenable_parallel_hash = on\njit = off\nmaintenance_work_mem = 512MB\nmax_parallel_workers = 1\nmax_parallel_workers_per_gather = 1\nrandom_page_cost = 0.5\nshared_buffers = 1GB\nwork_mem = 64MB\n",
+  "statistics_table": "",
+  "statistics_column": "",
+  "statistics_columns": [],
+  "column_statistics": []
+}

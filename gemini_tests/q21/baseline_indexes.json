@@ -1,0 +1,5 @@
+[
+  "CREATE INDEX idx_2024201568_q21_late_supplier ON lineitem (l_suppkey, l_orderkey) WHERE (l_receiptdate > l_commitdate)",
+  "CREATE INDEX idx_2024201568_q21_order_cover ON lineitem (l_orderkey, l_suppkey) INCLUDE (l_receiptdate, l_commitdate)",
+  "CREATE INDEX idx_2024201568_q21_finished ON orders (o_orderkey) WHERE (o_orderstatus = 'F'::bpchar)"
+]

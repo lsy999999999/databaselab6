@@ -1,0 +1,38 @@
+[
+  {
+    "query": "q5",
+    "case": "duplicate_supplier_names_boundaries",
+    "candidate": "b1",
+    "passed": true
+  },
+  {
+    "query": "q5",
+    "case": "duplicate_supplier_names_boundaries",
+    "candidate": "b2",
+    "passed": true
+  },
+  {
+    "query": "q5",
+    "case": "nan_price",
+    "candidate": "b1",
+    "passed": true
+  },
+  {
+    "query": "q5",
+    "case": "nan_price",
+    "candidate": "b2",
+    "passed": true
+  },
+  {
+    "query": "q5",
+    "case": "empty",
+    "candidate": "b1",
+    "passed": true
+  },
+  {
+    "query": "q5",
+    "case": "empty",
+    "candidate": "b2",
+    "passed": true
+  }
+]

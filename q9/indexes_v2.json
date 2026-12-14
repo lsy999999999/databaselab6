@@ -1,0 +1,6 @@
+[
+  "CREATE INDEX idx_2024201568_q9_green ON part(p_partkey) WHERE p_name LIKE '%green%'",
+  "CREATE INDEX idx_2024201568_q9_ps_cover ON partsupp(ps_partkey,ps_suppkey) INCLUDE(ps_supplycost)",
+  "CREATE INDEX idx_2024201568_q9_orders_cover ON orders(o_orderkey) INCLUDE(o_orderdate)",
+  "CREATE INDEX idx_2024201568_q9_line_cover ON lineitem(l_partkey,l_suppkey) INCLUDE(l_orderkey,l_extendedprice,l_discount,l_quantity)"
+]

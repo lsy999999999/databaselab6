@@ -1,0 +1,25 @@
+{
+  "case": "bulk_hash_screen",
+  "started_at": "2026-12-08T22:41:51.246667+08:00",
+  "settings": {},
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 4993.826,
+      "planning_ms": 1.004,
+      "wall_seconds": 5.074730791151524,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 3408.219,
+      "planning_ms": 2.095,
+      "wall_seconds": 3.5940672075375915,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3408.219,
+  "completed_at": "2026-12-08T22:41:59.996327+08:00"
+}

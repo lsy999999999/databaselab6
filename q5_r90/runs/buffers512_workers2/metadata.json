@@ -1,0 +1,39 @@
+{
+  "case": "buffers512_workers2",
+  "started_at": "2026-12-08T23:38:06.466137+08:00",
+  "settings": {},
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 11585.041,
+      "planning_ms": 12.974,
+      "wall_seconds": 11.761311416514218,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 23571.081,
+      "planning_ms": 21.771,
+      "wall_seconds": 23.99484624993056,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 14663.029,
+      "planning_ms": 21.796,
+      "wall_seconds": 15.048596790991724,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 16440.427,
+      "planning_ms": 6.455,
+      "wall_seconds": 16.660678249783814,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 16440.427,
+  "completed_at": "2026-12-08T23:39:14.096097+08:00"
+}

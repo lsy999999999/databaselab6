@@ -1,0 +1,22 @@
+[
+  {
+    "case": "duplicates",
+    "passed": true
+  },
+  {
+    "case": "empty",
+    "passed": true
+  },
+  {
+    "case": "nan_price",
+    "passed": true
+  },
+  {
+    "case": "bc_year",
+    "passed": true
+  },
+  {
+    "case": "null_date",
+    "passed": true
+  }
+]

@@ -1,0 +1,664 @@
+{
+  "r3_best_start": {
+    "execution_ms": 5121.191,
+    "nodes": [
+      {
+        "Node Type": "Gather",
+        "Parallel Aware": false,
+        "Actual Rows": 72989,
+        "Actual Loops": 1,
+        "Actual Total Time": 5013.687,
+        "Workers Launched": 1
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": true,
+        "Actual Rows": 36492,
+        "Actual Loops": 2,
+        "Actual Total Time": 4116.878
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": false,
+        "Actual Rows": 228386,
+        "Actual Loops": 2,
+        "Actual Total Time": 1106.286
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "orders",
+        "Alias": "o",
+        "Index Name": "idx_2024201568_q5_orders_1994",
+        "Parallel Aware": true,
+        "Actual Rows": 1137960,
+        "Actual Loops": 2,
+        "Actual Total Time": 182.249
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": false,
+        "Actual Rows": 300270,
+        "Actual Loops": 2,
+        "Actual Total Time": 283.893,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "region",
+        "Alias": "r",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 2,
+        "Actual Total Time": 0.049,
+        "Rows Removed by Filter": 4
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "customer",
+        "Alias": "c",
+        "Index Name": "idx_2024201568_q5_customer_nation",
+        "Parallel Aware": false,
+        "Actual Rows": 60054,
+        "Actual Loops": 10,
+        "Actual Total Time": 10.567
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "k",
+        "Index Name": "idx_2024201568_q5_order_supplier",
+        "Parallel Aware": false,
+        "Actual Rows": 4,
+        "Actual Loops": 456771,
+        "Actual Total Time": 0.01
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": true,
+        "Actual Rows": 50000,
+        "Actual Loops": 2,
+        "Actual Total Time": 130.774,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "supplier",
+        "Alias": "s",
+        "Parallel Aware": true,
+        "Actual Rows": 50000,
+        "Actual Loops": 2,
+        "Actual Total Time": 88.667
+      }
+    ]
+  },
+  "r3_supplier_distinct": {
+    "execution_ms": 4218.021,
+    "nodes": [
+      {
+        "Node Type": "Gather",
+        "Parallel Aware": false,
+        "Actual Rows": 72989,
+        "Actual Loops": 1,
+        "Actual Total Time": 4121.06,
+        "Workers Launched": 1
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": false,
+        "Actual Rows": 36492,
+        "Actual Loops": 2,
+        "Actual Total Time": 3305.74
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": false,
+        "Actual Rows": 228386,
+        "Actual Loops": 2,
+        "Actual Total Time": 872.62
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "orders",
+        "Alias": "o",
+        "Index Name": "idx_2024201568_q5_orders_1994",
+        "Parallel Aware": true,
+        "Actual Rows": 1137960,
+        "Actual Loops": 2,
+        "Actual Total Time": 174.092
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": false,
+        "Actual Rows": 300270,
+        "Actual Loops": 2,
+        "Actual Total Time": 144.273,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "region",
+        "Alias": "r",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 2,
+        "Actual Total Time": 0.036,
+        "Rows Removed by Filter": 4
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "customer",
+        "Alias": "c",
+        "Index Name": "idx_2024201568_q5_customer_nation",
+        "Parallel Aware": false,
+        "Actual Rows": 60054,
+        "Actual Loops": 10,
+        "Actual Total Time": 9.744
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "k",
+        "Index Name": "idx_2024201568_q5_order_supplier",
+        "Parallel Aware": false,
+        "Actual Rows": 4,
+        "Actual Loops": 456771,
+        "Actual Total Time": 0.008
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": false,
+        "Actual Rows": 20037,
+        "Actual Loops": 2,
+        "Actual Total Time": 109.646,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": false,
+        "Actual Rows": 20037,
+        "Actual Loops": 2,
+        "Actual Total Time": 77.916
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "supplier",
+        "Alias": "sp",
+        "Parallel Aware": false,
+        "Actual Rows": 100000,
+        "Actual Loops": 2,
+        "Actual Total Time": 64.692
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": false,
+        "Actual Rows": 5,
+        "Actual Loops": 2,
+        "Actual Total Time": 0.149,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": false,
+        "Actual Rows": 5,
+        "Actual Loops": 2,
+        "Actual Total Time": 0.142
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "nation",
+        "Alias": "sn",
+        "Parallel Aware": false,
+        "Actual Rows": 25,
+        "Actual Loops": 2,
+        "Actual Total Time": 0.07
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 2,
+        "Actual Total Time": 0.034,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "region",
+        "Alias": "sr",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 2,
+        "Actual Total Time": 0.021,
+        "Rows Removed by Filter": 4
+      }
+    ]
+  },
+  "r3_supplier_initarray": {
+    "execution_ms": 12581.139,
+    "nodes": [
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": false,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.211
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "nation",
+        "Alias": "sn",
+        "Parallel Aware": false,
+        "Actual Rows": 25,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.017
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.137,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "region",
+        "Alias": "sr",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.122,
+        "Rows Removed by Filter": 4
+      },
+      {
+        "Node Type": "Gather",
+        "Parallel Aware": false,
+        "Actual Rows": 72989,
+        "Actual Loops": 1,
+        "Actual Total Time": 12377.279,
+        "Workers Launched": 1
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": true,
+        "Actual Rows": 36492,
+        "Actual Loops": 2,
+        "Actual Total Time": 9690.316
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": false,
+        "Actual Rows": 228386,
+        "Actual Loops": 2,
+        "Actual Total Time": 2512.821
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "orders",
+        "Alias": "o",
+        "Index Name": "idx_2024201568_q5_orders_1994",
+        "Parallel Aware": true,
+        "Actual Rows": 1137960,
+        "Actual Loops": 2,
+        "Actual Total Time": 490.972
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": false,
+        "Actual Rows": 300270,
+        "Actual Loops": 2,
+        "Actual Total Time": 459.289,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "region",
+        "Alias": "r",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 2,
+        "Actual Total Time": 0.084,
+        "Rows Removed by Filter": 4
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "customer",
+        "Alias": "c",
+        "Index Name": "idx_2024201568_q5_customer_nation",
+        "Parallel Aware": false,
+        "Actual Rows": 60054,
+        "Actual Loops": 10,
+        "Actual Total Time": 21.471
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "k",
+        "Index Name": "idx_2024201568_q5_order_supplier",
+        "Parallel Aware": false,
+        "Actual Rows": 4,
+        "Actual Loops": 456771,
+        "Actual Total Time": 0.026
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": true,
+        "Actual Rows": 10018,
+        "Actual Loops": 2,
+        "Actual Total Time": 91.93,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "supplier",
+        "Alias": "s",
+        "Parallel Aware": true,
+        "Actual Rows": 10018,
+        "Actual Loops": 2,
+        "Actual Total Time": 83.591,
+        "Rows Removed by Filter": 39982
+      }
+    ]
+  },
+  "r3_double_confirm1": {
+    "execution_ms": 4168.365,
+    "nodes": [
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": false,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.06
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "nation",
+        "Alias": "cn",
+        "Parallel Aware": false,
+        "Actual Rows": 25,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.009
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.022,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "region",
+        "Alias": "cr",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.01,
+        "Rows Removed by Filter": 4
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": false,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.03
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "nation",
+        "Alias": "sn",
+        "Parallel Aware": false,
+        "Actual Rows": 25,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.009
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.005,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "region",
+        "Alias": "sr",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.003,
+        "Rows Removed by Filter": 4
+      },
+      {
+        "Node Type": "Gather",
+        "Parallel Aware": false,
+        "Actual Rows": 72989,
+        "Actual Loops": 1,
+        "Actual Total Time": 4082.548,
+        "Workers Launched": 1
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": true,
+        "Actual Rows": 36492,
+        "Actual Loops": 2,
+        "Actual Total Time": 3322.377
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": true,
+        "Actual Rows": 228386,
+        "Actual Loops": 2,
+        "Actual Total Time": 896.956
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "orders",
+        "Alias": "o",
+        "Index Name": "idx_2024201568_q5_orders_1994",
+        "Parallel Aware": true,
+        "Actual Rows": 1137960,
+        "Actual Loops": 2,
+        "Actual Total Time": 179.661
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": true,
+        "Actual Rows": 150135,
+        "Actual Loops": 2,
+        "Actual Total Time": 112.539,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "customer",
+        "Alias": "c",
+        "Index Name": "idx_2024201568_q5_customer_nation",
+        "Parallel Aware": true,
+        "Actual Rows": 150135,
+        "Actual Loops": 2,
+        "Actual Total Time": 44.164
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "k",
+        "Index Name": "idx_2024201568_q5_order_supplier",
+        "Parallel Aware": false,
+        "Actual Rows": 4,
+        "Actual Loops": 456771,
+        "Actual Total Time": 0.008
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": true,
+        "Actual Rows": 10018,
+        "Actual Loops": 2,
+        "Actual Total Time": 42.73,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "supplier",
+        "Alias": "s",
+        "Parallel Aware": true,
+        "Actual Rows": 10018,
+        "Actual Loops": 2,
+        "Actual Total Time": 39.697,
+        "Rows Removed by Filter": 39982
+      }
+    ]
+  },
+  "r3_double_workers2": {
+    "execution_ms": 4684.356,
+    "nodes": [
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": false,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.052
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "nation",
+        "Alias": "cn",
+        "Parallel Aware": false,
+        "Actual Rows": 25,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.013
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.018,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "region",
+        "Alias": "cr",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.007,
+        "Rows Removed by Filter": 4
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": false,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.063
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "nation",
+        "Alias": "sn",
+        "Parallel Aware": false,
+        "Actual Rows": 25,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.014
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.012,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "region",
+        "Alias": "sr",
+        "Parallel Aware": false,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Actual Total Time": 0.002,
+        "Rows Removed by Filter": 4
+      },
+      {
+        "Node Type": "Gather",
+        "Parallel Aware": false,
+        "Actual Rows": 72989,
+        "Actual Loops": 1,
+        "Actual Total Time": 4598.957,
+        "Workers Launched": 2
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": true,
+        "Actual Rows": 24328,
+        "Actual Loops": 3,
+        "Actual Total Time": 3655.19
+      },
+      {
+        "Node Type": "Hash Join",
+        "Parallel Aware": true,
+        "Actual Rows": 152257,
+        "Actual Loops": 3,
+        "Actual Total Time": 772.624
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "orders",
+        "Alias": "o",
+        "Index Name": "idx_2024201568_q5_orders_1994",
+        "Parallel Aware": true,
+        "Actual Rows": 758640,
+        "Actual Loops": 3,
+        "Actual Total Time": 175.061
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": true,
+        "Actual Rows": 100090,
+        "Actual Loops": 3,
+        "Actual Total Time": 54.573,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "customer",
+        "Alias": "c",
+        "Index Name": "idx_2024201568_q5_customer_nation",
+        "Parallel Aware": true,
+        "Actual Rows": 100090,
+        "Actual Loops": 3,
+        "Actual Total Time": 20.283
+      },
+      {
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "k",
+        "Index Name": "idx_2024201568_q5_order_supplier",
+        "Parallel Aware": false,
+        "Actual Rows": 4,
+        "Actual Loops": 456771,
+        "Actual Total Time": 0.016
+      },
+      {
+        "Node Type": "Hash",
+        "Parallel Aware": true,
+        "Actual Rows": 6679,
+        "Actual Loops": 3,
+        "Actual Total Time": 21.092,
+        "Hash Batches": 1
+      },
+      {
+        "Node Type": "Seq Scan",
+        "Relation Name": "supplier",
+        "Alias": "s",
+        "Parallel Aware": true,
+        "Actual Rows": 6679,
+        "Actual Loops": 3,
+        "Actual Total Time": 18.866,
+        "Rows Removed by Filter": 26654
+      }
+    ]
+  }
+}

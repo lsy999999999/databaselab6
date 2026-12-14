@@ -1,0 +1,3 @@
+{
+  "config_text": "shared_buffers = 1GB\nwork_mem = 32MB\neffective_cache_size = 3GB\nmaintenance_work_mem = 512MB\nrandom_page_cost = 1.1\njit = off\nmax_parallel_workers_per_gather = 0\n"
+}

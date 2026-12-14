@@ -1,0 +1,5 @@
+{
+  "query_id": "tpch_q9",
+  "action": "index",
+  "sql": "CREATE INDEX idx_2024201568_q9_ps_cover ON partsupp (ps_partkey, ps_suppkey) INCLUDE (ps_supplycost)"
+}

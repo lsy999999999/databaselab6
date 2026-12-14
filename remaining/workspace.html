@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>调优工作台 · 查询调优实验平台</title>
+  <link rel="icon" type="image/png" href="/static/images/dbqo-logo.png">
+  <link rel="stylesheet" href="/static/css/app.css?v=20261209b">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="实验导航">
+    <div class="brand"><span class="brand-mark"><img class="brand-logo-image" src="/static/images/dbqo-logo.png" alt="" aria-hidden="true"></span><span><strong>查询调优实验</strong><small>PostgreSQL 17 · 纯 TPC-H (4 题)</small></span></div>
+    <nav class="nav-list"><a class="active" href="/workspace" title="调优工作台" aria-label="调优工作台"><svg viewBox="0 0 24 24"><path d="M12 3v4M7 8h10a3 3 0 0 1 3 3v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5a3 3 0 0 1 3-3Z"/></svg>调优工作台</a>
+<a class="" href="/plan-visualizer" title="可视化执行计划" aria-label="可视化执行计划"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-7M5 8h2M11 5h2M17 3h2"/></svg>可视化执行计划</a>
+<a class="" href="/agent" title="调优智能体" aria-label="调优智能体"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5ZM8 9h8M8 13h5"/></svg>调优智能体</a>
+<a class="" href="/benchmark" title="成绩总览" aria-label="成绩总览"><svg viewBox="0 0 24 24"><path d="M5 19V5M5 19h14M9 16v-5M13 16V8M17 16v-9"/></svg>成绩总览</a>
+<a class="" href="/leaderboard" title="得分排行榜" aria-label="得分排行榜"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>得分排行榜</a></nav>
+    <div class="sidebar-footer"><span class="status-dot"></span><span>2024201568 · 学生已登录</span><a href="/logout">退出</a></div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar"><div><h1>调优工作台</h1><p>2024201568 · tpch_sf10 · 2 vCPU / 4 GiB</p></div><div class="topbar-metrics"><span>已测查询 <strong>2/4</strong></span><span>已达满分线 <strong>2/4</strong></span><span>汇总得分 <strong>185.17</strong></span><span>数据集 <strong>PG17 · TPC-H SF=10</strong></span></div></header>
+    <section class="workspace-sticky-bar" id="workspace-sticky-bar" aria-label="工作台上下文与执行控制">
+      <div class="sticky-bar-top">
+        <button type="button" class="container-pill" id="container-pill-toggle" data-action="toggle-container-drawer" aria-expanded="true" aria-controls="container-drawer">
+          <span class="pill-dot" id="container-pill-dot" aria-hidden="true"></span>
+          <span id="container-pill-text">检测本地容器…</span>
+          <span class="pill-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="sticky-exec-group">
+          <div class="execution-running-pill" id="execution-running-pill" hidden role="status" aria-live="polite">
+            <span class="running-pulse-dot" aria-hidden="true"></span>
+            <span id="execution-running-label">正在执行…</span>
+            <strong id="execution-running-timer">0.0s</strong>
+            <button type="button" class="danger-pill-button" id="cancel-execution-btn" data-action="cancel-execution">取消执行</button>
+          </div>
+          <div class="button-row sticky-exec-buttons">
+            <button class="secondary-button" type="button" data-action="explain" data-db-lock><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg>预估计划 (EXPLAIN)</button>
+            <button class="primary-button" type="button" data-action="benchmark" data-db-lock title="运行 EXPLAIN ANALYZE 并返回 PostgreSQL 物理计划与耗时"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16l4-6 4 3 4-7"/></svg>实际执行 (EXPLAIN ANALYZE)</button>
+          </div>
+        </div>
+      </div>
+      <div class="container-drawer" id="container-drawer">
+        <section class="workflow-actions workspace-lifecycle-panel" aria-label="专属容器">
+      <span>本地 PostgreSQL 容器 (2 vCPU / 4 GiB)</span>
+      <div class="runner-status" id="workspace-status" data-status="not_created">
+        <strong>正在检测 local-runner</strong><small>它只访问本机 Docker，不会在课程服务器创建容器。</small>
+      </div>
+      <div class="local-connector-onboarding" id="local-connector-onboarding" data-student-id="2024201568" data-local-runner-default="http://127.0.0.1:17890">
+        <div><strong id="local-connector-platform">本机连接器</strong><small id="local-connector-guidance">已安装本地连接器后，可由课程页面一键创建或连接 PostgreSQL 容器。</small></div>
+        <div class="button-row local-connector-actions">
+          <button class="primary-button" type="button" data-action="launch-local-connector">一键连接本地容器</button>
+          <button class="secondary-button" type="button" data-action="refresh-local-runner">重新检测本机状态</button>
+          <button class="secondary-button" type="button" data-action="toggle-local-manual" aria-expanded="false" aria-controls="local-manual-operations">手动操作</button>
+        </div>
+        <p class="form-help local-connector-feedback" id="local-connector-status-feedback" role="status" aria-live="polite">尚未检测本机连接器。</p>
+        <div class="local-manual-operations" id="local-manual-operations" hidden>
+          <strong>手动安装本地连接器</strong>
+          <div class="button-row">
+            <a class="secondary-button" href="/downloads/local-runner/windows">下载 Windows 本地连接器</a>
+            <a class="secondary-button" href="/downloads/local-runner/linux">下载 Linux 本地连接器</a>
+            <a class="secondary-button" href="/downloads/local-runner/macos">下载 macOS 本地连接器</a>
+          </div>
+        </div>
+      </div>
+    </section>
+      </div>
+      <div class="query-tabs query-switcher" aria-label="4 道 TPC-H 实验查询"><button type="button" class="query-tab selected is-reached" data-query="tpch_q5">
+              <div class="query-tab-top"><strong>TPC-H Q5</strong><span class="threshold-badge reached">✓ 已达满分线</span></div>
+              <span class="query-tab-desc">TPC-H Q5 — Local Supplier Volume</span>
+              <small class="query-tab-score">得分 92.67 / 线 60</small>
+            </button>
+<button type="button" class="query-tab is-reached" data-query="tpch_q17">
+              <div class="query-tab-top"><strong>TPC-H Q17</strong><span class="threshold-badge reached">✓ 已达满分线</span></div>
+              <span class="query-tab-desc">TPC-H Q17 — Small-Quantity-Order Revenue</span>
+              <small class="query-tab-score">得分 92.50 / 线 60</small>
+            </button>
+<button type="button" class="query-tab" data-query="tpch_q21">
+              <div class="query-tab-top"><strong>TPC-H Q21</strong><span class="threshold-badge">满分线 60</span></div>
+              <span class="query-tab-desc">TPC-H Q21 — Suppliers Who Kept Orders Waiting</span>
+              <small class="query-tab-score">待评测 · 线 60</small>
+            </button>
+<button type="button" class="query-tab" data-query="tpch_q9">
+              <div class="query-tab-top"><strong>TPC-H Q9</strong><span class="threshold-badge">满分线 60</span></div>
+              <span class="query-tab-desc">TPC-H Q9 — Product Type Profit Measure</span>
+              <small class="query-tab-score">待评测 · 线 60</small>
+            </button></div>
+    </section>
+    <div class="execution-toast-banner" id="execution-toast-banner" hidden role="status" aria-live="polite">
+      <div class="execution-toast-copy">
+        <span class="toast-dot" aria-hidden="true"></span>
+        <div>
+          <strong id="execution-toast-title">执行完成</strong>
+          <small id="execution-toast-detail"></small>
+        </div>
+      </div>
+      <div class="button-row execution-toast-actions">
+        <button type="button" class="primary-button compact-button" id="execution-toast-jump" data-action="jump-to-diagnostics">查看新执行计划</button>
+        <button type="button" class="icon-button compact-dismiss" data-action="dismiss-execution-toast" title="关闭提示" aria-label="关闭提示">×</button>
+      </div>
+    </div><section class="workspace-tabs-shell" id="workspace-tabs-shell">
+      <nav class="workspace-tab-bar" role="tablist" aria-label="调优工作台流程标签">
+        <button type="button" role="tab" class="workspace-tab-btn active" id="ws-tab-diagnostics" data-workspace-tab="diagnostics" aria-selected="true" aria-controls="ws-panel-diagnostics">① 执行诊断与可视化</button>
+<button type="button" role="tab" class="workspace-tab-btn" id="ws-tab-sql" data-workspace-tab="sql" aria-selected="false" aria-controls="ws-panel-sql">② SQL 改写</button>
+<button type="button" role="tab" class="workspace-tab-btn" id="ws-tab-indexes" data-workspace-tab="indexes" aria-selected="false" aria-controls="ws-panel-indexes">③ 索引调优</button>
+<button type="button" role="tab" class="workspace-tab-btn" id="ws-tab-parameters" data-workspace-tab="parameters" aria-selected="false" aria-controls="ws-panel-parameters">④ 数据库参数</button>
+<button type="button" role="tab" class="workspace-tab-btn" id="ws-tab-statistics" data-workspace-tab="statistics" aria-selected="false" aria-controls="ws-panel-statistics">⑤ 统计信息</button>
+<button type="button" role="tab" class="workspace-tab-btn" id="ws-tab-submit" data-workspace-tab="submit" aria-selected="false" aria-controls="ws-panel-submit">⑥ 核对与官方提交</button>
+      </nav>
+      <output class="tuning-action-result" id="tuning-action-result" hidden aria-live="polite"></output>
+      <div class="workspace-tab-panels">
+        <section role="tabpanel" class="workspace-tab-panel" id="ws-panel-diagnostics" data-workspace-panel="diagnostics" aria-labelledby="ws-tab-diagnostics">
+          <div class="panel execution-result-panel" id="execution-result" data-plan-storage-key="dbqo.execution-plan.v1.7c4bd7af1e3419bedaaa">
+      <div class="panel-heading compact">
+        <div><h2>PostgreSQL 物理执行计划 (PEV2)</h2><p>点击顶部「预估计划」或「实际执行」后在此交互查看节点耗时、行数偏差与 BUFFERS；支持一键复制或发送到「可视化执行计划」留存对比</p></div>
+        <div class="button-row pev2-toolbar-actions">
+          <span class="tag neutral" id="execution-result-source">等待运行</span>
+          <button type="button" class="secondary-button compact-button" id="pev2-copy-plan-btn" data-action="copy-active-plan" disabled>复制文本计划</button>
+          <button type="button" class="secondary-button compact-button" id="pev2-copy-json-btn" data-action="copy-active-plan-json" disabled>复制 JSON</button>
+          <button type="button" class="secondary-button compact-button" id="pev2-send-visualizer-btn" data-action="send-active-plan-to-visualizer" disabled>发送到可视化执行计划</button>
+          <button type="button" class="secondary-button compact-button" id="pev2-fullscreen-toggle" data-action="toggle-pev2-fullscreen" aria-pressed="false">全屏展开</button>
+        </div>
+      </div>
+      <div class="diagnostics-compare-strip" id="diagnostics-compare-strip" aria-label="执行耗时对比">
+      <div class="diag-kpi"><span>当前查询</span><strong id="diag-query-id">TPC-H Q5</strong></div>
+      <div class="diag-kpi"><span>本次执行耗时</span><strong id="diag-current-time">尚未运行</strong></div>
+      <div class="diag-kpi"><span>上次对比变化</span><strong id="diag-delta-time">等待对比</strong></div>
+      <div class="diag-kpi"><span>共享缓存 (Hit / Read)</span><strong id="diag-buffers">-</strong></div>
+    </div>
+      <section class="plan-history-bar" id="plan-history-bar" hidden aria-label="本地执行计划历史">
+        <div class="plan-history-head">
+          <div><strong>本机执行计划历史（最近 20 条）</strong><small>切换题目或再次运行不会冲掉旧计划；可随时点击回看、复制或发送到左侧「可视化执行计划」对比。</small></div>
+          <button type="button" class="secondary-button compact-button" data-action="clear-plan-history">清空历史</button>
+        </div>
+        <div class="plan-history-list" id="plan-history-list"></div>
+      </section>
+      <div class="result-empty" id="execution-result-empty">点击上方「预估计划 (EXPLAIN)」快速检查访问路径，或点击「实际执行 (EXPLAIN ANALYZE)」查看真实耗时、BUFFERS 与 PEV2 可视化执行计划。</div>
+      <div class="result-body" id="execution-result-body" hidden></div>
+    </div>
+        </section>
+        <section role="tabpanel" class="workspace-tab-panel" id="ws-panel-sql" data-workspace-panel="sql" aria-labelledby="ws-tab-sql" hidden>
+          <div class="panel editor-panel">
+        <div class="panel-heading compact">
+          <div><h2>SQL 改写编辑器</h2><p id="query-file">tpch_q5.sql</p></div>
+          <div class="button-row">
+            <button class="secondary-button" type="button" data-action="reset-canonical-sql">重置为原题 SQL</button>
+            <button class="primary-button" type="button" data-action="apply-rewrite"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>暂存到本浏览器</button>
+          </div>
+        </div>
+        <p class="panel-inline-hint">支持语义等价的 CTE、子查询去相关、窗口函数或 UNION ALL 等改写；改写必须保留题目核心基表且禁止仅返回常量。</p>
+        <textarea class="sql-editor" id="query-sql" spellcheck="false" aria-label="当前查询 SQL">SELECT n_name, SUM(l_extendedprice * (1 - l_discount)) AS revenue
+FROM customer, orders, lineitem, supplier, nation, region
+WHERE c_custkey = o_custkey
+  AND l_orderkey = o_orderkey
+  AND l_suppkey = s_suppkey
+  AND c_nationkey = s_nationkey
+  AND s_nationkey = n_nationkey
+  AND n_regionkey = r_regionkey
+  AND r_name = &#x27;ASIA&#x27;
+  AND o_orderdate &gt;= DATE &#x27;1994-01-01&#x27;
+  AND o_orderdate &lt; DATE &#x27;1994-01-01&#x27; + INTERVAL &#x27;1 year&#x27;
+GROUP BY n_name
+ORDER BY revenue DESC;</textarea>
+      </div>
+        </section>
+        <section role="tabpanel" class="workspace-tab-panel" id="ws-panel-indexes" data-workspace-panel="indexes" aria-labelledby="ws-tab-indexes" hidden>
+          <div class="panel tuning-tab-panel" id="tuning-indexes-panel">
+      <div class="panel-heading compact">
+        <div><h2>索引调优</h2><p>查看 TPC-H SF=10 当前索引；支持多列、INCLUDE 覆盖列和受控部分索引，索引名必须使用前缀 <code>idx_2024201568_</code>。</p></div>
+        <button class="icon-button" type="button" data-action="refresh-index-catalog" data-db-lock title="刷新当前索引" aria-label="刷新当前索引"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M20 9a8 8 0 0 0-14-3M4 15a8 8 0 0 0 14 3"/></svg></button>
+      </div>
+      <div class="tuning-block index-tuning-block">
+        <section class="tuning-read-section" aria-label="当前索引">
+          <div class="tuning-subheading"><div><h4>当前索引</h4><p id="index-catalog-label">正在读取 TPC-H SF=10 的全部索引。</p></div></div>
+          <div class="result-table-wrap compact-scroll"><table class="result-table index-table"><thead><tr><th>表</th><th>索引</th><th>方法</th><th>唯一</th><th>主键</th><th>有效</th><th>列</th><th>定义</th><th>大小</th></tr></thead><tbody id="db-index-list"><tr><td colspan="9">等待读取索引</td></tr></tbody></table></div>
+        </section>
+        <section class="tuning-write-section" aria-label="创建索引">
+          <div class="tuning-subheading"><div><h4>创建或重置我的索引</h4><p>选择目标表与索引列，支持 INCLUDE 覆盖列与 WHERE 部分索引条件。</p></div></div>
+          <form class="tuning-form-row index-create-form" data-tuning-form="index">
+            <select id="catalog-database" aria-label="目标数据库"><option value="tpch_sf10">TPC-H SF=10</option></select>
+            <select id="index-table" name="table" aria-label="索引表"><option value="">请先连接本地容器</option></select>
+            <input id="index-columns" name="columns" placeholder="索引列：可用逗号指定多列，例如 l_partkey, l_quantity" aria-label="索引列">
+            <input id="index-include-columns" name="include_columns" placeholder="INCLUDE 覆盖列（可选），例如 o_orderpriority" aria-label="INCLUDE 覆盖列（可选）">
+            <input id="index-predicate" name="predicate" placeholder="WHERE 谓词（可选），例如 l_commitdate < l_receiptdate" aria-label="部分索引 WHERE 谓词（可选）">
+            <input id="index-name" name="index_name" value="idx_2024201568_tpch_q5_example" aria-label="索引名">
+            <button class="primary-button" type="button" data-action="apply-index" data-db-lock>创建索引</button>
+            <button class="secondary-button danger-button" type="button" data-action="reset-indexes" data-db-lock>重置我的索引</button>
+          </form>
+        </section>
+      </div>
+    </div>
+        </section>
+        <section role="tabpanel" class="workspace-tab-panel" id="ws-panel-parameters" data-workspace-panel="parameters" aria-labelledby="ws-tab-parameters" hidden>
+          <div class="panel tuning-tab-panel parameter-panel" id="tuning-parameters-panel">
+      <div class="panel-heading compact inline-heading">
+        <div><h2>数据库参数调优</h2><p>课程容器与官方评测统一为 2 vCPU / 4 GiB（默认保守参数：work_mem=4MB、random_page_cost=4.0、并行关闭）。支持在下方表格逐项手动输入，或在底部粘贴/上传 .conf 配置片段，两种方式自动联动。</p></div>
+        <div class="button-row">
+          <span class="tag neutral" id="tuning-status-source">等待刷新</span>
+          <button class="secondary-button compact-button" type="button" id="reset-parameter-table-btn" data-action="reset-parameter-table" hidden>撤销表格改动</button>
+          <button class="primary-button compact-button" type="button" id="apply-parameter-table-btn" data-action="apply-parameter-table" data-db-lock disabled>保存并应用表格修改</button>
+          <button class="icon-button" type="button" data-action="refresh-tuning-status" data-db-lock title="刷新当前值" aria-label="刷新当前值"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M20 9a8 8 0 0 0-14-3M4 15a8 8 0 0 0 14 3"/></svg></button>
+        </div>
+      </div>
+      <div class="tuning-block parameter-tuning-block">
+        <section class="tuning-read-section" aria-label="当前 PostgreSQL 参数">
+          <div class="tuning-subheading">
+            <div><h4>方式一：逐项查看与手动修改有效参数</h4><p>悬停或点击最右侧 <code>?</code> 图标可查看每项参数的中文含义；在「修改目标值」列直接调整参数后，点击右上角「保存并应用表格修改」即可在线生效并同步下方配置片段。</p></div>
+            <span class="parameter-dirty-badge" id="parameter-dirty-badge" hidden>有未保存修改</span>
+          </div>
+          <div class="result-table-wrap parameter-scroll"><table class="result-table parameter-table"><thead><tr><th>参数名</th><th>当前生效值</th><th>修改目标值</th><th>来源</th><th>需重启</th><th class="param-help-col">说明</th></tr></thead><tbody id="db-parameter-list"><tr><td colspan="6">等待读取 PostgreSQL 参数</td></tr></tbody></table></div>
+        </section>
+        <section class="tuning-write-section config-write-section" aria-label="应用 PostgreSQL 配置片段">
+          <div class="tuning-subheading"><div><h4>方式二：编辑或上传完整配置片段（.conf）</h4><p>4 GiB 容器上限：<code>work_mem &lt;= 64MB</code>、<code>shared_buffers &lt;= 1GB</code>、<code>effective_cache_size &lt;= 3GB</code>、<code>max_parallel_workers_per_gather &lt;= 2</code>。</p></div></div>
+          <label class="plan-visualizer-field">
+            <span>PostgreSQL 配置片段（最大 16 KiB）</span>
+            <input id="postgres-config-file" type="file" accept=".conf,text/plain" aria-label="上传 PostgreSQL 配置片段">
+            <small>上传 .conf 或手动编辑下方配置片段后点击保存；验证通过后在线重载 PostgreSQL，不会清空缓存或删除索引。</small>
+            <textarea id="postgres-config-text" class="config-snippet-editor" placeholder="work_mem = 64MB&#10;effective_cache_size = 2GB&#10;random_page_cost = 1.1&#10;max_parallel_workers_per_gather = 2"></textarea>
+          </label>
+          <button class="primary-button" type="button" data-action="apply-postgres-config" data-db-lock>验证配置片段并在线重载</button>
+        </section>
+      </div>
+    </div>
+        </section>
+        <section role="tabpanel" class="workspace-tab-panel" id="ws-panel-statistics" data-workspace-panel="statistics" aria-labelledby="ws-tab-statistics" hidden>
+          <div class="panel tuning-tab-panel" id="tuning-statistics-panel">
+      <div class="panel-heading compact">
+        <div><h2>表统计信息与多列扩展统计</h2><p>当单列独立性假设导致行数估算偏差（如 TPC-H Q5 / Q21 / Q9 多列关联过滤条件）时，可检查 <code>pg_stats</code> 并创建多列扩展统计。</p></div>
+      </div>
+      <div class="tuning-block analyze-tuning-block">
+        <section class="tuning-read-section statistics-read-section" aria-label="查看表和列统计信息">
+          <div class="tuning-subheading"><div><h4>查询表 / 列统计信息</h4><p>读取 PostgreSQL <code>pg_stats</code>：空值比例、不同值估计、直方图、相关性和高频值等。</p></div></div>
+          <div class="statistics-inspect-form">
+            <select id="statistics-inspect-database" aria-label="查询统计信息的数据库"><option value="tpch_sf10">TPC-H SF=10</option></select>
+            <select id="statistics-inspect-table" aria-label="查询统计信息的表"><option value="">请先连接本地容器</option></select>
+            <select id="statistics-inspect-column" aria-label="查询统计信息的列"><option value="">全部列</option></select>
+            <button class="secondary-button" type="button" data-action="inspect-column-statistics" data-db-lock>查询统计信息</button>
+          </div>
+          <textarea id="column-statistics-output" class="statistics-output" readonly aria-label="PostgreSQL 表和列统计信息" placeholder="选择表和可选列后，点击「查询统计信息」。"></textarea>
+          <div class="tuning-subheading extended-statistics-heading"><div><h4>当前扩展统计信息</h4><p>显示当前数据库中已创建的多列扩展统计对象及其定义。</p></div></div>
+          <div class="result-table-wrap compact-scroll"><table class="result-table statistics-table"><thead><tr><th>表</th><th>名称</th><th>列</th><th>种类</th><th>定义</th></tr></thead><tbody id="extended-statistics-list"><tr><td colspan="5">等待读取扩展统计信息</td></tr></tbody></table></div>
+        </section>
+        <section class="tuning-write-section statistics-write-section" aria-label="分析和创建扩展统计信息">
+          <div class="tuning-subheading"><div><h4>运行 ANALYZE 或创建多列统计信息</h4><p>创建扩展统计后平台会立即对目标表运行 ANALYZE。</p></div></div>
+          <form class="statistics-write-form" data-tuning-form="analyze">
+            <select id="statistics-database" aria-label="分析与创建统计信息的数据库"><option value="tpch_sf10">TPC-H SF=10</option></select>
+            <select id="analyze-table" name="table" aria-label="分析表"><option value="__all__">全部表（整个当前数据库）</option><option value="">请先连接本地容器</option></select>
+            <button class="secondary-button" type="button" data-action="analyze-table" data-db-lock>运行 ANALYZE</button>
+            <input id="statistics-name" value="stx_2024201568_example" aria-label="扩展统计信息名称">
+            <input id="statistics-columns" aria-label="扩展统计列" placeholder="至少两列，例如 p_brand, p_container">
+            <div class="statistics-kind-options" aria-label="统计种类">
+              <label><input type="checkbox" name="statistics-kind" value="dependencies" checked>dependencies</label>
+              <label><input type="checkbox" name="statistics-kind" value="ndistinct" checked>ndistinct</label>
+              <label><input type="checkbox" name="statistics-kind" value="mcv" checked>mcv</label>
+            </div>
+            <button class="primary-button" type="button" data-action="create-statistics" data-db-lock>创建扩展统计</button>
+          </form>
+        </section>
+      </div>
+    </div>
+        </section>
+        <section role="tabpanel" class="workspace-tab-panel" id="ws-panel-submit" data-workspace-panel="submit" aria-labelledby="ws-tab-submit" hidden>
+          <div class="panel manifest-panel workspace-submit-panel" id="manifest">
+      <div class="panel-heading compact">
+        <div><h2>核对与官方提交</h2><p>先从本机容器同步实时状态到草稿，再校验合规性并提交当前查询到独立官方评测机</p></div>
+        <div class="button-row">
+          <button class="secondary-button" type="button" data-action="update-manifest-draft" data-db-lock title="读取本机 PostgreSQL 的实时索引、配置、扩展统计与当前 SQL 改写更新草稿">同步本地状态到提交草稿</button>
+          <button class="secondary-button" type="button" data-action="validate"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>校验合规性</button>
+          <button class="primary-button" type="button" data-action="submit-query"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>提交当前查询到官方评测</button>
+        </div>
+      </div>
+      <div class="manifest-scope"><span>当前提交目标</span><strong id="manifest-query-label">TPC-H Q5</strong><small>提交清单必须由前面步骤（② SQL 改写 / ③ 索引调优 / ④ 数据库参数 / ⑤ 统计信息）完成后经「同步本地状态到提交草稿」自动生成，禁止手工篡改 YAML。</small></div>
+      <div class="submit-summary-cards" id="submit-summary-cards" aria-label="当前查询改动摘要">
+        <div class="summary-card"><span>SQL 改写</span><strong id="submit-summary-rewrite">未同步</strong><small id="submit-summary-rewrite-detail">等待加载当前草稿</small></div>
+        <div class="summary-card"><span>学生索引</span><strong id="submit-summary-indexes">0 个</strong><small id="submit-summary-indexes-detail">无学生自定义索引</small></div>
+        <div class="summary-card"><span>数据库参数</span><strong id="submit-summary-config">默认配置</strong><small id="submit-summary-config-detail">未配置自定义参数</small></div>
+        <div class="summary-card"><span>扩展统计信息</span><strong id="submit-summary-stats">0 个</strong><small id="submit-summary-stats-detail">无扩展统计对象</small></div>
+      </div>
+      <div class="manifest-status" id="manifest-status" role="status">
+        <span class="status-dot"></span>
+        <strong>本会话尚未校验</strong>
+        <small>点击「同步本地状态到提交草稿」获取最新状态，再点击「校验合规性」或直接提交。</small>
+      </div>
+      <output class="judge-task-status" id="judge-task-status" role="status">当前查询尚未进入官方评测队列。</output>
+      <details class="manifest-yaml-drawer" id="manifest-yaml-drawer">
+        <summary>查看自动生成的调优清单 (YAML · 只读)</summary>
+        <p class="form-help manifest-readonly-note">为防止跳过真实本地调优流程，此 YAML 仅作只读核对预览；如需修改任何 SQL、索引、参数或统计信息，请返回 ②～⑤ 页签操作后重新点击「同步本地状态到提交草稿」。</p>
+        <textarea id="manifest-text" class="manifest-readonly-preview" readonly spellcheck="false" aria-label="自动生成的只读调优清单 YAML">student_id: &quot;2024201568&quot;
+benchmark: postgres_tpch_course
+scale_factor: tpch_sf10
+indexes:
+  - name: idx_2024201568_q5_customer_nation
+    sql: |
+      CREATE INDEX idx_2024201568_q5_customer_nation ON customer (c_nationkey, c_custkey)
+    target_queries: [tpch_q5]
+    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q5.
+  - name: idx_2024201568_q5_order_supplier
+    sql: |
+      CREATE INDEX idx_2024201568_q5_order_supplier ON lineitem (l_orderkey, l_suppkey)
+    target_queries: [tpch_q5]
+    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q5.
+  - name: idx_2024201568_q5_orders_1994
+    sql: |
+      CREATE INDEX idx_2024201568_q5_orders_1994 ON orders (o_orderkey) INCLUDE (o_custkey) WHERE ((o_orderdate &gt;= &#x27;1994-01-01&#x27;::date) AND (o_orderdate &lt; &#x27;1995-01-01&#x27;::date))
+    target_queries: [tpch_q5]
+    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q5.
+statistics:
+  []
+rewrites:
+  - query_id: tpch_q5
+    sql: |
+      SELECT n.n_name, SUM(totals.revenue) AS revenue
+      FROM (
+       SELECT hits.c_nationkey, SUM(hits.line_revenue) AS revenue
+       FROM (
+        SELECT c.c_nationkey, li.l_orderkey, li.l_linenumber,
+               MAX(li.l_extendedprice * (1 - li.l_discount)) AS line_revenue
+        FROM customer c
+        JOIN orders o ON o.o_custkey = c.c_custkey
+        JOIN lineitem k ON k.l_orderkey = o.o_orderkey
+          AND k.l_orderkey &gt;= o.o_orderkey AND k.l_orderkey &lt;= o.o_orderkey
+        JOIN supplier s ON s.s_suppkey = k.l_suppkey AND s.s_nationkey = c.c_nationkey
+        JOIN lineitem li ON li.l_orderkey = k.l_orderkey AND li.l_suppkey = k.l_suppkey
+        WHERE c.c_nationkey = ANY (ARRAY(
+            SELECT cn.n_nationkey FROM nation cn JOIN region cr ON cr.r_regionkey=cn.n_regionkey
+            WHERE cr.r_name=&#x27;ASIA&#x27;
+          ))
+          AND s.s_nationkey = ANY (ARRAY(
+            SELECT sn.n_nationkey FROM nation sn JOIN region sr ON sr.r_regionkey=sn.n_regionkey
+            WHERE sr.r_name=&#x27;ASIA&#x27;
+          ))
+          AND o.o_orderdate &gt;= DATE &#x27;1994-01-01&#x27;
+          AND o.o_orderdate &lt; DATE &#x27;1995-01-01&#x27;
+        GROUP BY c.c_nationkey, li.l_orderkey, li.l_linenumber
+       ) hits GROUP BY hits.c_nationkey
+      ) totals JOIN nation n ON n.n_nationkey=totals.c_nationkey
+      GROUP BY n.n_name
+      ORDER BY revenue DESC
+    rationale: Current browser SQL rewrite for TPCH_Q5.
+config: |
+  default_statistics_target = 100
+  effective_cache_size = 3GB
+  enable_parallel_hash = on
+  jit = off
+  maintenance_work_mem = 256MB
+  max_parallel_workers = 1
+  max_parallel_workers_per_gather = 1
+  random_page_cost = 0.5
+  shared_buffers = 16MB
+  work_mem = 64MB
+notes: Replaced from a live local-runner PostgreSQL catalog snapshot before official evaluation.
+</textarea>
+      </details>
+    </div>
+        </section>
+      </div>
+      <output class="workspace-action-log" id="action-log" role="status" aria-live="polite">TPC-H Q5：观察 6 表环状连接顺序、日期过滤索引与统计信息。</output>
+    </section>
+  </main>
+</div>
+<dialog class="submission-dialog" id="submission-dialog" aria-labelledby="submission-dialog-title">
+      <div class="submission-dialog-state" id="submission-dialog-state" aria-hidden="true"></div>
+      <div class="submission-dialog-copy">
+        <h2 id="submission-dialog-title">方案提交结果</h2>
+        <p id="submission-dialog-detail">等待服务器返回。</p>
+      </div>
+      <button class="primary-button" type="button" data-action="close-submission-dialog">确定</button>
+    </dialog>
+<dialog class="operation-progress-dialog" id="operation-progress-dialog" aria-labelledby="operation-progress-title">
+      <div class="operation-progress-copy">
+        <div class="operation-progress-heading"><span class="operation-progress-state" id="operation-progress-state" aria-hidden="true"></span><div><h2 id="operation-progress-title">服务器正在处理</h2><p id="operation-progress-detail">任务已排队。</p></div></div>
+        <div class="operation-progress-track" id="operation-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="operation-progress-value"></span></div>
+        <strong class="operation-progress-percent" id="operation-progress-percent">0%</strong>
+        <ol class="operation-progress-events" id="operation-progress-events"></ol>
+        <p class="operation-progress-error" id="operation-progress-error" hidden></p>
+      </div>
+      <div class="operation-progress-actions">
+        <button class="secondary-button" type="button" data-action="close-operation-progress" id="operation-progress-close">关闭</button>
+        <button class="secondary-button" type="button" data-action="retry-operation-task" id="operation-progress-retry" hidden>重试</button>
+      </div>
+    </dialog>
+<dialog class="operation-progress-dialog execution-progress-dialog" id="execution-progress-dialog" aria-labelledby="execution-progress-title">
+      <div class="operation-progress-copy">
+        <div class="operation-progress-heading"><span class="operation-progress-state" aria-hidden="true"></span><div><h2 id="execution-progress-title">正在执行验证</h2><p id="execution-progress-detail">正在连接本机 PostgreSQL 容器。</p></div></div>
+        <div class="operation-progress-track indeterminate" id="execution-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuetext="正在执行"><span id="execution-progress-value"></span></div>
+        <ol class="operation-progress-events" id="execution-progress-events"><li>执行期间已锁定工作台操作。</li></ol>
+        <p class="operation-progress-error" id="execution-progress-error" hidden></p>
+      </div>
+      <div class="operation-progress-actions"><button class="primary-button" type="button" data-action="close-execution-progress" id="execution-progress-close" hidden>查看结果</button></div>
+    </dialog>
+<script id="course-query-sql" type="application/json">{"tpch_q5": "SELECT n_name, SUM(l_extendedprice * (1 - l_discount)) AS revenue\nFROM customer, orders, lineitem, supplier, nation, region\nWHERE c_custkey = o_custkey\n  AND l_orderkey = o_orderkey\n  AND l_suppkey = s_suppkey\n  AND c_nationkey = s_nationkey\n  AND s_nationkey = n_nationkey\n  AND n_regionkey = r_regionkey\n  AND r_name = 'ASIA'\n  AND o_orderdate \u003e= DATE '1994-01-01'\n  AND o_orderdate \u003c DATE '1994-01-01' + INTERVAL '1 year'\nGROUP BY n_name\nORDER BY revenue DESC;", "tpch_q17": "SELECT SUM(l_extendedprice) / 7.0 AS avg_yearly\nFROM lineitem, part\nWHERE p_partkey = l_partkey\n  AND p_brand = 'Brand#23'\n  AND p_container = 'MED BOX'\n  AND l_quantity \u003c (\n    SELECT 0.2 * AVG(l_quantity)\n    FROM lineitem\n    WHERE l_partkey = p_partkey\n  );", "tpch_q21": "SELECT s_name, COUNT(*) AS numwait\nFROM supplier, lineitem l1, orders, nation\nWHERE s_suppkey = l1.l_suppkey\n  AND o_orderkey = l1.l_orderkey\n  AND o_orderstatus = 'F'\n  AND l1.l_receiptdate \u003e l1.l_commitdate\n  AND EXISTS (\n    SELECT *\n    FROM lineitem l2\n    WHERE l2.l_orderkey = l1.l_orderkey\n      AND l2.l_suppkey \u003c\u003e l1.l_suppkey\n  )\n  AND NOT EXISTS (\n    SELECT *\n    FROM lineitem l3\n    WHERE l3.l_orderkey = l1.l_orderkey\n      AND l3.l_suppkey \u003c\u003e l1.l_suppkey\n      AND l3.l_receiptdate \u003e l3.l_commitdate\n  )\n  AND s_nationkey = n_nationkey\n  AND n_name = 'SAUDI ARABIA'\nGROUP BY s_name\nORDER BY numwait DESC, s_name\nLIMIT 100;", "tpch_q9": "SELECT nation, o_year, SUM(amount) AS sum_profit\nFROM (\n  SELECT n_name AS nation, EXTRACT(YEAR FROM o_orderdate) AS o_year,\n         l_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity AS amount\n  FROM part, supplier, lineitem, partsupp, orders, nation\n  WHERE s_suppkey = l_suppkey\n    AND ps_suppkey = l_suppkey\n    AND ps_partkey = l_partkey\n    AND p_partkey = l_partkey\n    AND o_orderkey = l_orderkey\n    AND s_nationkey = n_nationkey\n    AND p_name LIKE '%green%'\n) AS profit\nGROUP BY nation, o_year\nORDER BY nation, o_year DESC;"}</script>
+<script id="course-meta" type="application/json">{"student_id": "2024201568", "tpch_database": "tpch_sf10", "tpch_label": "TPC-H SF=10", "dataset": "postgres_tpch_course", "thresholds": {"tpch_q5": 60.0, "tpch_q17": 60.0, "tpch_q21": 60.0, "tpch_q9": 60.0}, "query_ids": ["tpch_q5", "tpch_q17", "tpch_q21", "tpch_q9"], "byok_providers": [{"id": "deepseek", "label": "DeepSeek 官方", "base_url": "https://api.deepseek.com/v1", "default_model": "deepseek-chat", "models": ["deepseek-chat", "deepseek-flash", "deepseek-reasoner"]}, {"id": "dashscope", "label": "阿里云百炼 (DashScope)", "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1", "default_model": "qwen-plus", "models": ["qwen-plus", "qwen-max", "qwen-turbo"]}, {"id": "zhipu", "label": "智谱 GLM", "base_url": "https://open.bigmodel.cn/api/paas/v4", "default_model": "glm-4-plus", "models": ["glm-4-plus", "glm-4-flash"]}, {"id": "siliconflow", "label": "硅基流动 (SiliconFlow)", "base_url": "https://api.siliconflow.cn/v1", "default_model": "deepseek-ai/DeepSeek-V3", "models": ["deepseek-ai/DeepSeek-V3", "Qwen/Qwen2.5-72B-Instruct"]}, {"id": "openai", "label": "OpenAI 官方", "base_url": "https://api.openai.com/v1", "default_model": "gpt-4o-mini", "models": ["gpt-4o-mini", "gpt-4o", "gpt-5-mini"]}, {"id": "custom", "label": "自定义 OpenAI 兼容 HTTPS", "base_url": "", "default_model": "", "models": []}], "mock_llm_stream": false}</script>
+<script src="/static/js/app.js?v=20261209c" defer></script>
+</body>
+</html>

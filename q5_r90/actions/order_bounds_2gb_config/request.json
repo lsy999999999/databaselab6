@@ -1,0 +1,3 @@
+{
+  "config_text": "default_statistics_target = 100\neffective_cache_size = 3GB\njit = on\nmaintenance_work_mem = 1GB\nmax_parallel_workers_per_gather = 1\nmax_parallel_workers = 2\nrandom_page_cost = 0.5\nshared_buffers = 2GB\nwork_mem = 64MB\n"
+}

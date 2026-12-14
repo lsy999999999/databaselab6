@@ -1,0 +1,192 @@
+[
+  {
+    "name": "cache1024_1",
+    "cache_mb": 1024,
+    "sql": "lateral_window.sql",
+    "config": "cache1024_1.conf",
+    "runs": [
+      {
+        "execution_ms": 296.61,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 60.171,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 56.53,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 55.538,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      }
+    ],
+    "warm_median_ms": 56.53,
+    "exact_decimal": true
+  },
+  {
+    "name": "cache768_2",
+    "cache_mb": 768,
+    "sql": "lateral_window.sql",
+    "config": "cache768_2.conf",
+    "runs": [
+      {
+        "execution_ms": 2625.339,
+        "shared_read_blocks": 61964,
+        "shared_hit_blocks": 5562,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 69.474,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 54.327,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 52.352,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      }
+    ],
+    "warm_median_ms": 54.327,
+    "exact_decimal": true
+  },
+  {
+    "name": "cache512_3",
+    "cache_mb": 512,
+    "sql": "lateral_window.sql",
+    "config": "cache512_3.conf",
+    "runs": [
+      {
+        "execution_ms": 586.566,
+        "shared_read_blocks": 61964,
+        "shared_hit_blocks": 5562,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 65.119,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 54.876,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 53.22,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      }
+    ],
+    "warm_median_ms": 54.876,
+    "exact_decimal": true
+  },
+  {
+    "name": "cache256_4",
+    "cache_mb": 256,
+    "sql": "lateral_window.sql",
+    "config": "cache256_4.conf",
+    "runs": [
+      {
+        "execution_ms": 437.73,
+        "shared_read_blocks": 62363,
+        "shared_hit_blocks": 5163,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 130.01,
+        "shared_read_blocks": 61745,
+        "shared_hit_blocks": 5781,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 135.886,
+        "shared_read_blocks": 61755,
+        "shared_hit_blocks": 5771,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 141.338,
+        "shared_read_blocks": 61753,
+        "shared_hit_blocks": 5773,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      }
+    ],
+    "warm_median_ms": 135.886,
+    "exact_decimal": true
+  },
+  {
+    "name": "cache1024_5",
+    "cache_mb": 1024,
+    "sql": "lateral_window.sql",
+    "config": "cache1024_5.conf",
+    "runs": [
+      {
+        "execution_ms": 717.083,
+        "shared_read_blocks": 61964,
+        "shared_hit_blocks": 5562,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 70.181,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 57.677,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      },
+      {
+        "execution_ms": 61.286,
+        "shared_read_blocks": 0,
+        "shared_hit_blocks": 67526,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0
+      }
+    ],
+    "warm_median_ms": 61.286,
+    "exact_decimal": true
+  }
+]

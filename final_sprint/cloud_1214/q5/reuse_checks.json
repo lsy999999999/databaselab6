@@ -1,0 +1,12 @@
+{
+  "plan_passed": true,
+  "sql_sha256": "ed12a6548fc43c64ced2f27fd3b03bc6ac69a3643b8dc35229c863caee74b388",
+  "show_shared_buffers": "16MB",
+  "passed_cases": [
+    "standard",
+    "empty",
+    "nullprice",
+    "nulldiscount",
+    "nan"
+  ]
+}

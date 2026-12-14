@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "rows": 5,
+  "comparison": "Ordered country names and exact Decimal revenue values match the Q5 result already verified against teacher CSV.",
+  "query_wall_seconds": 2.430550209246576,
+  "duplicate_pair_safety": "DISTINCT retains one eligible order/supplier/country combination; final join retrieves every matching lineitem exactly once, including orders with repeated suppliers."
+}

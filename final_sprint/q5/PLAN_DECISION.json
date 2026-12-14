@@ -1,0 +1,7 @@
+{
+  "source": "Direct user reply in this chat",
+  "annotation_id": "896d1c97-f319-46ac-b83b-2600e8b01c35",
+  "user_instruction": "取消这个前提吧，这个前提有啥用？可以，冲分既可以",
+  "effect": "Permit the prepared Q5 Partial GroupAggregate candidate to be evaluated officially.",
+  "recorded_at": "2026-12-11T13:31:53.045073+08:00"
+}

@@ -1,0 +1,4 @@
+{
+  "query_id": "tpch_q17",
+  "sql": "SELECT SUM(v.revenue)/7.0 AS avg_yearly\nFROM part p\nCROSS JOIN LATERAL (\n SELECT SUM(w.l_extendedprice) AS revenue\n FROM (\n  SELECT l.l_extendedprice,l.l_quantity,AVG(l.l_quantity) OVER () AS mean_quantity\n  FROM lineitem l WHERE l.l_partkey=p.p_partkey\n ) w WHERE w.l_quantity < 0.2*w.mean_quantity\n) v\nWHERE p.p_brand='Brand#23' AND p.p_container='MED BOX';\n"
+}

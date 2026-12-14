@@ -1,0 +1,42 @@
+{
+  "case": "r3_double_workers2",
+  "started_at": "2026-12-09T01:51:03.658494+08:00",
+  "settings": {
+    "max_parallel_workers_per_gather": "2",
+    "statement_timeout": "45000"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 7820.594,
+      "planning_ms": 9.77,
+      "wall_seconds": 7.987151707522571,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 4684.356,
+      "planning_ms": 4.492,
+      "wall_seconds": 4.824467916041613,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 3446.141,
+      "planning_ms": 7.744,
+      "wall_seconds": 3.617008375003934,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 3378.663,
+      "planning_ms": 7.244,
+      "wall_seconds": 3.562898584641516,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3446.141,
+  "completed_at": "2026-12-09T01:51:23.908617+08:00"
+}

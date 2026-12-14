@@ -1,0 +1,157 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Aggregate",
+      "Strategy": "Plain",
+      "Partial Mode": "Simple",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 76413.27,
+      "Total Cost": 76413.28,
+      "Plan Rows": 1,
+      "Plan Width": 32,
+      "Output": [
+        "(sum((sum(w.l_extendedprice))) / 7.0)"
+      ],
+      "Plans": [
+        {
+          "Node Type": "Nested Loop",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Join Type": "Inner",
+          "Startup Cost": 40.78,
+          "Total Cost": 76408.55,
+          "Plan Rows": 1885,
+          "Plan Width": 32,
+          "Output": [
+            "(sum(w.l_extendedprice))"
+          ],
+          "Inner Unique": false,
+          "Plans": [
+            {
+              "Node Type": "Gather",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 0.28,
+              "Total Cost": 30.69,
+              "Plan Rows": 1885,
+              "Plan Width": 4,
+              "Output": [
+                "p.p_partkey"
+              ],
+              "Workers Planned": 1,
+              "Single Copy": false,
+              "Plans": [
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": true,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "idx_2024201568_q17_part_filter",
+                  "Relation Name": "part",
+                  "Schema": "public",
+                  "Alias": "p",
+                  "Startup Cost": 0.28,
+                  "Total Cost": 30.69,
+                  "Plan Rows": 1109,
+                  "Plan Width": 4,
+                  "Output": [
+                    "p.p_partkey"
+                  ]
+                }
+              ]
+            },
+            {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Simple",
+              "Parent Relationship": "Inner",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 40.5,
+              "Total Cost": 40.51,
+              "Plan Rows": 1,
+              "Plan Width": 32,
+              "Output": [
+                "sum(w.l_extendedprice)"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Subquery Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Alias": "w",
+                  "Startup Cost": 38.8,
+                  "Total Cost": 40.47,
+                  "Plan Rows": 11,
+                  "Plan Width": 8,
+                  "Output": [
+                    "w.l_extendedprice",
+                    "w.l_quantity",
+                    "w.mean_quantity"
+                  ],
+                  "Filter": "(w.l_quantity < (0.2 * w.mean_quantity))",
+                  "Plans": [
+                    {
+                      "Node Type": "WindowAgg",
+                      "Parent Relationship": "Subquery",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 38.8,
+                      "Total Cost": 39.96,
+                      "Plan Rows": 34,
+                      "Plan Width": 45,
+                      "Output": [
+                        "l.l_extendedprice",
+                        "l.l_quantity",
+                        "avg(l.l_quantity) OVER (?)"
+                      ],
+                      "Plans": [
+                        {
+                          "Node Type": "Index Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Scan Direction": "Forward",
+                          "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+                          "Relation Name": "lineitem",
+                          "Schema": "public",
+                          "Alias": "l",
+                          "Startup Cost": 0.44,
+                          "Total Cost": 39.53,
+                          "Plan Rows": 34,
+                          "Plan Width": 13,
+                          "Output": [
+                            "l.l_extendedprice",
+                            "l.l_quantity"
+                          ],
+                          "Index Cond": "(l.l_partkey = p.p_partkey)"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Settings": {
+      "effective_cache_size": "3GB",
+      "jit": "off",
+      "max_parallel_workers": "2",
+      "max_parallel_workers_per_gather": "1",
+      "random_page_cost": "1.1",
+      "work_mem": "32MB",
+      "min_parallel_index_scan_size": "0",
+      "min_parallel_table_scan_size": "0",
+      "parallel_setup_cost": "0",
+      "parallel_tuple_cost": "0"
+    }
+  }
+]

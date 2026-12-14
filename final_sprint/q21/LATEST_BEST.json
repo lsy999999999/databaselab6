@@ -1,0 +1,41 @@
+{
+  "query_id": "tpch_q21",
+  "official_score": 98.22,
+  "target_score": 93,
+  "status": "final_sprint_completed",
+  "files": {
+    "sql": "baseline.sql",
+    "config": "baseline.conf",
+    "manifest": "baseline_manifest.yaml",
+    "official_receipt": "baseline_receipt.json",
+    "catalog": "baseline_catalog.json"
+  },
+  "task_id": "judge_pnz6QP4r3jmBEHam",
+  "timing": {
+    "amortized_setup_seconds": 0.798856035,
+    "baseline_seconds": 153.683658,
+    "effective_seconds": 3.572969035,
+    "effective_speedup": 43.01287150673558,
+    "index_build_seconds": 159.771207,
+    "measured_runs_ms": [
+      3419.191,
+      2794.45,
+      2756.066,
+      2774.113,
+      2765.669
+    ],
+    "raw_speedup": 55.3992061606719,
+    "setup_amortization_runs": 200,
+    "setup_seconds": 159.771207,
+    "speedup": 55.3992061606719,
+    "statistics_build_seconds": 0.0,
+    "tuned_seconds": 2.774113,
+    "warmup_ms": 21172.952
+  },
+  "local_state": "Shared local environment is Q5. Saved official best and reproduction files remain available.",
+  "baseline_source": "q21",
+  "previous_official_score": 97.18,
+  "experiment_directory": "/Applications/数据库概论/lab6/gemini_tests/q21",
+  "gemini_test_report": "/Applications/数据库概论/lab6/gemini_tests/REPORT_CN.md",
+  "followup_report": "/Applications/数据库概论/lab6/followup_tests/REPORT_CN.md"
+}

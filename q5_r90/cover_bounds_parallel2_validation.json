@@ -1,0 +1,46 @@
+{
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "manifest": {
+    "student_id": "2024201568",
+    "benchmark": "postgres_tpch_course",
+    "scale_factor": "tpch_sf10",
+    "indexes": [
+      {
+        "name": "idx_2024201568_q5_customer_nation",
+        "sql": "CREATE INDEX idx_2024201568_q5_customer_nation ON customer (c_nationkey, c_custkey)\n",
+        "target_queries": [
+          "tpch_q5"
+        ],
+        "rationale": "Live student-owned index captured from local PostgreSQL for TPCH_Q5."
+      },
+      {
+        "name": "idx_2024201568_q5_bulk_cover",
+        "sql": "CREATE INDEX idx_2024201568_q5_bulk_cover ON lineitem (l_orderkey) INCLUDE (l_suppkey, l_extendedprice, l_discount)\n",
+        "target_queries": [
+          "tpch_q5"
+        ],
+        "rationale": "Live student-owned index captured from local PostgreSQL for TPCH_Q5."
+      },
+      {
+        "name": "idx_2024201568_q5_orders_1994",
+        "sql": "CREATE INDEX idx_2024201568_q5_orders_1994 ON orders (o_orderkey) INCLUDE (o_custkey) WHERE ((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))\n",
+        "target_queries": [
+          "tpch_q5"
+        ],
+        "rationale": "Live student-owned index captured from local PostgreSQL for TPCH_Q5."
+      }
+    ],
+    "statistics": [],
+    "rewrites": [
+      {
+        "query_id": "tpch_q5",
+        "sql": "SELECT n_name, SUM(l_extendedprice * (1 - l_discount)) AS revenue\nFROM customer, orders, lineitem, supplier, nation, region\nWHERE c_custkey = o_custkey\n  AND l_orderkey = o_orderkey\n  AND l_orderkey >= o_orderkey\n  AND l_orderkey <= o_orderkey\n  AND l_suppkey = s_suppkey\n  AND c_nationkey = s_nationkey\n  AND s_nationkey = n_nationkey\n  AND n_regionkey = r_regionkey\n  AND r_name = 'ASIA'\n  AND o_orderdate >= DATE '1994-01-01'\n  AND o_orderdate < DATE '1994-01-01' + INTERVAL '1 year'\nGROUP BY n_name\nORDER BY revenue DESC\n",
+        "rationale": "Current browser SQL rewrite for TPCH_Q5."
+      }
+    ],
+    "config": "default_statistics_target = 100\neffective_cache_size = 3GB\njit = on\nmaintenance_work_mem = 512MB\nmax_parallel_workers = 2\nmax_parallel_workers_per_gather = 2\nrandom_page_cost = 0.5\nshared_buffers = 1GB\nwork_mem = 64MB\n",
+    "notes": "Replaced from a live local-runner PostgreSQL catalog snapshot before official evaluation."
+  }
+}

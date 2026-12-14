@@ -1,0 +1,13 @@
+{
+  "accepted": false,
+  "valid": true,
+  "query_id": "tpch_q5",
+  "errors": [
+    "\u6b63\u5f0f\u63d0\u4ea4\u9650\u9891\uff1a\u8bf7\u5728 123 \u79d2\u540e\u518d\u63d0\u4ea4\u3002"
+  ],
+  "warnings": [],
+  "rate_limited": true,
+  "allowed": false,
+  "retry_after_seconds": 123,
+  "next_submit_at": "2026-12-09T05:31:57.634630+00:00"
+}

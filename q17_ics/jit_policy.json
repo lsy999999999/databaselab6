@@ -1,0 +1,4 @@
+{
+  "accepted": false,
+  "error": "HTTP 400: {\"ok\": false, \"error\": \"Parameter 'jit_above_cost' is not allowed.\"}"
+}

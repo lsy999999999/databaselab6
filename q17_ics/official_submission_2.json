@@ -1,0 +1,62 @@
+{
+  "accepted": true,
+  "valid": true,
+  "status": "queued_official_judge",
+  "submission_id": "sub_2024201568_tpch_q17_cf50e386",
+  "query_id": "tpch_q17",
+  "task": {
+    "task_id": "judge_wrEJ2cukbXp61rIo",
+    "submission_id": "sub_2024201568_tpch_q17_cf50e386",
+    "student_id": "2024201568",
+    "classroom_id": "class03",
+    "query_id": "tpch_q17",
+    "manifest_text": "student_id: \"2024201568\"\nbenchmark: postgres_tpch_course\nscale_factor: tpch_sf10\nindexes:\n  - name: idx_2024201568_q17_part_filter\n    sql: |\n      CREATE INDEX idx_2024201568_q17_part_filter ON part (p_partkey) WHERE ((p_brand = 'Brand#23'::bpchar) AND (p_container = 'MED BOX'::bpchar))\n    target_queries: [tpch_q17]\n    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q17.\nstatistics:\n  []\nrewrites:\n  - query_id: tpch_q17\n    sql: |\n      SELECT SUM(w.l_extendedprice)/7.0 AS avg_yearly\n      FROM part p\n      CROSS JOIN LATERAL (\n       SELECT l.l_extendedprice,l.l_quantity,AVG(l.l_quantity) OVER () AS mean_quantity\n       FROM lineitem l WHERE l.l_partkey=p.p_partkey\n      ) w\n      WHERE p.p_brand='Brand#23' AND p.p_container='MED BOX'\n      AND w.l_quantity < 0.2*w.mean_quantity\n    rationale: Current browser SQL rewrite for TPCH_Q17.\nconfig: |\n  effective_cache_size = 3GB\n  jit = off\n  maintenance_work_mem = 512MB\n  max_parallel_workers = 2\n  max_parallel_workers_per_gather = 0\n  random_page_cost = 1.1\n  shared_buffers = 1GB\n  work_mem = 32MB\nnotes: Replaced from a live local-runner PostgreSQL catalog snapshot before official evaluation.\n",
+    "status": "queued",
+    "progress_percent": 0,
+    "phase": "\u5df2\u6392\u961f",
+    "error": "",
+    "notes": "\u5df2\u8fdb\u5165\u5b98\u65b9\u8bc4\u6d4b\u961f\u5217\u3002",
+    "created_at": "2026-12-09T06:02:08.461073+00:00",
+    "started_at": null,
+    "completed_at": null,
+    "lease_owner": "",
+    "lease_until": "",
+    "assigned_node_id": "",
+    "assigned_slot_index": -1,
+    "judge_dataset": "tpch",
+    "judge_image_ref": "dbqo/postgres-judge-tpch:pg17.11-tpch-sf10-linux-amd64-v1",
+    "judge_image_digest": "mock",
+    "pool_slot_id": "",
+    "result": {}
+  },
+  "summary_score": 184.57,
+  "config_sha256": "7d9d13701d95b86fedf4a49a17f98d1440121eee52e86b70c63457e73333fb9d",
+  "message": "TPCH_Q17 \u5df2\u6b63\u5f0f\u63d0\u4ea4\u5e76\u8fdb\u5165\u5355\u7ebf\u7a0b\u5b98\u65b9\u8bc4\u6d4b\u961f\u5217\u3002\u8bc4\u6d4b\u5c06\u79df\u7528 READY PG17 \u6570\u636e\u5377\uff0c\u5728 2 CPU / 4 GiB \u4e0b\u5e94\u7528\u672c\u6e05\u5355\u3001\u6821\u9a8c\u6b63\u786e\u6027\u5e76\u8fd0\u884c\u4e94\u6b21 EXPLAIN ANALYZE \u53d6\u4e2d\u4f4d\u6570\u3002",
+  "errors": [],
+  "warnings": [],
+  "manifest": {
+    "student_id": "2024201568",
+    "benchmark": "postgres_tpch_course",
+    "scale_factor": "tpch_sf10",
+    "indexes": [
+      {
+        "name": "idx_2024201568_q17_part_filter",
+        "sql": "CREATE INDEX idx_2024201568_q17_part_filter ON part (p_partkey) WHERE ((p_brand = 'Brand#23'::bpchar) AND (p_container = 'MED BOX'::bpchar))\n",
+        "target_queries": [
+          "tpch_q17"
+        ],
+        "rationale": "Live student-owned index captured from local PostgreSQL for TPCH_Q17."
+      }
+    ],
+    "statistics": [],
+    "rewrites": [
+      {
+        "query_id": "tpch_q17",
+        "sql": "SELECT SUM(w.l_extendedprice)/7.0 AS avg_yearly\nFROM part p\nCROSS JOIN LATERAL (\n SELECT l.l_extendedprice,l.l_quantity,AVG(l.l_quantity) OVER () AS mean_quantity\n FROM lineitem l WHERE l.l_partkey=p.p_partkey\n) w\nWHERE p.p_brand='Brand#23' AND p.p_container='MED BOX'\nAND w.l_quantity < 0.2*w.mean_quantity\n",
+        "rationale": "Current browser SQL rewrite for TPCH_Q17."
+      }
+    ],
+    "config": "effective_cache_size = 3GB\njit = off\nmaintenance_work_mem = 512MB\nmax_parallel_workers = 2\nmax_parallel_workers_per_gather = 0\nrandom_page_cost = 1.1\nshared_buffers = 1GB\nwork_mem = 32MB\n",
+    "notes": "Replaced from a live local-runner PostgreSQL catalog snapshot before official evaluation."
+  }
+}

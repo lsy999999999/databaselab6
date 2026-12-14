@@ -1,0 +1,41 @@
+{
+  "case": "original_simple_jit",
+  "started_at": "2026-12-08T23:02:23.369011+08:00",
+  "settings": {
+    "jit": "on"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 2410.277,
+      "planning_ms": 2.48,
+      "wall_seconds": 2.4687575409188867,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 2225.583,
+      "planning_ms": 3.037,
+      "wall_seconds": 2.3326265830546618,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 1306.12,
+      "planning_ms": 2.8,
+      "wall_seconds": 1.3875850830227137,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 1604.377,
+      "planning_ms": 2.13,
+      "wall_seconds": 1.6861288333311677,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 1604.377,
+  "completed_at": "2026-12-08T23:02:31.346695+08:00"
+}

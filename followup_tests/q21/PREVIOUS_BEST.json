@@ -1,0 +1,37 @@
+{
+  "query_id": "tpch_q21",
+  "official_score": 98.22,
+  "target_score": 93,
+  "status": "gemini_tests_completed",
+  "files": {
+    "sql": "baseline.sql",
+    "config": "late32.conf",
+    "manifest": "gem_q21_late32_manifest.yaml",
+    "official_receipt": "official_result_1_raw.json",
+    "catalog": "gem_q21_late32_catalog.json"
+  },
+  "task_id": "judge_pnz6QP4r3jmBEHam",
+  "timing": {
+    "amortized_setup_seconds": 0.798856035,
+    "baseline_seconds": 153.683658,
+    "effective_seconds": 3.572969035,
+    "effective_speedup": 43.01287150673558,
+    "index_build_seconds": 159.771207,
+    "measured_runs_ms": [
+      3419.191,
+      2794.45,
+      2756.066,
+      2774.113,
+      2765.669
+    ],
+    "raw_speedup": 55.3992061606719,
+    "setup_amortization_runs": 200,
+    "setup_seconds": 159.771207,
+    "speedup": 55.3992061606719,
+    "statistics_build_seconds": 0.0,
+    "tuned_seconds": 2.774113,
+    "warmup_ms": 21172.952
+  },
+  "local_state": "Shared local state is Q9; this query best is preserved in SQL/config/catalog/accepted manifest.",
+  "baseline_source": "q21"
+}

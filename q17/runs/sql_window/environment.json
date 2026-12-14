@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "default_statistics_target": "100",
+    "effective_cache_size": "512MB",
+    "jit": "on",
+    "maintenance_work_mem": "256MB",
+    "max_parallel_workers_per_gather": "0",
+    "random_page_cost": "4",
+    "shared_buffers": "128MB",
+    "work_mem": "4MB"
+  },
+  "indexes": null,
+  "lineitem_orderkey_n_distinct": 420091
+}

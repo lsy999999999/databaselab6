@@ -1,0 +1,42 @@
+{
+  "case": "r4_private_hash",
+  "started_at": "2026-12-09T11:44:10.039021+08:00",
+  "settings": {
+    "enable_parallel_hash": "off",
+    "statement_timeout": "45000"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 5253.81,
+      "planning_ms": 23.571,
+      "wall_seconds": 5.611369249410927,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 1742.414,
+      "planning_ms": 4.034,
+      "wall_seconds": 1.8293252503499389,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 2220.166,
+      "planning_ms": 4.651,
+      "wall_seconds": 2.3610616251826286,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 1841.117,
+      "planning_ms": 3.626,
+      "wall_seconds": 1.9567254995927215,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 1841.117,
+  "completed_at": "2026-12-09T11:44:22.300375+08:00"
+}

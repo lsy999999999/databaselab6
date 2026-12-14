@@ -1,0 +1,39 @@
+{
+  "case": "combined_statistics",
+  "started_at": "2026-12-08T19:54:35.136024+08:00",
+  "settings": {},
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 5793.333,
+      "planning_ms": 1.185,
+      "wall_seconds": 5.882301625795662,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 3787.287,
+      "planning_ms": 11.653,
+      "wall_seconds": 3.9835974583402276,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 4814.054,
+      "planning_ms": 13.957,
+      "wall_seconds": 5.017803583294153,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 5495.839,
+      "planning_ms": 16.49,
+      "wall_seconds": 5.723888208158314,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 4814.054,
+  "completed_at": "2026-12-08T19:54:55.770522+08:00"
+}

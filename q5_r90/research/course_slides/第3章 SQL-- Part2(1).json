@@ -1,0 +1,253 @@
+{
+  "source": "/Applications/数据库概论/第3章 SQL-- Part2(1).pptx",
+  "slides": [
+    {
+      "slide": 1,
+      "text": "Introduction to Database Systems\n \n中国人民大学信息学院\n数据库系统概论\n第三章 关系数据库标准语言\nSQL\n（\n2\n）"
+    },
+    {
+      "slide": 2,
+      "text": "第三章\n  \n关系数据库标准语言\nSQL\n3.1 SQL\n概述\n3.2 \n数据定义\n3.3 \n数据查询\n3.4 \n数据更新\n3.5 \n空值的处理\n3.6 \n视图\n3.7 \n小结"
+    },
+    {
+      "slide": 3,
+      "text": "3.3  \n数据查询 \n3.3.1 \n单表查询\n3.3.2 \n连接查询\n3.3.3 \n嵌套查询\n3.3.4 \n集合查询\n3.3.5\n基于派生表的查询\n3.3.5 Select\n语句的一般形式 \n "
+    },
+    {
+      "slide": 4,
+      "text": "3.3.2 \n连接查询 \n连接查询：同时涉及两个以上的表的查询\n连接条件或连接谓词：用来连接两个表的条件\n\t 一般格式：\n[<\n表名\n1>.]<\n列名\n1>  \n<\n比较运算符\n>\n  [<\n表名\n2>.]<\n列名\n2>\n[<\n表名\n1>.]<\n列名\n1> \nBETWEEN\n [<\n表名\n2>.]<\n列名\n2> \nAND\n [<\n表名\n2>.]<\n列名\n3>\n连接字段：连接谓词中的列名称\n连接条件中的各连接字段类型必须是可比的，但名字不必相同"
+    },
+    {
+      "slide": 5,
+      "text": "连接查询（续）\n1.\n等值与非等值连接查询 \n2.\n自身连接\n3.\n外连接\n4.\n多表连接"
+    },
+    {
+      "slide": 6,
+      "text": "1\n. 等值与非等值连接查询 \n等值连接：连接运算符为\n=\n[\n例\n3.51]\n查询每个学生及其选修课程的情况\n\t\nSELECT Student.*, SC.*\n\t\tFROM    \nStudent,SC\n\t\tWHERE \nStudent.Sno\n=\nSC.Sno\n                                   /* \n将\nStudent\n与\nSC\n中同一学生的元组连接起来 *\n/ \n* \n另一种写法：\nSELECT Student.*, SC.*\nFROM    Student \nJOIN \nSC \nON\n \nStudent.Sno\n=\nSC.Sno"
+    },
+    {
+      "slide": 7,
+      "text": "等值与非等值连接查询（续）\n假设\nStudent\n表、\nSC\n表的数据如第\n2\n章图\n2.1\n所示，本查询的执行结果如\n下\n图所示\nStudent.Sno\nSname\nSsex\nSbirthdate\nSmajor\nSC.Sno\nCno\nGrade\nSemester\nTeachingclass\n20180001\n李勇\n男\n2000-3-8\n信息安全\n20180001\n81001\n85\n20192\n81001-01\n20180001\n李勇\n男\n2000-3-8\n信息安全\n20810001\n81002\n96\n20201\n81002-01\n20180001\n李勇\n男\n2000-3-8\n信息安全\n20810001\n81003\n87\n20202\n81003-01\n20180002\n刘晨\n女\n1999-9-1\n计算机科学与技术\n20180002\n81001\n80\n20192\n81001-01\n20180002\n刘晨\n女\n1999-9-1\n计算机科学与技术\n20180002\n81002\n98\n20201\n81002-01\n20180002\n刘晨\n女\n1999-9-1\n计算机科学与技术\n20810002\n81003\n71\n20202\n81003-01\n。。。。\n。。。\n。。。\n。。。\n。。。\n。。。\n。。。\n。。。\n。。。\n。。。\n。。。。\n。。。\n。。。\n。。。\n。。。\n。。。\n。。。\n。。。\n。。。\n。。。"
+    },
+    {
+      "slide": 8,
+      "text": "连接操作的执行过程\n首先在表\nStudent\n中找到第一个元组，然后从头开始扫描\nSC\n表，逐一查找与\nStudent\n第一个元组的\nSno\n相等的\nSC\n元组，找到后就将\nStudent\n中的第一个元组与该元组拼接起来，形成结果表中一个元组\nSC\n全部查找完后，再找\nStudent\n中第二个元组，然后再从头开始扫描\nSC\n，逐一查找满足连接条件的元组，找到后就将\nStudent\n中的第二个元组与该元组拼接起来，形成结果表中一个元组。\n重复上述操作，直到\nStudent\n中的全部元组都处理完毕\n \n上述只是连接操作最简单的执行方法，更多方法我们将在第\n10\n章介绍"
+    },
+    {
+      "slide": 9,
+      "text": "等值与非等值连接查询（续）\n[\n例\n3.52]\n查询每个学生的学号、姓名、性别、出生日期、主修专业及该学生选修课程的课程号码与成绩\nSELECT \nStudent.Sno,Sname,Ssex,Sbirthdate,Smajor,Cno,Grade\n     \nFROM  \nStudent,SC\nWHERE \nStudent.Sno\n=\nSC.Sno\n;\nSname\n，\nSsex\n，\nSbirthdate\n，\nSmajor\n，\nCno\n和\nGrade\n属性列在\nStudent\n表与\nSC\n表中唯一，引用时可以去掉表名前缀\nSno\n在两个表都出现，因此\nSELECT\n子句和\nWHERE\n子句在引用时必须加上表名前缀"
+    },
+    {
+      "slide": 10,
+      "text": "等值与非等值连接查询（续）\n复合条件连接\n：\nWHERE\n子句是由连接谓词和选择谓词组成的复合条件\n[\n例\n3.53]\n查询选修\n81002\n号课程且成绩在\n90\n分以上的所有学生的学号和姓名\nSELECT \nStudent.Sno,Sname\nFROM \nStudent,SC\nWHERE \nStudent.Sno\n=\nSC.Sno\n  AND             \t\n/*\n连接谓词 *\n/\n\t   \nSC.Cno\n='81002' AND \nSC.Grade\n>90;\t\n/*\n其他选择条件*\n/\n可以理解为在\nStudent \n和 \nSC \n上面的广义笛卡尔积上施加多个筛选条件。"
+    },
+    {
+      "slide": 11,
+      "text": "连接查询（续）\n1.\n等值与非等值连接查询 \n2.\n自身连接\n3.\n外连接\n4.\n多表连接"
+    },
+    {
+      "slide": 12,
+      "text": "2. \n自身连接 \n自身连接\n：\n一个表与其自己进行连接\n需要给表起\n别名\n以示区别\n由于所有属性名都是同名属性，因此\n必须使用别名前缀\n[\n例\n3.\n54]\n查询每一门课的间接先修课（即先修课的先修课）\nSELECT \nFIRST.Cno,SECOND.Cpno\nFROM Course FIRST, Course SECOND\nWHERE \nFIRST.Cpno\n=\nSECOND.Cno\n and \nSECOND.Cpno\n \nIS NOT NULL\n;"
+    },
+    {
+      "slide": 13,
+      "text": "自身连接（续）\n分析\n查询每一门课的间接先修课，必须先对一门课找到其直接先修课\nCpno\n再按此先修课的课程号查找它的先修课程\n相当于将\nCourse\n表与其自身连接后，取第一个副本的课程号与第二个副本的先修课号做为目标列中的属性。\n可以为\nCourse\n表取两个别名：\nFIRST\n和\nSECOND\n这就是\nCourse\n表与其自身连接"
+    },
+    {
+      "slide": 14,
+      "text": "自身连接（续）\n课程号\nCno\n课程名\nCname\n学分\nCcredit\n先修课\nCpno\n81001\n程序设计概论与\nC\n语言\n4\n \n81002\n数据结构\n4\n81001\n81003\n81004\n数据库系统概论\n信息系统概论\n4\n4\n81002\n81003\n81005\n操作系统\n4\n81001\n81006\nPython\n语言\n3\n81002\n81007\n离散数学\n4\n \n81008\n大数据技术概论\n4\n81003\nFIRST\n表（\nCourse\n表）\t          \nSECOND\n表（\nCourse\n表）\n课程号\nCno\n课程名\nCname\n学分\nCcredit\n先修课\nCpno\n81001\n程序设计概论与\nC\n语言\n4\n \n81002\n数据结构\n4\n81001\n81003\n81004\n数据库系统概论\n信息系统概论\n4\n4\n81002\n81003\n81005\n操作系统\n4\n81001\n81006\nPython\n语言\n3\n81002\n81007\n离散数学\n4\n \n81008\n大数据技术概论\n4\n81003"
+    },
+    {
+      "slide": 15,
+      "text": "自身连接（续）\n查询结果：\nCno\nCpno\n81003 \n81001\n81004\n81002\n82006\n81001\n81008\n81002"
+    },
+    {
+      "slide": 16,
+      "text": "连接查询（续）\n1.\n等值与非等值连接查询 \n2.\n自身连接\n3.\n外连接\n4.\n多表连接"
+    },
+    {
+      "slide": 17,
+      "text": "3. \n外连接\n外连接与普通连接的区别\n普通连接操作只输出满足连接条件的元组\n外连接操作以指定表为连接主体，将主体表中不满足连接条件的元组一并输出\n \n左外连接\n列出左边关系中所有的元组 \n 右外连接\n列出右边关系中所有的元组 \n    "
+    },
+    {
+      "slide": 18,
+      "text": "外连接（续）\n[\n例\n3.54]\n想以\nStudent\n表为主体列出每个学生的基本情况及其选课情况，若某个学生没有选课，则只输出其基本情况的数据，而把选课信息填为空值\nNULL\nSELECT \nStudent.Sno,Sname,Ssex,Sbirthdate,Smajor,Cno,Grade\nFROM \nStudent LEFT OUTER JOIN SC ON (\nStudent.Sno\n=\nSC.Sno\n);\n    "
+    },
+    {
+      "slide": 19,
+      "text": "外连接（续）\n执行结果如下：\n    \nStudent.Sno\nSname\nSsex\nSbirthdate\nSmajor\nCno\nGrade\n20180001\n李勇\n男\n2000-3-8\n信息安全\n81001\n85\n20180001\n李勇\n男\n2000-3-8\n信息安全\n81002\n96\n20180001\n李勇\n男\n2000-3-8\n信息安全\n81003\n87\n20180002\n刘晨\n女\n1999-9-1\n计算机科学与技术\n81001\n80\n20180002\n刘晨\n女\n1999-9-1\n计算机科学与技术\n81002\n98\n20180002\n刘晨\n女\n1999-9-1\n计算机科学与技术\n81003\n71\n20180003\n王敏\n女\n2001-8-1\n计算机科学与技术\n81001\n81\n20180003\n王敏\n女\n2001-8-1\n计算机科学与技术\n81002\n76\n20180004\n张立\n男\n2000-1-8\n计算机科学与技术\n81001\n56\n20180004\n张立\n男\n2000-1-8\n计算机科学与技术\n81003\n97\n20180205\n陈新奇\n男\n2001-11-1\n信息管理与信息系统\n81003\n68\n20180306\n赵明\n男\n2000-6-12\n数据科学与大数据技术\nNULL\nNULL\n20180307\n王佳佳\n女\n2001-12-7\n数据科学与大数据技术\nNULL\nNULL"
+    },
+    {
+      "slide": 20,
+      "text": "连接查询（续）\n1.\n等值与非等值连接查询 \n2.\n自身连接\n3.\n外连接\n4.\n多表连接"
+    },
+    {
+      "slide": 21,
+      "text": "4. \n多表连接\n多表连接：两个以上的表进行连接\n[\n例\n3.56]\n查询每个学生的学号、姓名、选修的课程名及成绩。\nSELECT \nStudent.Sno,Sname,Cname,Grade\nFROM \nStudent,SC,Course\nWHERE \nStudent.Sno\n=\nSC.Sno\n AND \nSC.Cno\n=\nCourse.Cno\n;\n可\n能的执行方式\n先将\nStudent\n表与\nSC\n表进行连接，得到每个学生的学号、姓名、所选课程号和相应的成绩\n再将其与\nCourse\n表进行连接，得到最终结果\n "
+    },
+    {
+      "slide": 22,
+      "text": "3.3  \n数据查询 \n3.3.1 \n单表查询\n3.3.2 \n连接查询\n3.3.3 \n嵌套查询\n3.3.4 \n集合查询\n3.3.5\n基于派生表的查询"
+    },
+    {
+      "slide": 23,
+      "text": "嵌套查询（续）\n嵌套查询概述\n一个\nSELECT-FROM-WHERE\n语句称为一个\n查询块\n将一个查询块嵌套在另一个查询块的\nWHERE\n子句或\nHAVING\n短语的条件中的查询称为\n嵌套查询\n     SELECT \nSname\n\t\n                                   \n/*\n外层查询或父查询*\n/\n     FROM Student\n     WHERE \nSno\n \nIN\n                        \n( \nSELECT \nSno\n              \n/*\n内层查询或子查询*\n/\n                          FROM SC\n                          WHERE \nCno\n= ‘ 81003 '\n);\n        "
+    },
+    {
+      "slide": 24,
+      "text": "嵌套查询（续）\n上层的查询块称为\n外层查询\n或\n父查询\n下层查询块称为\n内层查询\n或\n子查询\nSQL\n语言允许多层嵌套查询\n即一个子查询中还可以嵌套其他子查询\n子查询的限制\nSELECT\n语句不能使用\nORDER BY\n子句"
+    },
+    {
+      "slide": 25,
+      "text": "嵌套查询求解方法\n不相关子查询：\n    子查询的查询条件不依赖于父查询\n由里向外逐层处理。即每个子查询在上一级查询处理之前求解，子查询的结果用于建立其父查询的查找条件。"
+    },
+    {
+      "slide": 26,
+      "text": "嵌套查询求解方法（续）\n相关子查询：子查询的查询条件依赖于父查询\n首先取外层查询中表的第一个元组，根据它与内层查询相关的属性值处理内层查询，若\nWHERE\n子句返回值为真，则取此元组放入结果表\n然后再取外层表的下一个元组\n重复这一过程，直至外层表全部检查完为止"
+    },
+    {
+      "slide": 27,
+      "text": "3.3.3  \n嵌套查询\n  1.\n带有\nIN\n谓词的子查询 \n  \n2.\n带有比较运算符的子查询\n  \n3.\n带有\nANY\n（\nSOME\n）或\nALL\n谓词的子查询\n  \n4.\n带有\nEXISTS\n谓词的子查询"
+    },
+    {
+      "slide": 28,
+      "text": "1. \n带有\nIN\n谓词的子查询\n[\n例 \n3.57]\n查询与“刘晨”在同一个主修专业的学生学号、姓名和主修专业。\n此查询要求可以分步来完成\n    ① 确定“刘晨”所在系名             \n         \nSELECT  Smajor\n         FROM     Student                            \n         WHERE  Sname= ' \n刘晨 \n'\n;\n\t     \n 结果为： 计算机科学与技术"
+    },
+    {
+      "slide": 29,
+      "text": "带有\nIN\n谓词的子查询（续）\n② \n查找所有主修计算机科学与技术专业的学生\n        \nSELECT   Sno\n, \nSname\n, \nSmajor     \n        FROM      Student                 \n        WHERE   Smajor= ‘ \n计算机科学与技术\n '\n; \n结果为：\nSno\nSname\nSmajor\n20180002\n刘晨\n计算机科学与技术\n20180003\n王敏\n计算机科学与技术\n20180004\n张立\n计算机科学与技术"
+    },
+    {
+      "slide": 30,
+      "text": "带有\nIN\n谓词的子查询（续）\n构造嵌套查询语句：\nSELECT \nSno,Sname,Smajor\n                 \n /*\n例\n3.57\n的解法一*\n/\nFROM Student\nWHERE \nSmajor\n IN\n       (SELECT \nSmajor\n        FROM Student\n        WHERE \nSname\n='\n刘晨\n’);\n子查询的查询条件\n不依赖于父查询\n，称为\n不相关子查询\n所谓不依赖，指\n父查询的关系，没有出现在子查询中\n。注意子查询中的\nStudent\n，与父查询的\nStudent\n是独立的，类似前面讲的自连接。在查询执行过程中，是两个独立的数据表。"
+    },
+    {
+      "slide": 31,
+      "text": "带有\nIN\n谓词的子查询（续）\n用自身连接：\n                                \n/*\n例\n3.57\n的解法二\n */\nSELECT S1.Sno,S1.Sname,S1.Smajor         \nFROM Student S1,Student S2\nWHERE S1.Smajor=S2.Smajor AND S2.Sname='\n刘晨\n';"
+    },
+    {
+      "slide": 32,
+      "text": "带有\nIN\n谓词的子查询（续）\n[\n例\n3.58]\n查询选修了课程名为“信息系统概论”的学生学号和姓名\nSELECT \nSno,Sname\n                        \t   \n③最后在\nStudent\n关系中\nFROM Student                             \t        \n取出\nSno\n和\nSname\nWHERE \nSno\n IN\n       (SELECT \nSno\n                                         \n②然后在\nSC\n关系中找出选修\n         FROM SC                       \t                      81004\n号课程的学生学号\n         WHERE \nCno\n IN                   \t   \n               (SELECT \nCno\n                                 \n①首先在\nCourse\n关系中找出\n                 FROM Course           \t                    \n“信息系统概论”的课程号，\n                 WHERE \nCname\n='\n信息系统概论\n'       \n结果为\n81004\n                )\n             \n)\n;"
+    },
+    {
+      "slide": 33,
+      "text": "带有\nIN\n谓词的子查询（续）\n连接查询：\nSELECT \nStudent.Sno,Sname\nFROM \nStudent,SC,Course\nWHERE \nStudent.Sno\n=\nSC.Sno\n AND\n              \nSC.Cno\n=\nCourse.Cno\n AND\n              \nCourse.Cname\n='\n信息系统概论\n';"
+    },
+    {
+      "slide": 34,
+      "text": "3.3.3  \n嵌套查询\n  1.\n带有\nIN\n谓词的子查询 \n  \n2.\n带有比较运算符的子查询\n  \n3.\n带有\nANY\n（\nSOME\n）或\nALL\n谓词的子查询\n  \n4.\n带有\nEXISTS\n谓词的子查询"
+    },
+    {
+      "slide": 35,
+      "text": "2. \n带有比较运算符的子查询\n \n当能确切知道内层查询返回单值时，可用比较运算符（\n>\n，\n<\n，\n=\n，\n>=\n，\n<=\n，\n!=\n或\n< >\n）。\n[\n例\n3.57]\n由于一个学生只可能在一个系学习，则可以\n用 \n= \n代替\nIN\n \n：\n     \nSELECT Sno\n,\nSname\n,\nSmajor            \n/*\n例\n3.57\n的解法三\n */\n     FROM    Student\n     WHERE Smajor  \n =\n                   \n(\nSELECT Smajor\n                    FROM    Student\n                    WHERE Sname= \n'刘晨');"
+    },
+    {
+      "slide": 36,
+      "text": "带有比较运算符的子查询（续）\n[\n例\n3.59]\n找出每个学生超过他选修课程平均成绩的课程号\n   \nSELECT \nSno\n, \nCno\n    FROM    SC  \nx\n    WHERE Grade >=\n(\nSELECT \nAVG（Grade\n） \n\t\t                        FROM  SC y\n                                   WHERE \ny.Sno\n=\nx.\nSno\n)\n;\n相关子查询 \n内层查询的\nWHERE\n或\nHAVING\n子句中，出现了外层查询的\n关系\n，即为相关子查询"
+    },
+    {
+      "slide": 37,
+      "text": "带有比较运算符的子查询（续）\n可能的执行过程 \n①\n从外层查询中取出\nSC\n的一个元组\nx\n，将元组\nx\n的\nSno\n值（\n20180001\n）传送给内层查询。\n       \t\nSELECT AVG\n(\nGrade\n)\n       \n\t\nFROM SC y\n       \n\t\nWHERE y.Sno=\n‘20180001’\n;\n  \nSELECT \nSno\n, \nCno\n    FROM    SC  \nx\n    WHERE Grade >=\n(\nSELECT \nAVG（Grade\n） \n\t\t      FROM  SC y\n                                   \nWHERE \ny.Sno\n=\nx.\nSno\n)\n;"
+    },
+    {
+      "slide": 38,
+      "text": "带有比较运算符的子查询（续）\n②\n执行内层查询，得到值\n89.3\n（近似值），用该值代替内层查询，得到外层查询：\n      \t \nSELECT Sno,Cno\n      \n\t\n FROM     SC x\n     \n\t\n WHERE  Grade >=89.3\n; \n  \nSELECT \nSno\n, \nCno\n    FROM    SC  \nx\n    WHERE Grade >=\n(\nSELECT \nAVG（Grade\n）\n \n\t\t      \nFROM  SC y\n                                   \nWHERE \ny.Sno\n=\nx.\nSno\n)\n;"
+    },
+    {
+      "slide": 39,
+      "text": "带有比较运算符的子查询（续）\n③\n判断当前元组是否满足条件\n \n：\n Grade >=89.3\n。\n若满足，则将其放入结果集合\n\t\n（\n20180001,81002\n）\n\t然后外层查询取出下一个元组重复做上述①至③步骤，直到外层的\nSC\n元组全部处理完毕。结果为\n:\n\t（20180001,81002）\n\t（20180002,81002）\n\t（20180003,81001）\n\t（20180004,81003）\n\t（20180005,81003）"
+    },
+    {
+      "slide": 40,
+      "text": "3.3.3  \n嵌套查询\n  1.\n带有\nIN\n谓词的子查询 \n  \n2.\n带有比较运算符的子查询\n  \n3.\n带有\nANY\n（\nSOME\n）或\nALL\n谓词的子查询\n  \n4.\n带有\nEXISTS\n谓词的子查询"
+    },
+    {
+      "slide": 41,
+      "text": "带有\nANY\n（\nSOME\n）或\nALL\n谓词的子查询 \n使用\nANY\n或\nALL\n谓词时必须同时使用比较运算符\n语义为：\n      > ANY\t\n大于子查询结果中的某个值       \n> ALL\t\n大于子查询结果中的所有值\n< ANY\t\n小于子查询结果中的某个值    \n< ALL\t\n小于子查询结果中的所有值\n>= ANY\t\n大于等于子查询结果中的某个值    \n>= ALL\t\n大于等于子查询结果中的所有值"
+    },
+    {
+      "slide": 42,
+      "text": "带有\nANY\n（\nSOME\n）或\nALL\n谓词的子查询 （续）\n使用\nANY\n或\nALL\n谓词时必须同时使用比较运算符\n语义为：\n<= ANY\t\n小于等于子查询结果中的某个值    \n<= ALL\t\n小于等于子查询结果中的所有值\n= ANY\t\n等于子查询结果中的某个值        \n=ALL\t\n等于子查询结果中的所有值（通常没有实际意义）\n!=\n（或\n<>\n）\nANY\t\n不等于子查询结果中的某个值\n!=\n（或\n<>\n）\nALL\t\n不等于子查询结果中的任何一个值"
+    },
+    {
+      "slide": 43,
+      "text": "带有\nANY\n（\nSOME\n）或\nALL\n谓词的子查询 （续）\n[\n例\n3.60]  \n查询非计算机科学技术专业中比计算机科学技术专业任意一个学生年龄小（出生日期晚）的学生姓名、出生日期和主修专业\n    \nSELECT Sname\n,\nSbirthdate,\n \nSmajor\n    FROM    Student\n    WHERE Sbirthdate > \nANY\n \n(\nSELECT  Sbirthdate\n                                         FROM    Student\n                                         WHERE Smajor= ‘\n计算机科学与技术\n'\n)\n     \nAND Smajor <> ‘\n计算机科学与技术\n ’\n;           /*\n父查询块中的条件 *\n/"
+    },
+    {
+      "slide": 44,
+      "text": "带有\nANY\n（\nSOME\n）或\nALL\n谓词的子查询 （续）\n结果：\n\t\n执行过程：\n首先处理子查询，找出计算机科学与技术专业中所有学生的出生日期，构成一个集合\n(1999-9-1,2001-8-1,2000-1-8)\n处理父查询，找所有不是计算机科学与技术专业且年龄大于集合中任意一个的学生\nSname\nSbirthdate\nSmajor\n李勇\n2000-3-8\n信息安全\n陈新奇\n2001-11-1\n信息管理与信息系统\n赵明\n2000-6-12\n数据科学与大数据技术\n王佳佳\n2001-12-7\n数据科学与大数据技术"
+    },
+    {
+      "slide": 45,
+      "text": "带有\nANY\n（\nSOME\n）或\nALL\n谓词的子查询 （续）\n用聚集函数实现\n[\n例\n3.60]\n \n     \nSELECT Sname\n,\nSbirthdate, Smajor\n     FROM   Student\n     WHERE Sbirthdate > \n                             \n(\nSELECT MIN\n(Sbirthdate)\n                               FROM Student\n                               WHERE Smajor= ‘\n计算机科学与技术\n'\n)\n       AND Smajor <>‘\n计算机科学与技术'\n;"
+    },
+    {
+      "slide": 46,
+      "text": "3.3.3  \n嵌套查询\n  1.\n带有\nIN\n谓词的子查询 \n  \n2.\n带有比较运算符的子查询\n  \n3.\n带有\nANY\n（\nSOME\n）或\nALL\n谓词的子查询\n  \n4.\n带有\nEXISTS\n谓词的子查询"
+    },
+    {
+      "slide": 47,
+      "text": "带有\nEXISTS\n谓词的子查询\n EXISTS\n谓词\n存在量词 \n\n \n带有\nEXISTS\n谓词的子查询不返回任何数据，只产生逻辑真值“\ntrue”\n或逻辑假值“\nfalse”\n。\n若内层查询结果非空，则外层的\nWHERE\n子句返回真值\n若内层查询结果为空，则外层的\nWHERE\n子句返回假值\n由\nEXISTS\n引出的子查询，其目标列表达式通常都用 * ，因为带\nEXISTS\n的子查询只返回真值或假值，给出列名无实际意义。"
+    },
+    {
+      "slide": 48,
+      "text": "NOT EXISTS\n谓词\n若内层查询结果非空，则外层的\nWHERE\n子句返回假值\n若内层查询结果为空，则外层的\nWHERE\n子句返回真值\n带有\nEXISTS\n谓词的子查询（续）"
+    },
+    {
+      "slide": 49,
+      "text": "带有\nEXISTS\n谓词的子查询（续）\n[\n例\n3.62]\n查询所有选修了\n81001\n号课程的学生姓名。\n     SELECT \nSname\n\tFROM Student\n\tWHERE EXISTS\n \t      (SELECT *\n \t       FROM SC\n \t       WHERE \nSno\n=\nStudent.Sno\n AND \nCno\n='81001’);\n首先取外层查询中\nStudent\n表的第一个元组，根据它与内层查询相关的属性值（\nSno\n值）处理内层查询\n若\nWHERE\n子句返回值为真，则取外层查询中该元组的\nSname\n放入结果表\n再取\nStudent\n表的下一个元组\n重复这一过程，直至外层\nStudent\n表全部检查完为止"
+    },
+    {
+      "slide": 50,
+      "text": "带有\nEXISTS\n谓词的子查询（续）\n[\n例\n3.63]\n查询没有选修\n81001\n号课程的学生姓名\nSELECT Sname\nFROM Student\nWHERE NOT EXISTS\n        (SELECT *\n         FROM SC\n         WHERE Sno=\nStudent.Sno\n AND Cno='81001');"
+    },
+    {
+      "slide": 51,
+      "text": "带有\nEXISTS\n谓词的子查询（续）\n \n不同形式的查询间的替换\n一些带\nEXISTS\n或\nNOT EXISTS\n谓词的子查询不能被其他形式的子查询等价替换\n所有带\nIN\n谓词、比较运算符、\nANY\n和\nALL\n谓词的子查询都能用带\nEXISTS\n谓词的子查询等价替换\n 用\nEXISTS/NOT EXISTS\n实现全称量词（难点）\nSQL\n语言中没有全称量词\n\n （\nfor all\n）\n可以把带有全称量词的谓词转换为等价的带有存在量词的谓词：\n        \n（\n\nx）P\n ≡ \n\n （\n\n x（\n\n P））\n    "
+    },
+    {
+      "slide": 52,
+      "text": "带有\nEXISTS\n谓词的子查询\n（\n续\n）\n[\n例\n3.64\n] \n查询选修了全部课程的学生姓名\n        \nSELECT \nSname\n        FROM Student\n        WHERE NOT EXISTS\n                      \n(\nSELECT *\n                        FROM Course\n                        WHERE NOT EXISTS\n                                      \n(\nSELECT *\n                                       FROM SC\n                                       WHERE \nSno\n= \nStudent.Sno\n                                             AND \nCno\n= \nCourse.Cno\n                                      \n)\n                       );\n所有的课，\nTA\n都选了\n等价于\n不存在这样一门课，\nTA\n没有选"
+    },
+    {
+      "slide": 53,
+      "text": "            查询选修了全部课程的学生姓名。\n        \nSELECT Sname\n        FROM Student\n        WHERE NOT EXISTS\n                      \n(\nSELECT *\n                        FROM Course\n                        WHERE NOT EXISTS\n                                      \n(\nSELECT *\n                                       FROM SC\n                                       WHERE Sno= Student.Sno\n                                             AND Cno= Course.Cno\n                                      \n)\n                       );\n带有\nEXISTS\n谓词的子查询\n（\n续\n）\n正确性：\n对任意一个学生，\n1\n、若选修全部课程，必在结果中。 \n2\n、若没选某门课，则不在结果中。\n若学生甲选了\n所有课\n：\n设其在\nStudent\n表中元组为\nts\n（代表学生甲）\n对于\nCourse\n表中\n任意\n一个元组\ntc\n将\nts \n和\ntc \n代入内层子查询，\n一定有\nSC\n中一个元组满足条件。\n则\ntc\n不满足外层子查询的条件（内层不为空）。\n而且\n所有\ntc都不满足\n，因此外层子查询没有结果，\nts\n满足条件\n若学生甲有部分课没选：\nCourse\n表中\n必然存在\n一个元组\ntc\n将\nts\n（代表学生甲）\n \n和\ntc \n代入最内层子查询，\n使得最内层子查询没有结果（因为甲没有选这门课），\ntc\n满足要求，使得外层子查询不为空，\nts\n将不满足条件"
+    },
+    {
+      "slide": 54,
+      "text": "带有\nEXISTS\n谓词的子查询\n（\n续\n）\n[\n例\n3.64\n] \n查询选修了全部课程的学生姓名\n        \nSELECT \nSname\n        FROM Student\n        WHERE NOT EXISTS\n                      \n(\nSELECT *\n                        FROM Course\n                        WHERE NOT EXISTS\n                                      \n(\nSELECT *\n                                       FROM SC\n                                       WHERE \nSno\n= \nStudent.Sno\n                                             AND \nCno\n= \nCourse.Cno\n                                      \n)\n                       );\n右边的语句对吗？\nSELECT \nSname\nFROM Student\nWHERE NOT EXISTS\n   \n(\nSELECT *\n    FROM Course\n    WHERE  \n(\nSELECT count(*)\n                                       FROM SC\n                                       WHERE \nSno\n= \nStudent.Sno\n                                             AND \nCno\n= \nCourse.Cno\n                     \n) \n= 0\n    );"
+    },
+    {
+      "slide": 55,
+      "text": "带有\nEXISTS\n谓词的子查询\n（\n续\n）\n \n用\nEXISTS/NOT EXISTS\n实现逻辑蕴涵\n（\n难点\n）\nSQL\n语言中没有蕴涵\n（Implication）\n逻辑运算\n可以利用谓词演算将逻辑蕴涵谓词等价转换为：\n                   \np \n\n q ≡ \n\n p∨q "
+    },
+    {
+      "slide": 56,
+      "text": "带有\nEXISTS\n谓词的子查询\n（\n续\n）\n[\n例\n3.65\n]\n查询至少选修了学生\n20180002\n选修的全部课程的学生号码\n   可以用逻辑蕴涵来表达：查询学号为\nx\n的学生，对所有的课程\ny\n，只要\n20180002\n学生选修了课程\ny\n，则\nx\n也选修了\ny\n。形式化表示如下：\n\t\n用\np\n表示谓词“学生\n20180002\n选修了课程\ny”\n\t\n用\nq\n表示谓词“学生\nx\n选修了课程\ny”\n\t\n则上述查询为\n: （\n\ny） p \n\n q "
+    },
+    {
+      "slide": 57,
+      "text": "带有\nEXISTS\n谓词的子查询\n（\n续\n）\n等价变换：\n    \t \n(\n\ny)\np \n\n q\n  ≡ \n\n (\n\ny (\n(\np \n\n q\n)))\n              \t  ≡ \n\n (\n\ny (\n(\n p∨ q)))\n               \t  ≡ \n\n \n\ny (\np\n∧\n\nq\n)\n表达的语义为：不存在这样的课程\ny\n，\n学生\n20180002\n选修了\ny\n，而\n学生\nx\n没有选修\n用\np\n表示谓词“学生\n20180002\n选修了课程\ny”\n\t\n用\nq\n表示谓词“学生\nx\n选修了课程\ny”"
+    },
+    {
+      "slide": 58,
+      "text": "带有\nEXISTS\n谓词的子查询\n（\n续\n）\n \nSELECT \nSno\nFROM \nStudent\nWHERE NOT EXISTS\n        (SELECT *                                    \n/*\n这是一个相关子查询 \n*/\n         FROM \nSC SCX\n                           \n/*\n父查询和子查询均引用了\nSC\n表\n*/\n         WHERE \nSCX.Sno\n='\n20180002\n' AND\n                NOT EXISTS\n                (SELECT *\n                 FROM\n SC SCY                   \n \n/*\n用别名\nSCX\n、\nSCY\n将父查询\n*/\n                 WHERE \nSCY.Sno\n=\nStudent.Sno\n AND   \n/*\n与子查询中的\nSC\n表区分开\n*/\n                                \nSCY.Cno\n=\nSCX.Cno\n));\n不存在这样的课程\ny\n，学生\n20180002\n选修了\ny\n，而学生\nx\n没有选修\n我们考察Student表的一个元组s，不妨假设是学生张三，是否满足查询要求。\ns\n要满足要求，外层子查询结果必须为空。那么，\n任何一个scx，都不满足外层子查询条件\n。也就是说，将scx代入内层子查询，都必须有结果。\n那就必然存在至少一个scy，使得 scy.sno = s.sno 且 scy.cno = scx.cno 。\n注意scy是s（张三）所选的课(SCY.Sno=Student.Sno)，scx是002选的课（SCX.Sno='20180002' )。\n也就是说，\n任何一门002选的课（scx）\n，张三都选了，那么张三就满足查询要求。"
+    },
+    {
+      "slide": 59,
+      "text": "3.3  \n数据查询 \n3.3.1 \n单表查询\n3.3.2 \n连接查询\n3.3.3 \n嵌套查询\n3.3.4 \n集合查询 \n– \n自学\n3.3.5\n基于派生表的查询"
+    },
+    {
+      "slide": 60,
+      "text": "3.3  \n数据查询 \n3.3.1 \n单表查询\n3.3.2 \n连接查询\n3.3.3 \n嵌套查询\n3.3.4 \n集合查询\n3.3.5\n基于派生表的查询"
+    },
+    {
+      "slide": 61,
+      "text": "3.3.5 \n基于派生表的查询\n子查询不仅可以出现在\nWHERE\n子句中，还可以出现在\nFROM\n子句中，子查询生成的临时派生表（\nderived table\n）成为主查询的查询对象\n[\n例\n3.59]\n找出每个学生超过他自己选修课程平均成绩的课程号\n    \nSELECT \nSno\n, \nCno\nFROM SC, (SELECT \nSno\n, \nAvg\n(Grade) FROM SC GROUP BY \nSno\n)\n            AS \nAvg_SC\n(\nAvg_sno,Avg_grade\n)\nWHERE \nSC.Sno\n = \nAvg_SC.Avg_sno\n AND \nSC.Grade\n >=\n              \nAvg_SC.Avg_grade\n;"
+    },
+    {
+      "slide": 62,
+      "text": "基于派生表的查询（续）\n如果子查询中没有聚集函数，派生表可以不指定属性列，子查询\nSELECT\n子句后面的列名为其缺省属性。\n[\n例\n3.62]\n查询所有选修了\n81001\n号课程的学生姓名\n    \nSELECT \nSname\n     FROM     Student,  \n                   \n(\nSELECT \nSno\n FROM SC WHERE \nCno\n=‘ 81001 '\n)\n AS SC1\n     WHERE  \nStudent.Sno\n=SC1.Sno;\nFROM\n子句生成派生表时，\nAS\n关键字可省略，必须为派生关系指定一个别名\n派生表是一个中间结果表，查询完成后派生表将被系统自动清除"
+    }
+  ]
+}

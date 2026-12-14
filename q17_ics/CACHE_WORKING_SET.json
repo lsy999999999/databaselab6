@@ -1,0 +1,77 @@
+{
+  "distinct_heap_blocks": 59749,
+  "heap_bytes": 489463808,
+  "first_post_restart_pg_read_blocks": 61964,
+  "capacity_experiment": [
+    {
+      "cache_mb": 1024,
+      "warm_median_ms": 56.53,
+      "warm_pg_read_blocks": [
+        0,
+        0,
+        0
+      ],
+      "warm_temp_io_blocks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cache_mb": 768,
+      "warm_median_ms": 54.327,
+      "warm_pg_read_blocks": [
+        0,
+        0,
+        0
+      ],
+      "warm_temp_io_blocks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cache_mb": 512,
+      "warm_median_ms": 54.876,
+      "warm_pg_read_blocks": [
+        0,
+        0,
+        0
+      ],
+      "warm_temp_io_blocks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cache_mb": 256,
+      "warm_median_ms": 135.886,
+      "warm_pg_read_blocks": [
+        61745,
+        61755,
+        61753
+      ],
+      "warm_temp_io_blocks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cache_mb": 1024,
+      "warm_median_ms": 61.286,
+      "warm_pg_read_blocks": [
+        0,
+        0,
+        0
+      ],
+      "warm_temp_io_blocks": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

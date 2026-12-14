@@ -1,0 +1,16 @@
+{
+  "case": "r2_zero_sorted1",
+  "started_at": "2026-12-09T01:18:53.469229+08:00",
+  "settings": {
+    "max_parallel_workers_per_gather": "1",
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "error": "ERROR:  canceling statement due to statement timeout"
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only."
+}

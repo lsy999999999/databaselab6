@@ -1,0 +1,43 @@
+{
+  "saudi_suppliers": 4010,
+  "green_parts": 108782,
+  "counts_estimated": {
+    "lineitem": 59986052,
+    "orders": 15000000,
+    "part": 2000000,
+    "partsupp": 7998705,
+    "supplier": 100000
+  },
+  "layout": [
+    {
+      "tablename": "orders",
+      "attname": "o_orderkey",
+      "correlation": 1,
+      "n_distinct": -1
+    },
+    {
+      "tablename": "orders",
+      "attname": "o_orderstatus",
+      "correlation": 0.47176147,
+      "n_distinct": 3
+    },
+    {
+      "tablename": "lineitem",
+      "attname": "l_orderkey",
+      "correlation": 1,
+      "n_distinct": 415771
+    },
+    {
+      "tablename": "lineitem",
+      "attname": "l_partkey",
+      "correlation": 0.005844111,
+      "n_distinct": 1779043.0
+    },
+    {
+      "tablename": "lineitem",
+      "attname": "l_suppkey",
+      "correlation": -0.010940582,
+      "n_distinct": 101138
+    }
+  ]
+}

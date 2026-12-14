@@ -1,0 +1,172 @@
+{
+  "ok": true,
+  "task": {
+    "task_id": "judge_CoRq-foZ9dOCeor9",
+    "submission_id": "sub_2024201568_tpch_q5_a32043ed",
+    "student_id": "2024201568",
+    "classroom_id": "class03",
+    "query_id": "tpch_q5",
+    "manifest_text": "student_id: \"2024201568\"\nbenchmark: postgres_tpch_course\nscale_factor: tpch_sf10\nindexes:\n  - name: idx_2024201568_q5_lineitem_cover\n    sql: >\n      CREATE INDEX idx_2024201568_q5_lineitem_cover ON lineitem(l_orderkey, l_suppkey, l_extendedprice, l_discount);\n    target_queries: [tpch_q5]\n    rationale: Local runner observed this student-owned index while tuning TPCH_Q5.\n  - name: idx_2024201568_q5_orders_1994\n    sql: >\n      CREATE INDEX idx_2024201568_q5_orders_1994 ON orders(o_orderkey, o_custkey);\n    target_queries: [tpch_q5]\n    rationale: Local runner observed this student-owned index while tuning TPCH_Q5.\nrewrites:\n  - query_id: tpch_q5\n    sql: |\n      SELECT n_name, SUM(l_extendedprice * (1 - l_discount)) AS revenue\n      FROM customer, orders, lineitem, supplier, nation, region\n      WHERE c_custkey = o_custkey\n        AND l_orderkey = o_orderkey\n        AND l_suppkey = s_suppkey\n        AND c_nationkey = s_nationkey\n        AND s_nationkey = n_nationkey\n        AND n_regionkey = r_regionkey\n        AND r_name = 'ASIA'\n        AND o_orderdate >= DATE '1994-01-01'\n        AND o_orderdate < DATE '1994-01-01' + INTERVAL '1 year'\n      GROUP BY n_name\n      ORDER BY revenue DESC;\n    rationale: Query text captured from local runner for TPCH_Q5 submission.\nnotes: Generated from local-runner snapshot for one-click query submission.\n",
+    "status": "succeeded",
+    "progress_percent": 100,
+    "phase": "\u5df2\u5b8c\u6210",
+    "error": "",
+    "notes": "TPCH_Q5 \u5b98\u65b9\u8bc4\u6d4b\u5b8c\u6210\uff08\u8282\u70b9 judge-class3\uff09\uff1a5 \u6b21\u70ed\u542f\u52a8\u4e2d\u4f4d\u6570 24.411s\uff0c\u5019\u9009\u5f97\u5206 14.97\u3002 \u5df2\u5237\u65b0\u5386\u53f2\u6700\u4f73\uff01",
+    "created_at": "2026-12-08T11:58:47.427204+00:00",
+    "started_at": "2026-12-08T11:58:48.505245+00:00",
+    "completed_at": "2026-12-08T12:03:23.641104+00:00",
+    "lease_owner": "",
+    "lease_until": "",
+    "assigned_node_id": "judge-class3",
+    "assigned_slot_index": 1,
+    "judge_dataset": "tpch",
+    "judge_image_ref": "dbqo/postgres-judge-tpch:pg17.11-tpch-sf10-linux-amd64-v1",
+    "judge_image_digest": "mock",
+    "pool_slot_id": "",
+    "result": {
+      "best_updated": true,
+      "historical_best_score": 14.97,
+      "message": "TPCH_Q5 \u5b98\u65b9\u8bc4\u6d4b\u5b8c\u6210\uff08\u8282\u70b9 judge-class3\uff09\uff1a5 \u6b21\u70ed\u542f\u52a8\u4e2d\u4f4d\u6570 24.411s\uff0c\u5019\u9009\u5f97\u5206 14.97\u3002 \u5df2\u5237\u65b0\u5386\u53f2\u6700\u4f73\uff01",
+      "node_id": "judge-class3",
+      "ok": true,
+      "query_id": "tpch_q5",
+      "query_score": 14.97,
+      "status": "accepted",
+      "timing": {
+        "amortized_setup_seconds": 0.68355251,
+        "baseline_seconds": 73.403864,
+        "effective_seconds": 25.09406851,
+        "effective_speedup": 2.925147987491487,
+        "index_build_seconds": 136.710502,
+        "measured_runs_ms": [
+          24410.516,
+          26036.441,
+          27036.326,
+          22008.743,
+          22788.22
+        ],
+        "raw_speedup": 3.0070590887959923,
+        "setup_amortization_runs": 200,
+        "setup_seconds": 136.710502,
+        "speedup": 3.0070590887959923,
+        "statistics_build_seconds": 0.0,
+        "tuned_seconds": 24.410516,
+        "warmup_ms": 15172.903
+      }
+    },
+    "events": [
+      {
+        "id": 1628,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 0,
+        "phase": "\u5df2\u6392\u961f",
+        "message": "\u5df2\u8fdb\u5165\u5b98\u65b9\u8bc4\u6d4b\u961f\u5217\uff0c\u7b49\u5f85\u5206\u914d\u8bc4\u6d4b\u673a\u69fd\u4f4d\u3002",
+        "created_at": "2026-12-08T11:58:47.427204+00:00"
+      },
+      {
+        "id": 1629,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 5,
+        "phase": "\u8bc4\u6d4b\u673a\u5df2\u9886\u5355",
+        "message": "\u8bc4\u6d4b\u8282\u70b9 judge-class3\uff08\u69fd\u4f4d 1\uff09\u5f00\u59cb\u8bc4\u6d4b\u3002",
+        "created_at": "2026-12-08T11:58:48.505245+00:00"
+      },
+      {
+        "id": 1630,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 12,
+        "phase": "XFS \u77ac\u65f6\u514b\u9686\u6570\u636e\u5377",
+        "message": "\u69fd\u4f4d 1\uff08CPU 6,7\uff09\u6b63\u5728\u521b\u5efa\u5e72\u51c0 PG17 \u526f\u672c\u3002",
+        "created_at": "2026-12-08T11:58:48.517491+00:00"
+      },
+      {
+        "id": 1631,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 20,
+        "phase": "\u7cbe\u51c6\u56de\u6536\u5355\u69fd\u4f4d\u9875\u7f13\u5b58",
+        "message": "\u6b63\u5728\u56de\u6536\u5f53\u524d\u526f\u672c\u76ee\u5f55\u9875\u7f13\u5b58\uff08\u4e0d\u5f71\u54cd\u5e76\u884c\u69fd\u4f4d\uff09\u3002",
+        "created_at": "2026-12-08T11:58:48.541279+00:00"
+      },
+      {
+        "id": 1632,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 28,
+        "phase": "\u542f\u52a8 2C/4GiB \u9694\u79bb\u8bc4\u6d4b\u5bb9\u5668",
+        "message": "\u542f\u52a8\u5bb9\u5668 dbqo-judge-s1-judge_CoRq-foZ9dOCeor9-b8756b\uff08temp_file_limit=15GB\uff09\u3002",
+        "created_at": "2026-12-08T11:58:48.548755+00:00"
+      },
+      {
+        "id": 1633,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 40,
+        "phase": "\u6784\u5efa\u5b66\u751f\u7d22\u5f15",
+        "message": "\u6b63\u5728\u91cd\u653e 2 \u4e2a\u53d7\u63a7\u7d22\u5f15\u5e76\u8bb0\u5f55\u6784\u5efa\u8017\u65f6\u3002",
+        "created_at": "2026-12-08T11:58:48.719580+00:00"
+      },
+      {
+        "id": 1643,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 62,
+        "phase": "\u7b2c 1 \u8f6e\u51b7\u542f\u52a8\u6b63\u786e\u6027\u6821\u9a8c",
+        "message": "\u6267\u884c TPCH_Q5 \u771f\u5b9e SQL \u5e76\u6bd4\u5bf9\u8bfe\u7a0b\u6807\u51c6\u7ed3\u679c\u96c6\uff08\u5931\u8d25\u5c06\u76f4\u63a5\u77ed\u8def\u8df3\u8fc7\u70ed\u542f\u52a8\u6d4b\u901f\uff09\u3002",
+        "created_at": "2026-12-08T12:01:05.433348+00:00"
+      },
+      {
+        "id": 1646,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 73,
+        "phase": "\u70ed\u542f\u52a8\u6d4b\u901f (1/5)",
+        "message": "\u6b63\u5728\u6267\u884c\u7b2c 1/5 \u6b21 EXPLAIN ANALYZE\u3002",
+        "created_at": "2026-12-08T12:01:20.609582+00:00"
+      },
+      {
+        "id": 1656,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 78,
+        "phase": "\u70ed\u542f\u52a8\u6d4b\u901f (2/5)",
+        "message": "\u6b63\u5728\u6267\u884c\u7b2c 2/5 \u6b21 EXPLAIN ANALYZE\u3002",
+        "created_at": "2026-12-08T12:01:45.106194+00:00"
+      },
+      {
+        "id": 1661,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 83,
+        "phase": "\u70ed\u542f\u52a8\u6d4b\u901f (3/5)",
+        "message": "\u6b63\u5728\u6267\u884c\u7b2c 3/5 \u6b21 EXPLAIN ANALYZE\u3002",
+        "created_at": "2026-12-08T12:02:11.217015+00:00"
+      },
+      {
+        "id": 1663,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 88,
+        "phase": "\u70ed\u542f\u52a8\u6d4b\u901f (4/5)",
+        "message": "\u6b63\u5728\u6267\u884c\u7b2c 4/5 \u6b21 EXPLAIN ANALYZE\u3002",
+        "created_at": "2026-12-08T12:02:38.346379+00:00"
+      },
+      {
+        "id": 1664,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 94,
+        "phase": "\u70ed\u542f\u52a8\u6d4b\u901f (5/5)",
+        "message": "\u6b63\u5728\u6267\u884c\u7b2c 5/5 \u6b21 EXPLAIN ANALYZE\u3002",
+        "created_at": "2026-12-08T12:03:00.429828+00:00"
+      },
+      {
+        "id": 1665,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 96,
+        "phase": "\u56de\u4f20\u5b98\u65b9\u8bc4\u6d4b\u6210\u7ee9",
+        "message": "5 \u6b21\u70ed\u542f\u52a8\u4e2d\u4f4d\u6570 24410.52 ms\uff0c\u6b63\u5728\u63d0\u4ea4\u5e73\u53f0\u6838\u5206\u3002",
+        "created_at": "2026-12-08T12:03:23.295453+00:00"
+      },
+      {
+        "id": 1666,
+        "task_id": "judge_CoRq-foZ9dOCeor9",
+        "progress_percent": 100,
+        "phase": "\u5df2\u5b8c\u6210",
+        "message": "TPCH_Q5 \u5b98\u65b9\u8bc4\u6d4b\u5b8c\u6210\uff08\u8282\u70b9 judge-class3\uff09\uff1a5 \u6b21\u70ed\u542f\u52a8\u4e2d\u4f4d\u6570 24.411s\uff0c\u5019\u9009\u5f97\u5206 14.97\u3002 \u5df2\u5237\u65b0\u5386\u53f2\u6700\u4f73\uff01",
+        "created_at": "2026-12-08T12:03:23.641104+00:00"
+      }
+    ]
+  }
+}

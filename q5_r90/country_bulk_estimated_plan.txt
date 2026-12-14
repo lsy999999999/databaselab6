@@ -1,0 +1,31 @@
+                                                                             QUERY PLAN                                                                              
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=212581.65..212581.67 rows=5 width=58)
+   Sort Key: (sum((sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))))) DESC
+   ->  GroupAggregate  (cost=212581.49..212581.59 rows=5 width=58)
+         Group Key: n.n_name
+         ->  Sort  (cost=212581.49..212581.51 rows=5 width=58)
+               Sort Key: n.n_name
+               ->  Nested Loop  (cost=42516.85..212581.44 rows=5 width=58)
+                     ->  Hash Join  (cost=1.07..2.45 rows=5 width=30)
+                           Hash Cond: (n.n_regionkey = r.r_regionkey)
+                           ->  Seq Scan on nation n  (cost=0.00..1.25 rows=25 width=34)
+                           ->  Hash  (cost=1.06..1.06 rows=1 width=4)
+                                 ->  Seq Scan on region r  (cost=0.00..1.06 rows=1 width=4)
+                                       Filter: (r_name = 'ASIA'::bpchar)
+                     ->  Aggregate  (cost=42515.78..42515.79 rows=1 width=32)
+                           Filter: (count(*) > 0)
+                           InitPlan 1
+                             ->  Nested Loop  (cost=0.86..38944.89 rows=91692 width=4)
+                                   ->  Index Only Scan using idx_2024201568_q5_customer_nation on customer c  (cost=0.43..1292.39 rows=60000 width=4)
+                                         Index Cond: (c_nationkey = n.n_nationkey)
+                                   ->  Index Only Scan using idx_2024201568_q5_orders_customer on orders o  (cost=0.43..0.60 rows=3 width=8)
+                                         Index Cond: (o_custkey = c.c_custkey)
+                           ->  Index Only Scan using idx_2024201568_q5_bulk_cover on lineitem l  (cost=3514.57..3563.76 rows=712 width=12)
+                                 Index Cond: (l_orderkey = ANY ((InitPlan 1).col1))
+                                 Filter: ((ANY ((l_suppkey = (hashed SubPlan 2).col1) AND (n.n_nationkey = (hashed SubPlan 2).col2))) IS TRUE)
+                                 SubPlan 2
+                                   ->  Seq Scan on supplier s  (cost=0.00..3264.00 rows=100000 width=8)
+ Settings: max_parallel_workers = '1', effective_cache_size = '3GB', jit = 'off', max_parallel_workers_per_gather = '1', random_page_cost = '1.1', work_mem = '64MB'
+(27 rows)
+

@@ -1,0 +1,30 @@
+{
+  "key_counts": {
+    "eligible_for_submission": true,
+    "reason": "两张新INCLUDE索引均走Index Only Scan，完成订单仍先筛选，主Hash Join与反连接位于Gather下。l2半连接与最终聚合仍在Gather上方，零并行代价未改变该边界。选择此版正式测建设摊销和16MB组合。"
+  },
+  "saop_ordered": {
+    "eligible_for_submission": false,
+    "reason": "仅沙特数组InitPlan并行，主迟到索引/反连接/半连接/订单探测均串行，估算1977行。订单F检查仍在最后，结构弱于key_counts，未选作2A正式候选。"
+  },
+  "group_range2": {
+    "eligible_for_submission": false,
+    "reason": "外层Append串行，分支内为Partial/Finalize HashAggregate及Gather，不是Parallel Append内部无Sort的流式GroupAggregate。"
+  },
+  "group_range4": {
+    "eligible_for_submission": false,
+    "reason": "外层Append串行，分支内为Partial/Finalize HashAggregate及Gather，不是Parallel Append内部无Sort的流式GroupAggregate。"
+  },
+  "group_range2_ordered": {
+    "eligible_for_submission": false,
+    "reason": "增加有序输出仍为串行Append，保留HashAggregate并额外Sort，没有形成无Sort的流式GroupAggregate。"
+  },
+  "group_range4_ordered": {
+    "eligible_for_submission": false,
+    "reason": "增加有序输出仍为串行Append，保留HashAggregate并额外Sort，没有形成无Sort的流式GroupAggregate。"
+  },
+  "group_range2_outer_saudi": {
+    "eligible_for_submission": false,
+    "reason": "沙特过滤移到外层关联的替代计划仍串行Append，分支为HashAggregate+Gather，未满足计划条件。只保存估算。"
+  }
+}

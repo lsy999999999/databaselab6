@@ -1,0 +1,28 @@
+{
+  "case": "filtered_lookup_nested_screen",
+  "started_at": "2026-12-08T22:58:08.190795+08:00",
+  "settings": {
+    "enable_hashjoin": "off",
+    "enable_mergejoin": "off"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 42319.287,
+      "planning_ms": 4.417,
+      "wall_seconds": 42.40238483250141,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 62936.435,
+      "planning_ms": 3.575,
+      "wall_seconds": 63.02814683318138,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 62936.435,
+  "completed_at": "2026-12-08T22:59:53.705229+08:00"
+}

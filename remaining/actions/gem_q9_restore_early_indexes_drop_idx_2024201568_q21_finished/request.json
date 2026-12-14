@@ -1,0 +1,5 @@
+{
+  "query_id": "tpch_q9",
+  "action": "index",
+  "sql": "DROP INDEX idx_2024201568_q21_finished"
+}

@@ -1,0 +1,39 @@
+{
+  "case": "sql_window",
+  "started_at": "2026-12-08T20:30:03.382969+08:00",
+  "settings": {},
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 795.156,
+      "planning_ms": 0.601,
+      "wall_seconds": 0.8772017918527126,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 491.138,
+      "planning_ms": 0.817,
+      "wall_seconds": 0.5622324161231518,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 243.031,
+      "planning_ms": 0.384,
+      "wall_seconds": 0.3006725003942847,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 246.451,
+      "planning_ms": 0.39,
+      "wall_seconds": 0.303717540577054,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 246.451,
+  "completed_at": "2026-12-08T20:30:05.534210+08:00"
+}

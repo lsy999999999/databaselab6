@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<!-- Google Tag Manager -->
+		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-T3Z4JRQQ');</script>
+		<!-- End Google Tag Manager -->
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		
+		<link href="../_app/immutable/assets/0.D-ldEx8h.css" rel="stylesheet"><!--12qhfyh--><link rel="icon" href="/_app/immutable/assets/favicon.C6gYSzWj.ico"/> <link rel="shortcut icon" type="image/ico" href="/_app/immutable/assets/favicon.C6gYSzWj.ico"/> <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFWUExURQAAAAEBAQICAgQEBAAAAAEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAICAgICAgICAgICAgAAAAAAAAAAAAAAAAEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQICAwAAAAAAAAAAAAAAAAEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQAAAAAAAAEBAQAAAAEBAQAAAAEBAQEBAQAAAAEBAQMDAwAAAAAAAAICAgAAAAEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQMDAwAAAAAAAAAAAAEBAQAAAP///1dlyeMAAABwdFJOUwAAAAIXLAEQZLzsXTjS/uoIBAIBP+37VTBCkEQ+H9/y/P3697QRA4mr44sH1pSOxm1z8aQWI/OzHvD5hghF6OJGIGigv9MFXORRY4iR2poYrzpvLgJOCakZDUgGAcPnC2cDCqOKE9HUVD0oCCQ2GwTkkUbZAAAAAWJLR0Rxrwdc4gAAAAd0SU1FB+oBGg0HL5WHNMIAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMDEtMjZUMTE6NTU6MzcrMDA6MDCy7SORAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTAxLTE5VDE0OjAyOjE5KzAwOjAwgn7fmwAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0wMS0yNlQxMzowNzo0NyswMDowMIueet8AAADSSURBVBjTY2AAA2YWVjYGBGDn4OTiZoRz2Xh4+Qr4BRgEhdiEwQIiogUFBWLiEpJS0jIgvqxcQYF8QYGCopKYsoqqGgODeoGihmYBCPDxKWsJM2jrKOrq8QFV6BsYGhUYmzCYmplbWFoVFFjbMNja2XNJMzjYOzo5uxS4ugGNc/dQ8GTw8hb2kfUt8AOZL+wfEMgQFBwSGiZXEA5xU0QkQ1Q0k1tMbEFcJMyd8SAiQbFALxHJLwxJyYpKKakoIk5p8ukpGZlZ2XCh6BwZ6dy8fAYAY5snfJkzyl0AAAAASUVORK5CYII="/> <link rel="preload" as="image" href="/img/header.webp" fetchpriority="high"/><!----><!--1i7llcz--><meta name="description" content="TPC-H Query 9 - Composite Key Joins and Pre-aggregationToday's query will give us a new insight about about query optimisers — because one of the joinscontains a little extra surprise: Composite key joins. We will also learn about a new, strong optimisation that we haven't seen before: Aggregating before joining."/> <link rel="canonical" href="tpch-q09"/> <meta name="robots" content="index,follow"/> <meta property="article:published_time" content="2025-12-08"/> <!--[--><!--[--><meta property="article:tag" content="query-planning"/><meta property="article:tag" content="tpch"/><meta property="article:tag" content="aggregate"/><!--]--><!--]--> <!----><script type="application/ld+json">
+undefined
+</script><!----> <meta property="og:title" content="TPC-H Query 9 - Composite Key Joins and Pre-aggregation"/> <meta property="og:url" content="tpch-q09"/> <meta property="og:type" content="article"/> <meta property="og:description" content="TPC-H Query 9 - Composite Key Joins and Pre-aggregationToday's query will give us a new insight about about query optimisers — because one of the joinscontains a little extra surprise: Composite key joins. We will also learn about a new, strong optimisation that we haven't seen before: Aggregating before joining."/> <meta name="twitter:title" content="TPC-H Query 9 - Composite Key Joins and Pre-aggregation"/> <meta name="twitter:description" content="TPC-H Query 9 - Composite Key Joins and Pre-aggregationToday's query will give us a new insight about about query optimisers — because one of the joinscontains a little extra surprise: Composite key joins. We will also learn about a new, strong optimisation that we haven't seen before: Aggregating before joining."/> <!--[!--><!--]--><!----><title>TPC-H Query 9 - Composite Key Joins and Pre-aggregation</title>
+		<link rel="preload" href="/fonts/norse_bold.woff2" as="font" type="font/woff2" crossorigin />
+	</head>
+	<body data-sveltekit-preload-data="hover">
+	<!-- Google Tag Manager (noscript) -->
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=sveltekit.env.PUBLIC_GTAG"
+										height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<!-- End Google Tag Manager (noscript) -->
+		<!--[--><!--[--><!----><header><!--[--><div class="site-name">Database Doctor</div><!--]--> <!--[--><div class="site-description">Writing on databases, performance, and engineering.</div><!--]--> <div class="social-links"><!--[--><!--[!--><!--]--><!--[--><a href="https://linkedin.com/in/thomaskejser" target="_blank" rel="noopener noreferrer"><img class="social-image" src="/img/linkedin.webp" alt="linkedin"/></a><!--]--><!--[--><a href="https://patreon.com/databasedoctor/membership" target="_blank" rel="noopener noreferrer"><img class="social-image" src="/img/patreon.webp" alt="patreon"/></a><!--]--><!--]--></div> <div class="categories"><ul class="categories"><li><a href="/">Home</a></li> <!--[--><li><a href="/posts">Posts</a></li><li><a href="/about">About</a></li><!--]--></ul></div></header> <main><!----><article><div class="metadata"><div class="metadata-element metadata-cover-image"><!--[--><a href="/posts/tpch-q09"><!--[--><img src="/img/cover/tpch-q09.webp" alt="Cover" class="metadata-image"/><!--]--></a><!--]--><!----></div> <div class="metadata-element metadata-reading-time"><img class="metadata-icon" src="/img/time.png" alt="Reading time icon"/> 11 min</div> <div class="metadata-element metadata-date"><img class="metadata-icon" src="/img/date.png" alt="Publish date"/> <!--[--><time datetime="2025-12-08">December 8, 2025</time><!--]--></div> <div class="metadata-element metadata-reading-time"><a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.database-doctor.com%2Fposts%2Ftpch-q09&amp;t=TPC-H%20Query%209%20-%20Composite%20Key%20Joins%20and%20Pre-aggregation" target="_blank" title="Share on Facebook"><img class="metadata-icon" src="/img/share_facebook.png" alt="Share on Facebook"/></a> <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fwww.database-doctor.com%2Fposts%2Ftpch-q09&amp;title=TPC-H%20Query%209%20-%20Composite%20Key%20Joins%20and%20Pre-aggregation&amp;summary=%3Cp%3EToday%26%2339%3Bs%20query%20will%20give%20us%20a%20new%20insight%20about%20about%20query%20optimisers%20%E2%80%94%20because%20one%20of%20the%20joins%3Cbr%3Econtains%20a%20little%20extra%20surprise%3A%20Composite%20key%20joins.%20%0AWe%20will%20also%20learn%20about%20a%20new%2C%20strong%20optimisation%20that%20we%20haven%26%2339%3Bt%20seen%20before%3A%20Aggregating%20before%20joining.%3C%2Fp%3E%0A%3Cp%3EThis%20is%20the%20first%20time%20we%20encounter%20some%20series%20work%20on%20%3Ccode%3Epartsupp%3C%2Fcode%3E%20and%20its%20strange%20relationship%20to%20%3Ccode%3Elineitem%3C%2Fcode%3E%3C%2Fp%3E%0A%3Cp%3ELet%20us%20proceed%20in%20the%20familiar%20way.%3C%2Fp%3E%0A}" target="_blank" title="Share on LinkedIn"><img class="metadata-icon" src="/img/share_linkedin.png" alt="Share on LinkedIn"/></a> <a href="https://twitter.com/intent/tweet?text=TPC-H%20Query%209%20-%20Composite%20Key%20Joins%20and%20Pre-aggregation&amp;url=https%3A%2F%2Fwww.database-doctor.com%2Fposts%2Ftpch-q09" target="_blank" title="Share on X"><img class="metadata-icon" src="/img/share_x.png" alt="Share on X"/></a> <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.database-doctor.com%2Fposts%2Ftpch-q09&amp;title=TPC-H%20Query%209%20-%20Composite%20Key%20Joins%20and%20Pre-aggregation" target="_blank" title="Share on Reddit"><img class="metadata-icon" src="/img/share_reddit.png" alt="Share on Reddit"/></a></div></div> <h1>TPC-H Query 9 - Composite Key Joins and Pre-aggregation</h1> <div class="tags"><!--[--><ul><!--[--><li><a href="/tags/query-planning">query-planning</a></li><li><a href="/tags/tpch">tpch</a></li><li><a href="/tags/aggregate">aggregate</a></li><!--]--></ul><!--]--></div> <!----><p>Today&#39;s query will give us a new insight about about query optimisers — because one of the joins<br>contains a little extra surprise: Composite key joins. 
+We will also learn about a new, strong optimisation that we haven&#39;t seen before: Aggregating before joining.</p>
+<p>This is the first time we encounter some series work on <code>partsupp</code> and its strange relationship to <code>lineitem</code></p>
+<p>Let us proceed in the familiar way.</p>
+<h2 id="query-9">Query 9</h2>
+<p>The query involves all the usual suspects and our new friend: <code>partsupp</code>. 
+Pay particular attention to the join between <code>lineitem</code> and <code>partsupp</code>.
+We&#39;re looking for suppliers that can deliver the specific item in <code>lineitem</code> matching
+the colour we want (via <code>p_name</code>)</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#F78C6C">SELECT</span><span style="color:#BABED8"> nation,</span></span>
+<span class="line"><span style="color:#BABED8">       o_year,</span></span>
+<span class="line"><span style="color:#82AAFF">       SUM</span><span style="color:#BABED8">(amount) </span><span style="color:#F78C6C">AS</span><span style="color:#BABED8"> sum_profit</span></span>
+<span class="line"><span style="color:#F78C6C">FROM</span><span style="color:#BABED8"> (</span><span style="color:#F78C6C">SELECT</span><span style="color:#BABED8"> n_name                                                          </span><span style="color:#F78C6C">AS</span><span style="color:#BABED8"> nation,</span></span>
+<span class="line"><span style="color:#BABED8">             EXTRACT(</span><span style="color:#F78C6C">YEAR</span><span style="color:#F78C6C"> FROM</span><span style="color:#BABED8"> o_orderdate)                                  </span><span style="color:#F78C6C">AS</span><span style="color:#BABED8"> o_year,</span></span>
+<span class="line"><span style="color:#BABED8">             l_extendedprice </span><span style="color:#89DDFF">*</span><span style="color:#BABED8"> (</span><span style="color:#F78C6C">1</span><span style="color:#89DDFF"> -</span><span style="color:#BABED8"> l_discount) </span><span style="color:#89DDFF">-</span><span style="color:#BABED8"> ps_supplycost </span><span style="color:#89DDFF">*</span><span style="color:#BABED8"> l_quantity </span><span style="color:#F78C6C">AS</span><span style="color:#BABED8"> amount</span></span>
+<span class="line"><span style="color:#F78C6C">      FROM</span><span style="color:#BABED8"> tpch.lineitem</span></span>
+<span class="line"><span style="color:#F78C6C">      INNER JOIN</span><span style="color:#BABED8"> tpch.part </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> l_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> p_partkey</span></span>
+<span class="line"><span style="color:#F78C6C">      INNER JOIN</span><span style="color:#BABED8"> tpch.supplier </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> l_suppkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> s_suppkey</span></span>
+<span class="line"><span style="color:#F78C6C">      INNER JOIN</span><span style="color:#BABED8"> tpch.nation </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> s_nationkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> n_nationkey</span></span>
+<span class="line"><span style="color:#F78C6C">      INNER JOIN</span><span style="color:#BABED8"> tpch.partsupp </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> l_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> ps_partkey </span><span style="color:#F78C6C">AND</span><span style="color:#BABED8"> l_suppkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> ps_suppkey</span></span>
+<span class="line"><span style="color:#F78C6C">      INNER JOIN</span><span style="color:#BABED8"> tpch.orders </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> l_orderkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> o_orderkey</span></span>
+<span class="line"><span style="color:#F78C6C">      WHERE</span><span style="color:#BABED8"> p_name </span><span style="color:#F78C6C">LIKE</span><span style="color:#89DDFF"> '</span><span style="color:#C3E88D">%grey%</span><span style="color:#89DDFF">'</span><span style="color:#BABED8">) </span><span style="color:#F78C6C">AS</span><span style="color:#BABED8"> profit</span></span>
+<span class="line"><span style="color:#F78C6C">GROUP BY</span><span style="color:#BABED8"> nation,</span></span>
+<span class="line"><span style="color:#BABED8">         o_year</span></span>
+<span class="line"><span style="color:#F78C6C">ORDER BY</span><span style="color:#BABED8"> nation,</span></span>
+<span class="line"><span style="color:#BABED8">         o_year </span><span style="color:#F78C6C">DESC</span></span>
+<span class="line"></span></code></pre>
+<h3 id="filter-selectivity">Filter Selectivity</h3>
+<p>The selectivity of the filters depends somewhere on data generation and random picks of <code>p_name</code>.</p>
+<p>There is also an interesting trap here. The data in TPC-H is made in such a way that 
+<em>every</em> combination of <code>l_partkey</code> and <code>l_suppkey</code> in <code>lineitem</code> has a corresponding match in <code>partsupp</code>.
+But how can the optimiser know?</p>
+<p>The selectivity numbers are:</p>
+<table>
+<thead>
+<tr>
+<th>Filter</th>
+<th align="right">Selectivity</th>
+<th align="right">Cardinality</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>p_name LIKE &#39;%grey%&#39;</code></td>
+<td align="right">6%</td>
+<td align="right">~10K</td>
+</tr>
+<tr>
+<td><code>l_partkey = ps_partkey AND l_suppkey = ps_suppkey</code></td>
+<td align="right">100%</td>
+<td align="right">~6M</td>
+</tr>
+</tbody></table>
+<h2 id="optimal-join-order">Optimal Join Order</h2>
+<p>There is only one filter worth taking in this query: <code>p_name LIKE &#39;%grey%&#39;</code>. 
+As always, <code>lineitem</code> is the largest stream of data — so we want to get to <code>p_name</code> as fast as possible.
+By transitive closure of the keys in the data model, we can know that a filter on <code>ps_partkey</code> is <em>also</em> a filter 
+on <code>l_partkey</code>. 
+In other words: The filter on <code>p_name</code> also reduces <code>partsupp</code>.</p>
+<p>With perfect knowledge of statistics, it would appear that the best initial join order is:</p>
+<ul>
+<li><code>part</code> -&gt; <code>partsupp</code> (taking the reduction) -&gt; <code>lineitem</code></li>
+</ul>
+<p>Since <code>partsupp</code> is much smaller than <code>lineitem</code> (by about an order of magnitude) it makes sense that any hash strategy
+should construct a hash table on the result of <code>part JOIN partsupp</code> and then join that to <code>lineitem</code>. </p>
+<h3 id="sql-server--good-but-mostly-by-accident">SQL Server — Good, but mostly by accident</h3>
+<p>That is indeed what SQL Server does in this join tree:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#89DDFF">   45608    327802  </span><span style="color:#BABED8">│ </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> l_suppkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> ps_suppkey </span><span style="color:#89DDFF">AND</span><span style="color:#BABED8"> l_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> p_partkey</span></span>
+<span class="line"><span style="color:#89DDFF">   45542     43756  </span><span style="color:#BABED8">│ │└</span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> ps_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> p_partkey</span></span>
+<span class="line"><span style="color:#89DDFF">   11385     10939  </span><span style="color:#BABED8">│ │ │└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SEEK</span><span style="color:#BABED8"> part </span><span style="color:#F78C6C">WHERE</span><span style="color:#BABED8"> p_name LIKE </span><span style="color:#89DDFF">'</span><span style="color:#C3E88D">%lace%</span><span style="color:#89DDFF">'</span></span>
+<span class="line"><span style="color:#89DDFF">  800000    800000  </span><span style="color:#BABED8">│ │ </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> partsupp</span></span>
+<span class="line"><span style="color:#89DDFF">   59988    327802  </span><span style="color:#BABED8">│ </span><span style="color:#F78C6C">PROJECT</span><span style="color:#BABED8"> l_extendedprice </span><span style="color:#89DDFF">*</span><span style="color:#BABED8"> (</span><span style="color:#F78C6C">1</span><span style="color:#BABED8">. </span><span style="color:#89DDFF">-</span><span style="color:#BABED8"> l_discount) </span><span style="color:#F78C6C">AS</span><span style="color:#BABED8"> Expr1017</span></span></code></pre>
+<p>But notice how wrong the estimate is for the join on the composite key: 45608 estimated, 372802 actual.</p>
+<p>SQL Server simply got lucky.</p>
+<h3 id="postgresql---pragmatic-luck">PostgreSQL - Pragmatic Luck</h3>
+<p>PostgreSQL, like SQL Server, finds the optimal plan:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#89DDFF">     192    327800  </span><span style="color:#BABED8">│ │└</span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#BABED8"> LOOP </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> l_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> ps_partkey</span></span>
+<span class="line"><span style="color:#89DDFF">   62560     43756  </span><span style="color:#BABED8">│ │ │└</span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> ps_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> p_partkey</span></span>
+<span class="line"><span style="color:#89DDFF">    5050     10939  </span><span style="color:#BABED8">│ │ │ │└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> part </span><span style="color:#F78C6C">WHERE</span><span style="color:#BABED8"> p_name LIKE </span><span style="color:#89DDFF">'</span><span style="color:#C3E88D">%lace%</span><span style="color:#89DDFF">'</span></span>
+<span class="line"><span style="color:#89DDFF"> 1032260    800000  </span><span style="color:#BABED8">│ │ │ </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> partsupp</span></span>
+<span class="line"><span style="color:#89DDFF">   43756    306292  </span><span style="color:#BABED8">│ │ </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SEEK</span><span style="color:#BABED8"> lineitem </span><span style="color:#F78C6C">WHERE</span><span style="color:#BABED8"> ps_suppkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> l_suppkey</span></span></code></pre>
+<p>Again, notice how wrong the estimate is for the join to <code>partsupp</code>: 192 estimate vs 372800 actual.</p>
+<h3 id="quackers--a-very-confused-duckdb">Quackers — A very confused DucKDB!</h3>
+<p>DuckDB has another opinion about this join, here is what it does:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#BABED8">Estimate    Actual</span></span>
+<span class="line"><span style="color:#89DDFF"> 5432872    327773  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> l_suppkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> s_suppkeyp_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> ps_partkey</span></span>
+<span class="line"><span style="color:#89DDFF">  894974    799921  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> ps_suppkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> s_suppkey   </span><span style="color:#676E95;font-style:italic">&#x3C;--- Pay attention this this!</span></span>
+<span class="line"><span style="color:#89DDFF">    9615     10000  </span><span style="color:#BABED8">│ │└</span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> s_nationkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> n_nationkey</span></span>
+<span class="line"><span style="color:#89DDFF">      25        25  </span><span style="color:#BABED8">│ │ │└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> nation</span></span>
+<span class="line"><span style="color:#89DDFF">   10000     10000  </span><span style="color:#BABED8">│ │ </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> supplier</span></span>
+<span class="line"><span style="color:#89DDFF">  800000    799921  </span><span style="color:#BABED8">│ </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> partsupp </span><span style="color:#F78C6C">WHERE</span><span style="color:#BABED8"> ps_suppkey </span><span style="color:#89DDFF">>=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#89DDFF"> 1212281    327773  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> l_orderkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> o_orderkey</span></span>
+<span class="line"><span style="color:#89DDFF"> 1500000   1500000  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> orders</span></span>
+<span class="line"><span style="color:#89DDFF"> 1201548    327773  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> l_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> p_partkey</span></span>
+<span class="line"><span style="color:#89DDFF">   40000     10939  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> part </span><span style="color:#F78C6C">WHERE</span><span style="color:#BABED8"> contains(p_name,</span><span style="color:#89DDFF">'</span><span style="color:#C3E88D">lace</span><span style="color:#89DDFF">'</span><span style="color:#BABED8">)</span></span>
+<span class="line"><span style="color:#89DDFF"> 5998820   5997992  </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> lineitem </span><span style="color:#F78C6C">WHERE</span><span style="color:#BABED8"> l_suppkey </span><span style="color:#89DDFF">>=</span><span style="color:#F78C6C"> 1</span></span></code></pre>
+<p>DuckDB correctly figures out that if I filter on <code>p_partkey</code> that must mean I filter on <em>both</em>
+<code>ps_partkey</code> and <code>l_partkey</code> (though transitive closure).</p>
+<p>But then it does something really odd. 
+It does <em>not</em> take the implied filter on <code>partsupp</code>. 
+It instead goes after <code>orders</code> first. 
+It is not a big deal, because as we know, filtering <code>lineitem</code> also filters <code>orders</code>
+But, what is going on here? 
+Why isn&#39;t DuckDB finding the bushy join?</p>
+<p>Have a look at this estimate:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#BABED8">Estimate  Actual</span></span>
+<span class="line"><span style="color:#89DDFF">894974    799921  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> ps_suppkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> s_suppkey</span></span></code></pre>
+<p>DuckDB thinks that joining <code>partsupp</code> with <code>lineitem</code> creates <em>more</em> rows than comes into the join!</p>
+<p>This is likely an artefact of the HyperLogLog that DuckDB is using to estimate join cardinality.
+It is also likely to be a pretty bad algorithm to create estimation boundaries.</p>
+<p>Here is how you would typically argue:</p>
+<ul>
+<li>I&#39;m joining on some multi column</li>
+<li>I&#39;m not sure how large the estimate is</li>
+<li>But since the user is joining on two columns - it is probably a key</li>
+<li>So... The total size of the output is not bigger than either size of the join input</li>
+</ul>
+<p>DuckDB doesn&#39;t take this line of reasoning.</p>
+<h3 id="clickhouse-once-again-embarrasses-itself">ClickHouse once again embarrasses itself</h3>
+<p>Here is the plan that ClickHouse makes:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#BABED8">Estimate    Actual  Operator</span></span>
+<span class="line"><span style="color:#89DDFF">       -       175  </span><span style="color:#F78C6C">PROJECT</span><span style="color:#82AAFF"> SUM</span><span style="color:#BABED8">(amount)</span></span>
+<span class="line"><span style="color:#89DDFF">       -       175  </span><span style="color:#F78C6C">SORT</span><span style="color:#BABED8"> nation, o_year</span></span>
+<span class="line"><span style="color:#89DDFF">       -       175  </span><span style="color:#F78C6C">GROUP BY</span><span style="color:#F78C6C"> HASH</span><span style="color:#BABED8"> nation, o_year </span><span style="color:#F78C6C">AGGREGATE</span><span style="color:#82AAFF"> SUM</span><span style="color:#BABED8">(amount)</span></span>
+<span class="line"><span style="color:#89DDFF">       -    295609  </span><span style="color:#F78C6C">PROJECT</span><span style="color:#BABED8"> EXTRACT(YEAR FROM o_orderdate), ps_supplycost </span><span style="color:#89DDFF">*</span><span style="color:#BABED8"> l_quantity, n_name, </span><span style="color:#F78C6C">1</span><span style="color:#89DDFF"> -</span><span style="color:#BABED8"> l_discount, EXTRACT(YEAR FROM o_orderdate), l_extendedprice </span><span style="color:#89DDFF">*</span><span style="color:#BABED8"> (</span><span style="color:#F78C6C">1</span><span style="color:#89DDFF"> -</span><span style="color:#BABED8"> l_discount), (l_extendedprice </span><span style="color:#89DDFF">*</span><span style="color:#BABED8"> (</span><span style="color:#F78C6C">1</span><span style="color:#89DDFF"> -</span><span style="color:#BABED8"> l_discount)) </span><span style="color:#89DDFF">-</span><span style="color:#BABED8"> (ps_supplycost </span><span style="color:#89DDFF">*</span><span style="color:#BABED8"> l_quantity), (l_extendedprice </span><span style="color:#89DDFF">*</span><span style="color:#BABED8"> (</span><span style="color:#F78C6C">1</span><span style="color:#89DDFF"> -</span><span style="color:#BABED8"> l_discount)) </span><span style="color:#89DDFF">-</span><span style="color:#BABED8"> (ps_supplycost </span><span style="color:#89DDFF">*</span><span style="color:#BABED8"> l_quantity)</span></span>
+<span class="line"><span style="color:#89DDFF">       -    295609  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> s_nationkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> n_nationkey</span></span>
+<span class="line"><span style="color:#89DDFF">       -        25  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> nation</span></span>
+<span class="line"><span style="color:#89DDFF">       -    295609  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> l_suppkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> s_suppkey</span></span>
+<span class="line"><span style="color:#89DDFF">       -     10000  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> supplier</span></span>
+<span class="line"><span style="color:#89DDFF">       -    295630  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> l_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> p_partkey</span></span>
+<span class="line"><span style="color:#89DDFF">       -     10886  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> part </span><span style="color:#F78C6C">WHERE</span><span style="color:#BABED8"> p_name LIKE </span><span style="color:#89DDFF">'</span><span style="color:#C3E88D">%lace%</span><span style="color:#89DDFF">'</span></span>
+<span class="line"><span style="color:#89DDFF">       -   5419720  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> (l_suppkey,l_partkey) </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> (ps_suppkey,ps_partkey)</span></span>
+<span class="line"><span style="color:#89DDFF">       -    800000  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> partsupp</span></span>
+<span class="line"><span style="color:#89DDFF">       -   5419720  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> l_orderkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> o_orderkey</span></span>
+<span class="line"><span style="color:#89DDFF">       -   1500000  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> orders</span></span>
+<span class="line"><span style="color:#89DDFF">       -   5998820  </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> lineitem</span></span></code></pre>
+<p>As the human query optimiser, you&#39;ve become — reflect for a moment on how terrible a plan this is.</p>
+<p>ClickHouse doesn&#39;t even bother collecting the filter on <code>p_name</code> until after it has done a series of joins.
+In fact, does something stand out about this join tree for you?</p>
+<p>If we follow the relationships between the tables in the data model, draw them as a tree and order the 
+children by total table size, we get:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span>lineitem    6M</span></span>
+<span class="line"><span>├order     1.5M</span></span>
+<span class="line"><span>├partsupp  800K</span></span>
+<span class="line"><span>├part      200K</span></span>
+<span class="line"><span>└supplier   10K</span></span>
+<span class="line"><span> └nation     25</span></span></code></pre>
+<p>Turn the above upside down, and you got the join order that ClickHouse picked.</p>
+<p>Coincidence? Perhaps...</p>
+<p>Going forward in this blog series, I don&#39;t think it is worth analysing ClickHouse plans any further.
+It is just too embarrassing to look at!
+When ClickHouse gets itself a proper planner - I will be happy to reevaluate my position.</p>
+<h3 id="why-is-estimating-the-join-between-partsupp-and-lineitem-so-hard">Why is estimating the join between <code>partsupp</code> and <code>lineitem</code> so hard?</h3>
+<p>Previously we saw that joining <code>lineitem</code> with <code>partsupp</code> does not reduce rows.
+In my TPC-H setup, there is no composite, foreign key between these tables.
+But the data is made in such a way that there is always a match.
+How can the optimiser know that there won&#39;t be a row reduction when joining these two tables?</p>
+<p>The answer: It can&#39;t!</p>
+<p>Let us summarise what the three optimisers we now care about think of this join.</p>
+<p>If we execute this:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#F78C6C">SELECT</span><span style="color:#82AAFF"> COUNT</span><span style="color:#BABED8">(</span><span style="color:#89DDFF">*</span><span style="color:#BABED8">) </span></span>
+<span class="line"><span style="color:#F78C6C">FROM</span><span style="color:#BABED8"> lineitem </span></span>
+<span class="line"><span style="color:#F78C6C">JOIN</span><span style="color:#BABED8"> partsupp </span></span>
+<span class="line"><span style="color:#F78C6C">  ON</span><span style="color:#BABED8"> l_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> ps_partkey </span><span style="color:#F78C6C">AND</span><span style="color:#BABED8"> l_suppkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> ps_suppkey</span></span></code></pre>
+<p>We can get the &quot;raw estimate&quot; and it is:</p>
+<table>
+<thead>
+<tr>
+<th>Optimiser</th>
+<th align="right">Estimate</th>
+<th align="right">Actual</th>
+<th align="right">Estimated Selectivity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DuckDB</td>
+<td align="right">12564486</td>
+<td align="right">5998820</td>
+<td align="right">209%</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td align="right">608</td>
+<td align="right">5998820</td>
+<td align="right">0.01%</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td align="right">801167</td>
+<td align="right">5998820</td>
+<td align="right">13%</td>
+</tr>
+</tbody></table>
+<p>The actual selectivity is 100%.</p>
+<p>Notice how these estimates are all over the place.</p>
+<ul>
+<li>Postgres Likely thinks that both <code>ps_partkey</code> and <code>ps_suppkey</code> are filters in <code>lineitem</code> and thus reduce by what
+it believes the combined selectivity is</li>
+<li>SQL Server thinks along the same lines. 
+But its algorithm for combining selectivity is much less aggressive when multiple filters are in play</li>
+<li>DuckDB is using an entirely different estimation algorithm and gets the estimate terribly wrong</li>
+</ul>
+<h4 id="trying-to-help-the-optimiser-with-lineitem-and-partsupp">Trying to help the Optimiser with <code>lineitem</code> and <code>partsupp</code></h4>
+<p>I tried doing this with PostgreSQL:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#F78C6C">CREATE</span><span style="color:#F78C6C"> STATISTICS</span><span style="color:#BABED8"> stat_lineitem1 (ndistinct) </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> l_partkey, l_suppkey </span><span style="color:#F78C6C">FROM</span><span style="color:#BABED8"> tpch.lineitem;</span></span>
+<span class="line"><span style="color:#F78C6C">CREATE</span><span style="color:#F78C6C"> STATISTICS</span><span style="color:#BABED8"> stat_pspartsupp1 (ndistinct) </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> ps_partkey, ps_suppkey </span><span style="color:#F78C6C">FROM</span><span style="color:#BABED8"> tpch.partsupp;</span></span>
+<span class="line"><span style="color:#F78C6C">CREATE</span><span style="color:#F78C6C"> STATISTICS</span><span style="color:#BABED8"> stat_lineitem2 (DEPENDENCIES ) </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> l_partkey, l_suppkey </span><span style="color:#F78C6C">FROM</span><span style="color:#BABED8"> tpch.lineitem;</span></span>
+<span class="line"><span style="color:#F78C6C">CREATE</span><span style="color:#F78C6C"> STATISTICS</span><span style="color:#BABED8"> stat_pspartsupp2 (DEPENDENCIES ) </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> ps_partkey, ps_suppkey </span><span style="color:#F78C6C">FROM</span><span style="color:#BABED8"> tpch.partsupp;</span></span></code></pre>
+<p>But unfortunately, this doesn&#39;t seem to influence the bad estimate — I get the same estimation.
+PostgreSQL people in my network, please tell me that I&#39;m doing something wrong here!</p>
+<p>However, if I do <em>this</em> in SQL Server:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#F78C6C">CREATE</span><span style="color:#F78C6C"> STATISTICS</span><span style="color:#BABED8"> stat_lineitem1 </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> tpch.lineitem(l_partkey, l_suppkey) ;</span></span>
+<span class="line"><span style="color:#F78C6C">CREATE</span><span style="color:#F78C6C"> STATISTICS</span><span style="color:#BABED8"> stat_pspartsupp1 </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> tpch.partsupp (ps_partkey, ps_suppkey);</span></span></code></pre>
+<p>Then, my estimate is now: 5967483 rows. Bang on the money!</p>
+<p>Your takeaway from this should be: Estimating composite key joins is <em>hard</em>.</p>
+<h2 id="optimal-join-order-continuing-the-join-chain">Optimal Join order: Continuing the join chain</h2>
+<p>After we&#39;ve taken the filters, the rest of the join order doesn&#39;t matter much.</p>
+<p>Let us look at what tables we still need to join</p>
+<ul>
+<li><code>order</code></li>
+<li><code>supplier</code></li>
+<li><code>nation</code> (via <code>supplier</code>)</li>
+</ul>
+<h3 id="orders-first"><code>orders</code> First</h3>
+<p>All the databases with decent optimisers go after <code>orders</code> before the two others. 
+This makes sense, because we have a calculation we need to do: <code>EXTRACT(YEAR FROM o_orderdate)</code></p>
+<p>Since we&#39;ve reduced <code>lineitem</code> via <code>part</code> we know that a similar reduction has to occur in <code>orders</code> (because
+of the keys in the data model).
+This means we should join <code>orders</code> next and get that calculation done, we know there won&#39;t be any more
+row reductions - because from here we&#39;re joining on FK/PK relationships without further filters.</p>
+<h3 id="supplier-and-nation"><code>supplier</code> and <code>nation</code></h3>
+<p>We can only reach <code>nation</code> by going after <code>supplier</code> first.
+Whenever we see one of these &quot;go via X to get to Y&quot; it generally means there is an opportunity for a bushy join.</p>
+<p>We could join <code>nation</code> with <code>supplier</code> and then join the result of that to <code>lineitem</code>. 
+Indeed, this is what DuckDB decides to do in this fragment:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#89DDFF">    9615     10000  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> s_nationkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> n_nationkey</span></span>
+<span class="line"><span style="color:#89DDFF">      25        25  </span><span style="color:#BABED8">│ │└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> nation</span></span>
+<span class="line"><span style="color:#89DDFF">   10000     10000  </span><span style="color:#BABED8">│ </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> supplier</span></span></code></pre>
+<p>... Or we could be memory conservative at the expense of CPU time and do loop joins into <code>supplier</code> and then hash
+join to <code>nation</code> (recall that <code>nation</code> is tiny - 25 rows).
+This saves us the trouble of building a hash table on <code>supplier</code> - but it means we instead have to dig into indexes
+with loop joins (which is a lot more expensive in CPU).</p>
+<p>This is exactly what PostgreSQL does, which is probably not a surprise to you at this point:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#89DDFF">     148    245492  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> s_nationkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> n_nationkey</span></span>
+<span class="line"><span style="color:#89DDFF">      25        25  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> nation</span></span>
+<span class="line"><span style="color:#89DDFF">     148    245492  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#BABED8"> LOOP </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> s_suppkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> l_suppkey</span></span>
+<span class="line"><span style="color:#89DDFF">     148    245520  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#BABED8"> LOOP </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> o_orderkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> l_orderkey</span></span>
+<span class="line"><span style="color:#89DDFF">     148    245520  </span><span style="color:#BABED8">│ │└</span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#BABED8"> LOOP </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> l_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> ps_partkey </span><span style="color:#676E95;font-style:italic">&#x3C;---- Notice the bad estimate here</span></span>
+<span class="line"><span style="color:#89DDFF">   46920     32792  </span><span style="color:#BABED8">│ │ │└</span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> ON</span><span style="color:#BABED8"> ps_partkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> p_partkey</span></span>
+<span class="line"><span style="color:#89DDFF">   10100     10940  </span><span style="color:#BABED8">│ │ │ │└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> part </span><span style="color:#F78C6C">WHERE</span><span style="color:#BABED8"> p_name LIKE </span><span style="color:#89DDFF">'</span><span style="color:#C3E88D">%lace%</span><span style="color:#89DDFF">'</span></span>
+<span class="line"><span style="color:#89DDFF">  774192    600000  </span><span style="color:#BABED8">│ │ │ </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SCAN</span><span style="color:#BABED8"> partsupp</span></span>
+<span class="line"><span style="color:#89DDFF">   32792    229544  </span><span style="color:#BABED8">│ │ </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SEEK</span><span style="color:#BABED8"> lineitem </span><span style="color:#F78C6C">WHERE</span><span style="color:#BABED8"> ps_suppkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> l_suppkey</span></span>
+<span class="line"><span style="color:#89DDFF">  245520    245520  </span><span style="color:#BABED8">│ </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SEEK</span><span style="color:#BABED8"> orders</span></span>
+<span class="line"><span style="color:#89DDFF">  245520    245520  </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SEEK</span><span style="color:#BABED8"> supplier</span></span></code></pre>
+<p>Notice that we still end up joining 245492 times to get the <code>n_name</code> column that we need for the final aggregate.</p>
+<p>SQL Server will have none of this nonsense... Once again, it has a trick to play.</p>
+<h3 id="aggregate-before-join">Aggregate before Join</h3>
+<p>Before we go into the details of SQL Server&#39;s optimisations, consider what its query plan looks like:</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#BABED8">Estimate    Actual  Operator</span></span>
+<span class="line"><span style="color:#89DDFF">     175       175  </span><span style="color:#F78C6C">PROJECT</span><span style="color:#F78C6C"> CASE</span><span style="color:#F78C6C"> WHEN</span><span style="color:#BABED8"> globalagg1019 </span><span style="color:#89DDFF">=</span><span style="color:#F78C6C"> 0</span><span style="color:#F78C6C"> THEN</span><span style="color:#F78C6C"> NULL</span><span style="color:#F78C6C"> ELSE</span><span style="color:#BABED8"> globalagg1021 </span><span style="color:#F78C6C">END</span><span style="color:#F78C6C"> AS</span><span style="color:#BABED8"> Expr1016</span></span>
+<span class="line"><span style="color:#89DDFF">     175       175  </span><span style="color:#F78C6C">GROUP BY</span><span style="color:#F78C6C"> HASH</span><span style="color:#BABED8"> ,  </span><span style="color:#F78C6C">AGGREGATE</span><span style="color:#82AAFF"> SUM</span><span style="color:#BABED8">(partialagg1018) </span><span style="color:#F78C6C">AS</span><span style="color:#BABED8"> globalagg1019, </span><span style="color:#82AAFF">SUM</span><span style="color:#BABED8">(partialagg1020) </span><span style="color:#F78C6C">AS</span><span style="color:#BABED8"> globalagg1021</span></span>
+<span class="line"><span style="color:#89DDFF">     175       175  </span><span style="color:#F78C6C">SORT</span><span style="color:#BABED8"> n_name, Expr1014</span></span>
+<span class="line"><span style="color:#89DDFF">     175       175  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#BABED8"> MERGE </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> n_nationkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> s_nationkey   </span><span style="color:#676E95;font-style:italic">&#x3C;---- Only 175 joins here!</span></span>
+<span class="line"><span style="color:#89DDFF">      25        25  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SEEK</span><span style="color:#BABED8"> nation</span></span>
+<span class="line"><span style="color:#89DDFF">     175       175  </span><span style="color:#F78C6C">SORT</span><span style="color:#BABED8"> s_nationkey            </span><span style="color:#676E95;font-style:italic">v---- what is THIS?</span></span>
+<span class="line"><span style="color:#89DDFF">     175       175  </span><span style="color:#F78C6C">GROUP BY</span><span style="color:#F78C6C"> HASH</span><span style="color:#F78C6C"> AGGREGATE</span><span style="color:#82AAFF"> COUNT</span><span style="color:#BABED8">(Expr1017 </span><span style="color:#89DDFF">-</span><span style="color:#BABED8"> ps_supplycost </span><span style="color:#89DDFF">*</span><span style="color:#BABED8"> l_quantity) </span><span style="color:#F78C6C">AS</span><span style="color:#BABED8"> partialagg1018, ...</span></span>
+<span class="line"><span style="color:#89DDFF">   34408    245491  </span><span style="color:#F78C6C">INNER</span><span style="color:#F78C6C"> JOIN</span><span style="color:#BABED8"> MERGE </span><span style="color:#F78C6C">ON</span><span style="color:#BABED8"> o_orderkey </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> l_orderkey</span></span>
+<span class="line"><span style="color:#89DDFF"> 1500000   1499999  </span><span style="color:#BABED8">│└</span><span style="color:#F78C6C">PROJECT</span><span style="color:#82AAFF"> datepart</span><span style="color:#BABED8">(EXTRACT(YEAR FROM o_orderdate) </span><span style="color:#F78C6C">AS</span><span style="color:#BABED8"> Expr1014</span></span>
+<span class="line"><span style="color:#89DDFF"> 1500000   1499999  </span><span style="color:#BABED8">│ </span><span style="color:#F78C6C">TABLE</span><span style="color:#F78C6C"> SEEK</span><span style="color:#BABED8"> orders</span></span></code></pre>
+<p>SQL Server only does 175 joins to <code>nation</code> - as opposed to the 245K that both DuckDB and PostgreSQL does.</p>
+<p>How does it pull this off? 
+It reasons like this:</p>
+<ul>
+<li>I&#39;m eventually going to group on <code>GROUP BY nation, o_year</code></li>
+<li><code>nation</code> is an alias to <code>n_name</code> and there are only 25 of those</li>
+<li><code>o_year</code> is an alias to <code>EXTRACT(YEAR FROM o_orderdate)</code> and I know there are only 7 of those (statistics again!)</li>
+<li>That must mean that in the worst case, there are only 25 * 7 = 125 rows possible in that <code>GROUP BY</code></li>
+<li>There are also 25 unique <code>n_nationkey</code></li>
+<li>If I just group on <code>n_nationkey</code> first, then I can just join to <code>nation</code> later and get the <code>n_name</code></li>
+</ul>
+<p>This optimisation of aggregating before doing a join is relatively rare. 
+It also seems very hard for the PostgreSQL community to wrap its head around this feature that SQL Server
+has done since SQL Server 2005 (released in the year of its name).</p>
+<p>For example, see:</p>
+<ul>
+<li><a href="https://commitfest.postgresql.org/patch/1685/">CommitFest 2018</a></li>
+<li><a href="https://www.postgresql.org/message-id/CAKJS1f9kw95K2pnCKAoPmNw%3D%3D7fgjSjC-82cy1RB%2B-x-Jz0QHA%40mail.gmail.com">Partial Agg before join</a></li>
+</ul>
+<p>This aggregate before joining optimisation is often a powerful trick in analytical queries. 
+TPC-H Query 9 checks if it is present and reward SQL Server with the lowest join count.</p>
+<h2 id="summary-for-data-vaulters-and-logical-data-modellers">Summary for Data Vaulters and Logical Data modellers</h2>
+<p>At this point, I hope it should be clear that data models that require multiple columns filters to
+join two tables present a unique challenge to query optimisers.</p>
+<p>This is not a challenge easily solved — even with highly advanced optimisers like SQL Server (which has
+been tweaked and expanded for 40 years).</p>
+<p>Often, a logical data model will have composite keys — because that is what the &quot;problem domain&quot; requires.
+But surrogate keys are simply better in most cases — because they make estimation easier and joins more effective.</p>
+<p>If you absolutely <em>must</em> use composite keys, make sure you declare primary/foreign keys on the key relation
+and add statistics if your database allows it.
+Did you say you care about scaling and that the cloud is how you get it? 
+Oh, I&#39;m sorry — you are out of luck. 
+Because many of these scale-out cloud databases can&#39;t enforce such keys or even declare them.</p>
+<p>If you&#39;re a Data Vaulter, you may have seen joins of this form (for PIT tables):</p>
+<pre class="shiki material-theme-palenight" style="background-color:#292D3E;color:#babed8" tabindex="0"><code><span class="line"><span style="color:#F78C6C">JOIN</span><span style="color:#BABED8"> SAT_CUSTOMER.CUSTOMER_SK </span><span style="color:#89DDFF">=</span><span style="color:#BABED8"> All_Changes.CUSTOMER_SK </span></span>
+<span class="line"><span style="color:#F78C6C"> AND</span><span style="color:#BABED8"> All_Changes.BUSINESS_EFFECTIVE_DATETIME_KEY </span><span style="color:#89DDFF">>=</span><span style="color:#BABED8"> SAT_CUSTOMER.BUSINESS_EFFECTIVE_DATETIME_KEY </span></span>
+<span class="line"><span style="color:#F78C6C"> AND</span><span style="color:#BABED8"> All_Changes.BUSINESS_EFFECTIVE_DATETIME_KEY </span><span style="color:#89DDFF">&#x3C;</span><span style="color:#BABED8"> SAT_CUSTOMER.BUSINESS_EXPIRY_DATETIME_KEY </span></span>
+<span class="line"><span style="color:#F78C6C"> AND</span><span style="color:#BABED8"> All_Changes.LOAD_DATETIME </span><span style="color:#89DDFF">>=</span><span style="color:#BABED8"> SAT_CUSTOMER.LOAD_DATETIME  </span></span></code></pre>
+<p>Can you see the problem? The entire data model is infected with these types of join!</p>
+<p>Once again, we refer back to the wisdom of Ralph Kimball and his use of surrogate keys: they&#39;re there
+for other reasons than making the key smaller and faster. 
+They help optimisers!</p>
+<h2 id="summary-for-the-rest-of-us">Summary for the rest of us</h2>
+<p>Today in Query 9, we saw that estimating composite key joins can be challenging without composite statistics. 
+Composite statistics typically have to be added manually by a database tuner.</p>
+<p>We also saw that optimisers can save many join operations if they understand how to
+aggregate data before joining it.
+But the optimiser can only do so if it has good statistics and knowledge of the data.</p>
+<ul>
+<li><a href="tpch-q10">Continue to Query 10</a></li>
+</ul>
+<!----></article><!----><!----></main> <footer><!--[!--><!---->© 2026 Database Doctor<!--]--></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+	</body>
+</html>

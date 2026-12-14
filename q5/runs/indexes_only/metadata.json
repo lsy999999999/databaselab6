@@ -1,0 +1,39 @@
+{
+  "case": "indexes_only",
+  "started_at": "2026-12-08T19:48:23.433399+08:00",
+  "settings": {},
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 29038.53,
+      "planning_ms": 6.577,
+      "wall_seconds": 29.186106375418603,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 15529.622,
+      "planning_ms": 12.187,
+      "wall_seconds": 15.692751167342067,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 19855.907,
+      "planning_ms": 10.312,
+      "wall_seconds": 20.088989082723856,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 13137.588,
+      "planning_ms": 12.885,
+      "wall_seconds": 13.311509207822382,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 15529.622,
+  "completed_at": "2026-12-08T19:49:41.734857+08:00"
+}

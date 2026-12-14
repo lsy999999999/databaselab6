@@ -1,0 +1,58 @@
+Sort  (cost=925844.79..925845.29 rows=200 width=136)
+  Sort Key: (sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))) DESC
+  CTE eligible_orders
+    ->  WindowAgg  (cost=106010.96..117472.41 rows=458459 width=42)
+          ->  Sort  (cost=106010.94..107157.09 rows=458459 width=34)
+                Sort Key: c.c_nationkey, o.o_orderkey
+                ->  Hash Join  (cost=12286.82..62901.05 rows=458459 width=34)
+                      Hash Cond: (o.o_custkey = c.c_custkey)
+                      ->  Index Only Scan using idx_2024201568_q5_orders_1994 on orders o  (cost=0.43..37433.96 rows=2292294 width=8)
+                      ->  Hash  (cost=8536.39..8536.39 rows=300000 width=34)
+                            ->  Nested Loop  (cost=0.56..8536.39 rows=300000 width=34)
+                                  ->  Nested Loop  (cost=0.14..3.45 rows=5 width=30)
+                                        Join Filter: (r.r_regionkey = n.n_regionkey)
+                                        ->  Index Scan using nation_pkey on nation n  (cost=0.14..2.01 rows=25 width=34)
+                                        ->  Materialize  (cost=0.00..1.07 rows=1 width=4)
+                                              ->  Seq Scan on region r  (cost=0.00..1.06 rows=1 width=4)
+                                                    Filter: (r_name = 'ASIA'::bpchar)
+                                  ->  Index Only Scan using idx_2024201568_q5_customer_nation on customer c  (cost=0.43..1106.59 rows=60000 width=8)
+                                        Index Cond: (c_nationkey = n.n_nationkey)
+  CTE supplier_sets
+    ->  GroupAggregate  (cost=5270.28..5420.59 rows=25 width=36)
+          Group Key: s.s_nationkey
+          ->  Sort  (cost=5270.28..5320.28 rows=20000 width=8)
+                Sort Key: s.s_nationkey, s.s_suppkey
+                ->  Hash Join  (cost=2.51..3841.51 rows=20000 width=8)
+                      Hash Cond: (s.s_nationkey = ns.n_nationkey)
+                      ->  Seq Scan on supplier s  (cost=0.00..3264.00 rows=100000 width=8)
+                      ->  Hash  (cost=2.45..2.45 rows=5 width=4)
+                            ->  Hash Join  (cost=1.07..2.45 rows=5 width=4)
+                                  Hash Cond: (ns.n_regionkey = rs.r_regionkey)
+                                  ->  Seq Scan on nation ns  (cost=0.00..1.25 rows=25 width=8)
+                                  ->  Hash  (cost=1.06..1.06 rows=1 width=4)
+                                        ->  Seq Scan on region rs  (cost=0.00..1.06 rows=1 width=4)
+                                              Filter: (r_name = 'ASIA'::bpchar)
+  CTE eligible_pairs
+    ->  Unique  (cost=802043.57..802616.64 rows=200 width=112)
+          ->  Sort  (cost=802043.57..802186.83 rows=57307 width=112)
+                Sort Key: eligible_orders.n_name, l_1.l_orderkey, l_1.l_suppkey
+                ->  Nested Loop  (cost=1665.92..797514.47 rows=57307 width=112)
+                      ->  Merge Join  (cost=1665.36..66563.69 rows=57307 width=176)
+                            Merge Cond: (eligible_orders.c_nationkey = ss.s_nationkey)
+                            ->  GroupAggregate  (cost=1665.36..59972.84 rows=458459 width=156)
+                                  Group Key: eligible_orders.c_nationkey, eligible_orders.n_name, eligible_orders.batch_id
+                                  ->  Incremental Sort  (cost=1665.36..47365.22 rows=458459 width=120)
+                                        Sort Key: eligible_orders.c_nationkey, eligible_orders.n_name, eligible_orders.batch_id, eligible_orders.o_orderkey
+                                        Presorted Key: eligible_orders.c_nationkey
+                                        ->  CTE Scan on eligible_orders  (cost=0.00..9169.18 rows=458459 width=120)
+                            ->  Materialize  (cost=0.00..0.56 rows=25 width=36)
+                                  ->  CTE Scan on supplier_sets ss  (cost=0.00..0.50 rows=25 width=36)
+                      ->  Index Scan using lineitem_pkey on lineitem l_1  (cost=0.56..12.75 rows=1 width=8)
+                            Index Cond: ((l_orderkey = ANY ((array_agg(eligible_orders.o_orderkey ORDER BY eligible_orders.o_orderkey)))) AND (l_orderkey >= (min(eligible_orders.o_orderkey))) AND (l_orderkey <= (max(eligible_orders.o_orderkey))))
+                            Filter: (l_suppkey = ANY (ss.supplierkeys))
+  ->  GroupAggregate  (cost=0.56..327.50 rows=200 width=136)
+        Group Key: p.n_name
+        ->  Nested Loop  (cost=0.56..323.00 rows=200 width=116)
+              ->  CTE Scan on eligible_pairs p  (cost=0.00..4.00 rows=200 width=112)
+              ->  Index Scan using idx_2024201568_q5_order_supplier on lineitem l  (cost=0.56..1.58 rows=1 width=12)
+                    Index Cond: ((l_orderkey = p.l_orderkey) AND (l_suppkey = p.l_suppkey))

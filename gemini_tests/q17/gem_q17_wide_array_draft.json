@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "saved": true,
+  "query_id": "tpch_q17",
+  "synced_from_local": true,
+  "draft": {
+    "updated_at": "2026-12-10T08:37:51.159990+00:00",
+    "bytes": 1459
+  },
+  "message": "TPCH_Q17 \u5df2\u4ece\u672c\u5730\u5bb9\u5668\u72b6\u6001\u81ea\u52a8\u751f\u6210\u5e76\u4fdd\u5b58\u63d0\u4ea4\u8349\u7a3f\u3002",
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "manifest": {
+    "student_id": "2024201568",
+    "benchmark": "postgres_tpch_course",
+    "scale_factor": "tpch_sf10",
+    "indexes": [
+      {
+        "name": "idx_2024201568_q17_part_par",
+        "sql": "CREATE INDEX idx_2024201568_q17_part_par ON part (p_partkey) INCLUDE (p_name, p_mfgr, p_type, p_comment) WHERE ((p_brand = 'Brand#23'::bpchar) AND (p_container = 'MED BOX'::bpchar))\n",
+        "target_queries": [
+          "tpch_q17"
+        ],
+        "rationale": "Live student-owned index captured from local PostgreSQL for TPCH_Q17."
+      }
+    ],
+    "statistics": [],
+    "rewrites": [
+      {
+        "query_id": "tpch_q17",
+        "sql": "SELECT SUM(t.part_rev)/7.0 AS avg_yearly\nFROM part p CROSS JOIN LATERAL (\n SELECT SUM(x.ep) FILTER (WHERE x.qty<a.thresh) AS part_rev\n FROM (SELECT 0.2*AVG(l.l_quantity) AS thresh,\n array_agg(ROW(l.l_quantity,l.l_extendedprice)) AS items\n FROM lineitem l WHERE l.l_partkey=p.p_partkey) a\n CROSS JOIN LATERAL unnest(a.items) AS x(qty numeric,ep numeric)\n) t WHERE p.p_brand='Brand#23' AND p.p_container='MED BOX'\n",
+        "rationale": "Current browser SQL rewrite for TPCH_Q17."
+      }
+    ],
+    "config": "effective_cache_size = 3GB\njit = off\nmaintenance_work_mem = 512MB\nmax_parallel_workers = 2\nmax_parallel_workers_per_gather = 1\nmin_parallel_index_scan_size = 8kB\nmin_parallel_table_scan_size = 8MB\nparallel_setup_cost = 0\nparallel_tuple_cost = 0\nrandom_page_cost = 1.1\nshared_buffers = 768MB\nwork_mem = 32MB\n",
+    "notes": "Replaced from a live local-runner PostgreSQL catalog snapshot before official evaluation."
+  },
+  "text": "student_id: \"2024201568\"\nbenchmark: postgres_tpch_course\nscale_factor: tpch_sf10\nindexes:\n  - name: idx_2024201568_q17_part_par\n    sql: |\n      CREATE INDEX idx_2024201568_q17_part_par ON part (p_partkey) INCLUDE (p_name, p_mfgr, p_type, p_comment) WHERE ((p_brand = 'Brand#23'::bpchar) AND (p_container = 'MED BOX'::bpchar))\n    target_queries: [tpch_q17]\n    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q17.\nstatistics:\n  []\nrewrites:\n  - query_id: tpch_q17\n    sql: |\n      SELECT SUM(t.part_rev)/7.0 AS avg_yearly\n      FROM part p CROSS JOIN LATERAL (\n       SELECT SUM(x.ep) FILTER (WHERE x.qty<a.thresh) AS part_rev\n       FROM (SELECT 0.2*AVG(l.l_quantity) AS thresh,\n       array_agg(ROW(l.l_quantity,l.l_extendedprice)) AS items\n       FROM lineitem l WHERE l.l_partkey=p.p_partkey) a\n       CROSS JOIN LATERAL unnest(a.items) AS x(qty numeric,ep numeric)\n      ) t WHERE p.p_brand='Brand#23' AND p.p_container='MED BOX'\n    rationale: Current browser SQL rewrite for TPCH_Q17.\nconfig: |\n  effective_cache_size = 3GB\n  jit = off\n  maintenance_work_mem = 512MB\n  max_parallel_workers = 2\n  max_parallel_workers_per_gather = 1\n  min_parallel_index_scan_size = 8kB\n  min_parallel_table_scan_size = 8MB\n  parallel_setup_cost = 0\n  parallel_tuple_cost = 0\n  random_page_cost = 1.1\n  shared_buffers = 768MB\n  work_mem = 32MB\nnotes: Replaced from a live local-runner PostgreSQL catalog snapshot before official evaluation.\n",
+  "snapshot": {
+    "indexes": 1,
+    "statistics": 0,
+    "has_rewrite": true
+  }
+}

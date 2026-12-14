@@ -1,0 +1,520 @@
+[
+  {
+    "name": "window",
+    "nodes": [
+      {
+        "depth": 0,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 2,
+        "Node Type": "WindowAgg",
+        "Parallel Aware": false,
+        "Plan Rows": 56537
+      },
+      {
+        "depth": 3,
+        "Node Type": "Gather Merge",
+        "Parallel Aware": false,
+        "Workers Planned": 1,
+        "Plan Rows": 56537
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Only Scan",
+        "Parallel Aware": true,
+        "Index Name": "idx_2024201568_q17_part_filter",
+        "Plan Rows": 1109
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 34
+      }
+    ]
+  },
+  {
+    "name": "parallel_window2",
+    "nodes": [
+      {
+        "depth": 0,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 1,
+        "Node Type": "Append",
+        "Parallel Aware": false,
+        "Plan Rows": 2
+      },
+      {
+        "depth": 2,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 4,
+        "Node Type": "WindowAgg",
+        "Parallel Aware": false,
+        "Plan Rows": 270
+      },
+      {
+        "depth": 5,
+        "Node Type": "Gather Merge",
+        "Parallel Aware": false,
+        "Workers Planned": 1,
+        "Plan Rows": 270
+      },
+      {
+        "depth": 7,
+        "Node Type": "Index Only Scan",
+        "Parallel Aware": true,
+        "Index Name": "idx_2024201568_q17_part_filter",
+        "Plan Rows": 5
+      },
+      {
+        "depth": 7,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 34
+      },
+      {
+        "depth": 2,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 4,
+        "Node Type": "WindowAgg",
+        "Parallel Aware": false,
+        "Plan Rows": 270
+      },
+      {
+        "depth": 5,
+        "Node Type": "Gather Merge",
+        "Parallel Aware": false,
+        "Workers Planned": 1,
+        "Plan Rows": 270
+      },
+      {
+        "depth": 7,
+        "Node Type": "Index Only Scan",
+        "Parallel Aware": true,
+        "Index Name": "idx_2024201568_q17_part_filter",
+        "Plan Rows": 5
+      },
+      {
+        "depth": 7,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 34
+      }
+    ]
+  },
+  {
+    "name": "parallel_twopass2",
+    "nodes": [
+      {
+        "depth": 0,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 1,
+        "Node Type": "Append",
+        "Parallel Aware": false,
+        "Plan Rows": 2
+      },
+      {
+        "depth": 2,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 4,
+        "Node Type": "Gather",
+        "Parallel Aware": false,
+        "Workers Planned": 1,
+        "Plan Rows": 9
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Only Scan",
+        "Parallel Aware": true,
+        "Index Name": "idx_2024201568_q17_part_filter",
+        "Plan Rows": 5
+      },
+      {
+        "depth": 4,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 5,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 6,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 34
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 11
+      },
+      {
+        "depth": 2,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 4,
+        "Node Type": "Gather",
+        "Parallel Aware": false,
+        "Workers Planned": 1,
+        "Plan Rows": 9
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Only Scan",
+        "Parallel Aware": true,
+        "Index Name": "idx_2024201568_q17_part_filter",
+        "Plan Rows": 5
+      },
+      {
+        "depth": 4,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 5,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 6,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 34
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 11
+      }
+    ]
+  },
+  {
+    "name": "parallel_arrayrecord2",
+    "nodes": [
+      {
+        "depth": 0,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 1,
+        "Node Type": "Append",
+        "Parallel Aware": false,
+        "Plan Rows": 2
+      },
+      {
+        "depth": 2,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 5,
+        "Node Type": "Gather",
+        "Parallel Aware": false,
+        "Workers Planned": 1,
+        "Plan Rows": 9
+      },
+      {
+        "depth": 6,
+        "Node Type": "Index Only Scan",
+        "Parallel Aware": true,
+        "Index Name": "idx_2024201568_q17_part_filter",
+        "Plan Rows": 5
+      },
+      {
+        "depth": 5,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 6,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 34
+      },
+      {
+        "depth": 4,
+        "Node Type": "Function Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 3
+      },
+      {
+        "depth": 2,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 5,
+        "Node Type": "Gather",
+        "Parallel Aware": false,
+        "Workers Planned": 1,
+        "Plan Rows": 9
+      },
+      {
+        "depth": 6,
+        "Node Type": "Index Only Scan",
+        "Parallel Aware": true,
+        "Index Name": "idx_2024201568_q17_part_filter",
+        "Plan Rows": 5
+      },
+      {
+        "depth": 5,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 6,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 34
+      },
+      {
+        "depth": 4,
+        "Node Type": "Function Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 3
+      }
+    ]
+  },
+  {
+    "name": "group_array_record",
+    "nodes": [
+      {
+        "depth": 0,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 1,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Sorted",
+        "Parallel Aware": false,
+        "Plan Rows": 1885
+      },
+      {
+        "depth": 2,
+        "Node Type": "Gather Merge",
+        "Parallel Aware": false,
+        "Workers Planned": 1,
+        "Plan Rows": 56537
+      },
+      {
+        "depth": 4,
+        "Node Type": "Index Only Scan",
+        "Parallel Aware": true,
+        "Index Name": "idx_2024201568_q17_part_filter",
+        "Plan Rows": 1109
+      },
+      {
+        "depth": 4,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 34
+      },
+      {
+        "depth": 2,
+        "Node Type": "Function Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 3
+      }
+    ]
+  },
+  {
+    "name": "group_array_inline",
+    "nodes": [
+      {
+        "depth": 0,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 2,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Sorted",
+        "Parallel Aware": false,
+        "Plan Rows": 1885
+      },
+      {
+        "depth": 3,
+        "Node Type": "Gather Merge",
+        "Parallel Aware": false,
+        "Workers Planned": 1,
+        "Plan Rows": 56537
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Only Scan",
+        "Parallel Aware": true,
+        "Index Name": "idx_2024201568_q17_part_filter",
+        "Plan Rows": 1109
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 34
+      },
+      {
+        "depth": 2,
+        "Node Type": "Function Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 3
+      }
+    ]
+  },
+  {
+    "name": "means_lateral",
+    "nodes": [
+      {
+        "depth": 0,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 1,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Finalize",
+        "Strategy": "Sorted",
+        "Parallel Aware": false,
+        "Plan Rows": 1885
+      },
+      {
+        "depth": 2,
+        "Node Type": "Gather Merge",
+        "Parallel Aware": false,
+        "Workers Planned": 1,
+        "Plan Rows": 1885
+      },
+      {
+        "depth": 3,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Partial",
+        "Strategy": "Sorted",
+        "Parallel Aware": false,
+        "Plan Rows": 1885
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Only Scan",
+        "Parallel Aware": true,
+        "Index Name": "idx_2024201568_q17_part_filter",
+        "Plan Rows": 1109
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 34
+      },
+      {
+        "depth": 2,
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Strategy": "Plain",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "depth": 3,
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+        "Plan Rows": 11
+      }
+    ]
+  }
+]

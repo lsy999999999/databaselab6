@@ -1,0 +1,413 @@
+[
+  {
+    "name": "original",
+    "nodes": [
+      {
+        "depth": 0,
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 1,
+        "Node Type": "Sort",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 2,
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Simple",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 3,
+        "Node Type": "Sort",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 4,
+        "Node Type": "Nested Loop",
+        "Join Type": "Semi",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 5,
+        "Node Type": "Gather",
+        "Plan Rows": 1,
+        "Parallel Aware": false,
+        "Workers Planned": 1
+      },
+      {
+        "depth": 6,
+        "Node Type": "Nested Loop",
+        "Join Type": "Anti",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 7,
+        "Node Type": "Hash Join",
+        "Join Type": "Inner",
+        "Plan Rows": 228840,
+        "Parallel Aware": true
+      },
+      {
+        "depth": 8,
+        "Node Type": "Index Only Scan",
+        "Relation Name": "orders",
+        "Alias": "orders",
+        "Index Name": "idx_2024201568_q21_finished",
+        "Plan Rows": 4340588,
+        "Parallel Aware": true
+      },
+      {
+        "depth": 8,
+        "Node Type": "Hash",
+        "Plan Rows": 465185,
+        "Parallel Aware": true
+      },
+      {
+        "depth": 9,
+        "Node Type": "Nested Loop",
+        "Join Type": "Inner",
+        "Plan Rows": 465185,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 10,
+        "Node Type": "Hash Join",
+        "Join Type": "Inner",
+        "Plan Rows": 2353,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 11,
+        "Node Type": "Seq Scan",
+        "Relation Name": "supplier",
+        "Alias": "supplier",
+        "Plan Rows": 58824,
+        "Parallel Aware": true
+      },
+      {
+        "depth": 11,
+        "Node Type": "Hash",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 12,
+        "Node Type": "Seq Scan",
+        "Relation Name": "nation",
+        "Alias": "nation",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 10,
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "l1",
+        "Index Name": "idx_2024201568_q21_late_supplier",
+        "Plan Rows": 198,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 7,
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "l3",
+        "Index Name": "idx_2024201568_q21_order_cover",
+        "Plan Rows": 48,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "l2",
+        "Index Name": "idx_2024201568_q21_order_cover",
+        "Plan Rows": 144,
+        "Parallel Aware": false
+      }
+    ]
+  },
+  {
+    "name": "supplier_counts",
+    "nodes": [
+      {
+        "depth": 0,
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 1,
+        "Node Type": "Sort",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 2,
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Simple",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 3,
+        "Node Type": "Sort",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 4,
+        "Node Type": "Nested Loop",
+        "Join Type": "Inner",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 5,
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Simple",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 6,
+        "Node Type": "Hash Join",
+        "Join Type": "Inner",
+        "Plan Rows": 4000,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 7,
+        "Node Type": "Seq Scan",
+        "Relation Name": "supplier",
+        "Alias": "sk",
+        "Plan Rows": 100000,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 7,
+        "Node Type": "Hash",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 8,
+        "Node Type": "Seq Scan",
+        "Relation Name": "nation",
+        "Alias": "n",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 6,
+        "Node Type": "Nested Loop",
+        "Join Type": "Inner",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 7,
+        "Node Type": "Nested Loop",
+        "Join Type": "Semi",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 8,
+        "Node Type": "Nested Loop",
+        "Join Type": "Anti",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 9,
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "l1",
+        "Index Name": "idx_2024201568_q21_late_supplier",
+        "Plan Rows": 1977,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 9,
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "l3",
+        "Index Name": "idx_2024201568_q21_order_cover",
+        "Plan Rows": 48,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 8,
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "l2",
+        "Index Name": "idx_2024201568_q21_order_cover",
+        "Plan Rows": 144,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 7,
+        "Node Type": "Index Only Scan",
+        "Relation Name": "orders",
+        "Alias": "o",
+        "Index Name": "idx_2024201568_q21_finished",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Scan",
+        "Relation Name": "supplier",
+        "Alias": "s",
+        "Index Name": "supplier_pkey",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      }
+    ]
+  },
+  {
+    "name": "lateral_stats",
+    "nodes": [
+      {
+        "depth": 0,
+        "Node Type": "Limit",
+        "Plan Rows": 100,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 1,
+        "Node Type": "Sort",
+        "Plan Rows": 973,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 2,
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Simple",
+        "Plan Rows": 973,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 3,
+        "Node Type": "Sort",
+        "Plan Rows": 973,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 4,
+        "Node Type": "Nested Loop",
+        "Join Type": "Inner",
+        "Plan Rows": 973,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 5,
+        "Node Type": "Aggregate",
+        "Strategy": "Sorted",
+        "Partial Mode": "Simple",
+        "Plan Rows": 973,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 6,
+        "Node Type": "Hash Join",
+        "Join Type": "Inner",
+        "Plan Rows": 4000,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 7,
+        "Node Type": "Seq Scan",
+        "Relation Name": "supplier",
+        "Alias": "sk",
+        "Plan Rows": 100000,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 7,
+        "Node Type": "Hash",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 8,
+        "Node Type": "Seq Scan",
+        "Relation Name": "nation",
+        "Alias": "n",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 6,
+        "Node Type": "Nested Loop",
+        "Join Type": "Inner",
+        "Plan Rows": 973,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 7,
+        "Node Type": "Nested Loop",
+        "Join Type": "Inner",
+        "Plan Rows": 973,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 8,
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "l1",
+        "Index Name": "idx_2024201568_q21_late_supplier",
+        "Plan Rows": 1977,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 8,
+        "Node Type": "Index Only Scan",
+        "Relation Name": "orders",
+        "Alias": "o",
+        "Index Name": "idx_2024201568_q21_finished",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 7,
+        "Node Type": "Aggregate",
+        "Strategy": "Plain",
+        "Partial Mode": "Simple",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 8,
+        "Node Type": "Index Only Scan",
+        "Relation Name": "lineitem",
+        "Alias": "x",
+        "Index Name": "idx_2024201568_q21_order_cover",
+        "Plan Rows": 144,
+        "Parallel Aware": false
+      },
+      {
+        "depth": 5,
+        "Node Type": "Index Scan",
+        "Relation Name": "supplier",
+        "Alias": "s",
+        "Index Name": "supplier_pkey",
+        "Plan Rows": 1,
+        "Parallel Aware": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "state": "awaiting_user_q5_hashaggregate_waiver",
+  "q21_2a_official_score": 98.12,
+  "q17_parallel_append_gate": false,
+  "q21_2b_parallel_streaming_gate": false,
+  "q5_partial_aggregate_strategy": "Sorted",
+  "q5_official_submission_made": false,
+  "q9_no_new_submission": true,
+  "total_best_score": 384.68,
+  "q5_best_environment_restored": {
+    "current_local_query": "tpch_q5",
+    "score": 92.67,
+    "catalog_and_22_settings_match_best": true,
+    "signed_draft_valid": true
+  },
+  "verified_at": "2026-12-11T03:16:39.315337+08:00"
+}

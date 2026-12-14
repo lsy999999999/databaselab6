@@ -1,0 +1,8 @@
+{
+  "student_id": "2024201568",
+  "query_id": "tpch_q17",
+  "path": "/app/submissions/demo_s001/tuning_manifest.yaml",
+  "text": "student_id: \"2024201568\"\nbenchmark: postgres_tpch_course\nscale_factor: tpch_sf10\nindexes: []\nstatistics: []\nrewrites: []\nnotes: PostgreSQL 17 course submission draft.\n",
+  "draft": false,
+  "synced_from_local": false
+}

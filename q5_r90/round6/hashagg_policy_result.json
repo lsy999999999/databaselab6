@@ -1,0 +1,6 @@
+{
+  "accepted": false,
+  "summary": "课程接口拒绝enable_sort；会话计划/正确性筛选完成，但不能作为官方配置提交。未绕过，最高分环境保持。",
+  "error": "HTTP 400: {\"ok\": false, \"error\": \"Parameter 'enable_sort' is not allowed.\"}",
+  "actual_enable_sort": "on"
+}

@@ -1,0 +1,38 @@
+{
+  "query_id": "tpch_q5",
+  "official_score": 92.16,
+  "target_score": 90,
+  "target_reached": true,
+  "status": "round5_completed_target_reached",
+  "task_id": "judge_BsgQY-M5DoKsl0em",
+  "completed_at": "2026-12-09T04:23:39.362060+00:00",
+  "timing": {
+    "amortized_setup_seconds": 0.5235703749999999,
+    "baseline_seconds": 73.403864,
+    "effective_seconds": 1.9956333749999997,
+    "effective_speedup": 36.78223912245405,
+    "index_build_seconds": 104.714075,
+    "measured_runs_ms": [
+      1488.165,
+      1467.259,
+      1456.768,
+      1472.959,
+      1472.063
+    ],
+    "raw_speedup": 49.86462128319236,
+    "setup_amortization_runs": 200,
+    "setup_seconds": 104.714075,
+    "speedup": 49.86462128319236,
+    "statistics_build_seconds": 0.0,
+    "tuned_seconds": 1.472063,
+    "warmup_ms": 11952.657
+  },
+  "files": {
+    "sql": "round3/double_initarray.sql",
+    "config": "round5/buffers32.conf",
+    "manifest": "r5_buffers32_manifest.yaml",
+    "official_receipt": "official_result_18_raw.json",
+    "equivalence": "r5_buffers32_equivalence.json"
+  },
+  "local_state": "Round5 complete. Local actual settings (including post-restart cache), original narrow index and platform draft match highest official candidate; exact Decimal and manifest checks passed. No pending official task."
+}

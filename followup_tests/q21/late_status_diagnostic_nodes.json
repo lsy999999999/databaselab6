@@ -1,0 +1,231 @@
+[
+  {
+    "depth": 0,
+    "Node Type": "Limit",
+    "Actual Rows": 100,
+    "Actual Loops": 1,
+    "Shared Hit Blocks": 5310797,
+    "Shared Read Blocks": 1970121,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 1,
+    "Node Type": "Sort",
+    "Actual Rows": 100,
+    "Actual Loops": 1,
+    "Shared Hit Blocks": 5310797,
+    "Shared Read Blocks": 1970121,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 2,
+    "Node Type": "Aggregate",
+    "Actual Rows": 4009,
+    "Actual Loops": 1,
+    "Shared Hit Blocks": 5310791,
+    "Shared Read Blocks": 1970121,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 3,
+    "Node Type": "Sort",
+    "Actual Rows": 4009,
+    "Actual Loops": 1,
+    "Shared Hit Blocks": 5310791,
+    "Shared Read Blocks": 1970121,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 4,
+    "Node Type": "Nested Loop",
+    "Actual Rows": 4009,
+    "Actual Loops": 1,
+    "Shared Hit Blocks": 5310791,
+    "Shared Read Blocks": 1970121,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 5,
+    "Node Type": "Aggregate",
+    "Actual Rows": 4009,
+    "Actual Loops": 1,
+    "Shared Hit Blocks": 5300906,
+    "Shared Read Blocks": 1967979,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 6,
+    "Node Type": "Sort",
+    "Actual Rows": 39448,
+    "Actual Loops": 1,
+    "Shared Hit Blocks": 5300906,
+    "Shared Read Blocks": 1967979,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 7,
+    "Node Type": "Nested Loop",
+    "Actual Rows": 39448,
+    "Actual Loops": 1,
+    "Rows Removed by Join Filter": 42313,
+    "Shared Hit Blocks": 5300903,
+    "Shared Read Blocks": 1967979,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 8,
+    "Node Type": "Nested Loop",
+    "Actual Rows": 66378,
+    "Actual Loops": 1,
+    "Shared Hit Blocks": 5155432,
+    "Shared Read Blocks": 1781230,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 9,
+    "Node Type": "Gather",
+    "Actual Rows": 135716,
+    "Actual Loops": 1,
+    "Shared Hit Blocks": 4898899,
+    "Shared Read Blocks": 1494899,
+    "Workers Launched": 1,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 10,
+    "Node Type": "Nested Loop",
+    "Actual Rows": 67858,
+    "Actual Loops": 2,
+    "Shared Hit Blocks": 4898899,
+    "Shared Read Blocks": 1494899,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 11,
+    "Node Type": "Nested Loop",
+    "Actual Rows": 761183,
+    "Actual Loops": 2,
+    "Shared Hit Blocks": 152159,
+    "Shared Read Blocks": 10643,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 12,
+    "Node Type": "Hash Join",
+    "Actual Rows": 2005,
+    "Actual Loops": 2,
+    "Shared Hit Blocks": 32,
+    "Shared Read Blocks": 2264,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 13,
+    "Node Type": "Seq Scan",
+    "Alias": "sk",
+    "Actual Rows": 50000,
+    "Actual Loops": 2,
+    "Shared Hit Blocks": 0,
+    "Shared Read Blocks": 2264,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 13,
+    "Node Type": "Hash",
+    "Actual Rows": 1,
+    "Actual Loops": 2,
+    "Shared Hit Blocks": 2,
+    "Shared Read Blocks": 0,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 14,
+    "Node Type": "Seq Scan",
+    "Alias": "n",
+    "Actual Rows": 1,
+    "Actual Loops": 2,
+    "Rows Removed by Filter": 24,
+    "Shared Hit Blocks": 2,
+    "Shared Read Blocks": 0,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 12,
+    "Node Type": "Index Only Scan",
+    "Alias": "l1",
+    "Index Name": "idx_2024201568_q21_late_supplier",
+    "Actual Rows": 380,
+    "Actual Loops": 4010,
+    "Shared Hit Blocks": 152127,
+    "Shared Read Blocks": 8379,
+    "Heap Fetches": 0,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 11,
+    "Node Type": "Index Only Scan",
+    "Alias": "l3",
+    "Index Name": "idx_2024201568_q21_late_order",
+    "Actual Rows": 1,
+    "Actual Loops": 1522366,
+    "Rows Removed by Filter": 0,
+    "Shared Hit Blocks": 4746740,
+    "Shared Read Blocks": 1484256,
+    "Heap Fetches": 0,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 9,
+    "Node Type": "Index Scan",
+    "Alias": "o",
+    "Index Name": "orders_pkey",
+    "Actual Rows": 0,
+    "Actual Loops": 135716,
+    "Rows Removed by Filter": 1,
+    "Shared Hit Blocks": 256533,
+    "Shared Read Blocks": 286331,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 8,
+    "Node Type": "Index Scan",
+    "Alias": "l2",
+    "Index Name": "lineitem_pkey",
+    "Actual Rows": 1,
+    "Actual Loops": 66378,
+    "Shared Hit Blocks": 145471,
+    "Shared Read Blocks": 186749,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  {
+    "depth": 5,
+    "Node Type": "Index Scan",
+    "Alias": "s",
+    "Index Name": "supplier_pkey",
+    "Actual Rows": 1,
+    "Actual Loops": 4009,
+    "Shared Hit Blocks": 9885,
+    "Shared Read Blocks": 2142,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  }
+]

@@ -1,0 +1,173 @@
+[
+  {
+    "Node Type": "Sort",
+    "Plan Rows": 25,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Partial Mode": "Simple",
+    "Plan Rows": 25,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Sort",
+    "Plan Rows": 25,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Hash Join",
+    "Plan Rows": 25,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Partial Mode": "Finalize",
+    "Plan Rows": 25,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Hash Join",
+    "Plan Rows": 5,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Seq Scan",
+    "Plan Rows": 25,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Hash",
+    "Plan Rows": 1,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Seq Scan",
+    "Plan Rows": 1,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Hash Join",
+    "Plan Rows": 5,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Seq Scan",
+    "Plan Rows": 25,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Hash",
+    "Plan Rows": 1,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Seq Scan",
+    "Plan Rows": 1,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Gather Merge",
+    "Plan Rows": 25,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Partial Mode": "Partial",
+    "Plan Rows": 25,
+    "Parallel Aware": false,
+    "below_gather": true
+  },
+  {
+    "Node Type": "Sort",
+    "Plan Rows": 2661,
+    "Parallel Aware": false,
+    "below_gather": true
+  },
+  {
+    "Node Type": "Hash Join",
+    "Plan Rows": 2661,
+    "Parallel Aware": true,
+    "below_gather": true
+  },
+  {
+    "Node Type": "Nested Loop",
+    "Plan Rows": 200816,
+    "Parallel Aware": false,
+    "below_gather": true
+  },
+  {
+    "Node Type": "Hash Join",
+    "Plan Rows": 451942,
+    "Parallel Aware": true,
+    "below_gather": true
+  },
+  {
+    "Node Type": "Index Only Scan",
+    "Index Name": "idx_2024201568_q5_orders_1994",
+    "Plan Rows": 1348408,
+    "Parallel Aware": true,
+    "below_gather": true
+  },
+  {
+    "Node Type": "Hash",
+    "Plan Rows": 295736,
+    "Parallel Aware": true,
+    "below_gather": true
+  },
+  {
+    "Node Type": "Index Only Scan",
+    "Index Name": "idx_2024201568_q5_customer_nation",
+    "Plan Rows": 295736,
+    "Parallel Aware": true,
+    "below_gather": true
+  },
+  {
+    "Node Type": "Index Only Scan",
+    "Index Name": "idx_2024201568_q5_line_cover",
+    "Plan Rows": 16,
+    "Parallel Aware": false,
+    "below_gather": true
+  },
+  {
+    "Node Type": "Hash",
+    "Plan Rows": 19716,
+    "Parallel Aware": true,
+    "below_gather": true
+  },
+  {
+    "Node Type": "Seq Scan",
+    "Plan Rows": 19716,
+    "Parallel Aware": true,
+    "below_gather": true
+  },
+  {
+    "Node Type": "Hash",
+    "Plan Rows": 25,
+    "Parallel Aware": false,
+    "below_gather": false
+  },
+  {
+    "Node Type": "Seq Scan",
+    "Plan Rows": 25,
+    "Parallel Aware": false,
+    "below_gather": false
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "case": "A",
+    "settings": {
+      "random_page_cost": "0.1",
+      "cpu_tuple_cost": "0.001",
+      "cpu_index_tuple_cost": "0.001",
+      "cpu_operator_cost": "0.001"
+    },
+    "cost": 187361.69,
+    "lineitem_scans": [
+      {
+        "type": "Index Only Scan",
+        "condition": null
+      }
+    ],
+    "jit": {
+      "Functions": 41,
+      "Options": {
+        "Inlining": false,
+        "Optimization": false,
+        "Expressions": true,
+        "Deforming": true
+      }
+    }
+  },
+  {
+    "case": "B",
+    "settings": {
+      "random_page_cost": "0.1",
+      "cpu_tuple_cost": "0.001",
+      "cpu_index_tuple_cost": "0.0001",
+      "cpu_operator_cost": "0.001"
+    },
+    "cost": 129697.93,
+    "lineitem_scans": [
+      {
+        "type": "Index Only Scan",
+        "condition": null
+      }
+    ],
+    "jit": {
+      "Functions": 38,
+      "Options": {
+        "Inlining": false,
+        "Optimization": false,
+        "Expressions": true,
+        "Deforming": true
+      }
+    }
+  },
+  {
+    "case": "C",
+    "settings": {
+      "random_page_cost": "0.1",
+      "cpu_tuple_cost": "0.005",
+      "cpu_index_tuple_cost": "0.0001",
+      "cpu_operator_cost": "0.0001"
+    },
+    "cost": 240058.93,
+    "lineitem_scans": [
+      {
+        "type": "Index Only Scan",
+        "condition": null
+      }
+    ],
+    "jit": {
+      "Functions": 40,
+      "Options": {
+        "Inlining": false,
+        "Optimization": false,
+        "Expressions": true,
+        "Deforming": true
+      }
+    }
+  },
+  {
+    "case": "D",
+    "settings": {
+      "random_page_cost": "0.1",
+      "cpu_tuple_cost": "0.002",
+      "cpu_index_tuple_cost": "0.001",
+      "cpu_operator_cost": "0.0005"
+    },
+    "cost": 201931.9,
+    "lineitem_scans": [
+      {
+        "type": "Index Only Scan",
+        "condition": null
+      }
+    ],
+    "jit": {
+      "Functions": 41,
+      "Options": {
+        "Inlining": false,
+        "Optimization": false,
+        "Expressions": true,
+        "Deforming": true
+      }
+    }
+  },
+  {
+    "case": "E",
+    "settings": {
+      "random_page_cost": "0.1",
+      "cpu_tuple_cost": "0.005",
+      "cpu_index_tuple_cost": "0.0001",
+      "cpu_operator_cost": "0.0005"
+    },
+    "cost": 263953.22,
+    "lineitem_scans": [
+      {
+        "type": "Index Only Scan",
+        "condition": null
+      }
+    ],
+    "jit": {
+      "Functions": 40,
+      "Options": {
+        "Inlining": false,
+        "Optimization": false,
+        "Expressions": true,
+        "Deforming": true
+      }
+    }
+  },
+  {
+    "case": "F",
+    "settings": {
+      "random_page_cost": "0.1",
+      "cpu_tuple_cost": "0.01",
+      "cpu_index_tuple_cost": "0.0001",
+      "cpu_operator_cost": "0.0001"
+    },
+    "cost": 434152.93,
+    "lineitem_scans": [
+      {
+        "type": "Index Only Scan",
+        "condition": null
+      }
+    ],
+    "jit": {
+      "Functions": 40,
+      "Options": {
+        "Inlining": false,
+        "Optimization": false,
+        "Expressions": true,
+        "Deforming": true
+      }
+    }
+  }
+]

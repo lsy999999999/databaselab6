@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "query_id": "tpch_q5",
+  "submission_id": "sub_2024201568_tpch_q5_8de033ea",
+  "task_id": "judge__cTlg2dm1mHV6VM1",
+  "node_id": "judge-class2",
+  "official_score": 78.48,
+  "historical_best_score": 78.48,
+  "full_mark_threshold": 60,
+  "correctness_passed": true,
+  "timing": {
+    "amortized_setup_seconds": 0.8419533700000001,
+    "baseline_seconds": 73.403864,
+    "effective_seconds": 2.87785737,
+    "effective_speedup": 25.506428763702072,
+    "index_build_seconds": 134.78899,
+    "measured_runs_ms": [
+      2117.591,
+      2046.12,
+      2035.904,
+      1996.434,
+      2006.314
+    ],
+    "raw_speedup": 36.05467841312753,
+    "setup_amortization_runs": 200,
+    "setup_seconds": 168.39067400000002,
+    "speedup": 36.05467841312753,
+    "statistics_build_seconds": 33.601684,
+    "tuned_seconds": 2.035904,
+    "warmup_ms": 12937.994
+  },
+  "submitted_manifest": "final_manifest.yaml",
+  "sql": "final.sql",
+  "indexes": "final_indexes.sql",
+  "config": "final.conf",
+  "statistics": "final_statistics.sql",
+  "completed_at": "2026-12-08T12:15:04.556185+00:00",
+  "comparison_note": "Earlier official submissions ran on judge-class3; the successful final submission ran on judge-class2. Differences between submissions do not isolate a single optimization effect."
+}

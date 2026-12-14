@@ -1,0 +1,218 @@
+你现在的总分已经是 **378.98 / 400**（全员 4 题均远超 60 分满分线），离理论极限 **400.00 分**只差 **21.02 分**。
+
+先提醒一个小细节：你刚上传的 8 个 Markdown 文件里有重复——`REPORT_CN.md`、`(1)`、`(2)` 三份全是 **Q21（97.18）**，`(3)`～`(7)` 五份全是 **Q5 第四轮（90.16）**，缺少 **Q5 第五轮（92.67）**、**Q17（92.50）**、**Q9（96.63）** 的进度文档，以及四题最终的 SQL / 索引 DDL / `.conf`。
+
+下面我先按官方计分公式把**每道题冲到 100.00 分精确还差多少毫秒**算清楚，再结合 PostgreSQL 17 底层机制和 2 vCPU / 4 GiB 约束，给你一套能直接把四题推向满分的突破方案。
+
+---
+
+## 一、冲刺 400 分的精确数学账本
+
+根据官方计分公式，单题拿到 **100.00 分**需要满足有效加速比 $S_{100} = T_q^{(5/3)^{2/3}} \approx T_q^{1.40572}$。结合页面当前四题得分与各题基线，换算出每道题的**当前有效耗时**与**100 分门槛**如下：
+
+| 题目 | 当前分 / 有效耗时 | 100 分门槛 / 差距 |
+| --- | --- | --- |
+| **Q21** | 97.18（3.669 s） | ≤ 3.415 s（**差 0.254 s**） |
+| **Q9** | 96.63（~7.815 s） | ≤ 7.404 s（**差 0.411 s**） |
+| **Q5** | 92.67（~1.97 s） | ≤ 1.631 s（**差 ~0.34 s**） |
+| **Q17** | 92.50（~85.2 ms） | ≤ 60.6 ms（**差 ~24.6 ms**） |
+
+> 换算系数极其关键：因为 $N_q = 200$，**建索引每省 20 秒 = 有效耗时直降 0.10 秒**；而在 **Q17** 这种几十毫秒的题里，**建索引多花 1 秒 = 吃掉 5 ms 有效耗时**。
+> 
+> 
+
+---
+
+## 二、四题逐一冲 100 分的核心突破方案
+
+按**拿满分把握度从高到低**排序：
+
+### 1. TPC-H Q21（97.18 → 100.00，只差 0.254 s，最稳拿满）
+
+你们的 Q21 诊断报告已经把瓶颈暴露得很彻底了：
+
+* 热执行中位 **2.719 s**，但建索引高达 **190.055 s**，摊销吃掉了整整 **0.950 s**；
+* 反连接（`NOT EXISTS`）做 734,523 次探测时读了 **220,982 块（~1.77 GB）**，过滤后只剩 **66,378 行** 进入后续半连接（`EXISTS`）。
+
+
+
+**突破点 ①：把 6,000 万行 4 列全表覆盖索引，砍成 2 列局部索引（一刀直省 0.6～0.9 s）**
+
+* 目前那张 `lineitem(l_orderkey, l_suppkey, l_commitdate, l_receiptdate)`（或 `INCLUDE` 两列日期）索引了全部 6,000 万行、4 个字段，体积 ~2.2 GB，光建它就要 ~105～115 秒。
+* 但仔细看数据流：反连接过滤完只剩 **66,378 行**！根本不需要为了最后 6.6 万次半连接去建一张 6,000 万行的全表大索引。
+* **改法**：
+1. 删掉 6,000 万行全表覆盖索引，换成**仅 2 列的晚到行局部索引**：
+```sql
+CREATE INDEX idx_2024201568_q21_late_ord_supp
+ON lineitem (l_orderkey, l_suppkey)
+WHERE l_receiptdate > l_commitdate;
+
+```
+
+
+只含约 3,790 万行、仅两个 `int4` 列（体积从 ~2.2 GB 砍到 **~900 MB**），建索引耗时直降 **55～65 秒**（**仅摊销就省 0.28～0.33 s，单这一项就够跨过 100 分线**）；同时反连接读页从 22.1 万块腰斩到 **~11 万块**，热执行还能再快 0.4～0.7 s。
+2. 最后剩下的 **66,378 行** 做 `EXISTS` 半连接，直接走**课程内置免费主键 `lineitem_pkey (l_orderkey, l_linenumber)**`（0 建索引摊销）。由于 TPC-H 的 `lineitem` 物理堆表按 `l_orderkey` 顺序聚簇，同一订单的 1～7 条明细基本在同一页，6.6 万行按 `l_orderkey` 有序流做并行探查只需 ~0.2～0.4 s，净赚超过 **0.6 s**。
+
+
+
+**突破点 ②：提交你们已准备但未测的 `shared_buffers = 32MB / 64MB**`
+
+* 你们把 `shared_buffers` 从 512MB 降到 128MB 就从 92.91 跳到 97.18，`cache32.conf` 准备了但没提。配合上面 900 MB 的局部索引，工作集总计约 1.1 GB，分别测一下 `64MB`（最大化 OS 页缓存）和 `jit = off`，大概率直接锁死 **100.00**。
+
+
+
+---
+
+### 2. TPC-H Q17（92.50 → 100.00，只差 ~24.6 ms，毫秒级手术）
+
+Q17 的 100 分门槛是 **60.6 ms**，每一毫秒都必须抠到内核层。在 4 GiB 容器里，**Q17 的内存策略必须和 Q5 / Q21 / Q9 完全相反**：
+
+1. **反直觉核心：`shared_buffers = 1GB`（不要用 128MB/64MB！）**
+* `p_brand = 'Brand#23' AND p_container = 'MED BOX'` 仅命中约 2,000 个 `part`，对应约 60,000 行 `lineitem`，最多覆盖约 5～6 万个堆页（**~450 MB**）。
+* **这 450 MB 能 100% 装进 `shared_buffers = 1GB**`（上限为 1GB）！如果沿用 128MB，每次热启动都要把这 5～6 万页反复通过 `pread()` 从 OS 页缓存拷贝进 PG 缓冲池，白白烧掉 **25～45 ms** 系统调用开销；拉满 `shared_buffers = 1GB` 后，热跑全程 `shared read = 0`，单这一项就可能直接抹平 24.6 ms 的差距。
+
+
+
+
+2. **强制关闭 `jit = off**`
+* PostgreSQL 17 默认开启 JIT（`jit_above_cost = 100000`）。Q17 这种总耗时几十毫秒的查询一旦触发 LLVM 编译，每次执行都会白白浪费 **15～40 ms**。务必确认 `jit = off`。
+
+
+3. **只建极小 `part` 局部索引，绝不在 `lineitem` 上自建索引**
+* `lineitem` 复用免费内置索引 `dbqo_baseline_lineitem_partkey_idx`（0 摊销）。
+
+
+* `part` 上建局部索引（如果你之前建的是全表 200 万行索引，会白白浪费 15～25 ms 摊销）：
+```sql
+CREATE INDEX idx_2024201568_q17_part
+ON part (p_partkey)
+WHERE p_brand = 'Brand#23' AND p_container = 'MED BOX';
+
+```
+
+
+只有 ~2,000 行，建索引约 0.3～0.5 s（摊销仅 **~2 ms**）。
+
+
+4. **并行 `LATERAL` 单趟窗口改写（打通 2 vCPU 并行）**
+* 普通 `AVG(l_quantity) OVER (PARTITION BY l_partkey)` 在 PG17 中 `WindowAgg` 难以并行；改成对 `part` 并行扫描 + `CROSS JOIN LATERAL` 单趟扫描 `lineitem`（每个 `p_partkey` 仅 30 行，`OVER ()` 无需分区排序），同时把 `min_parallel_index_scan_size = 0`、`parallel_setup_cost = 0`、`parallel_tuple_cost = 0` 调低（否则 PG 看到 `part` 索引太小会拒绝开并行）：
+```sql
+SELECT SUM(t.part_rev) / 7.0 AS avg_yearly
+FROM part p
+CROSS JOIN LATERAL (
+  SELECT SUM(s.l_extendedprice) AS part_rev
+  FROM (
+    SELECT l.l_quantity, l.l_extendedprice,
+           0.2 * AVG(l.l_quantity) OVER () AS q_thresh
+    FROM lineitem l
+    WHERE l.l_partkey = p.p_partkey
+  ) s
+  WHERE s.l_quantity < s.q_thresh
+) t
+WHERE p.p_brand = 'Brand#23'
+  AND p.p_container = 'MED BOX';
+
+```
+
+
+* （在「④ 数据库参数」对比 `max_parallel_workers_per_gather = 1` vs `2` vs `0`，实测看 2～4 ms 的进程启动开销能否被双核并行赚回来。）
+
+
+
+---
+
+### 3. TPC-H Q5（92.67 → 100.00，只差 ~0.34 s，索引键序翻转破局）
+
+看你们 Q5 第四轮的诊断数据，有两个核心瓶颈：
+
+* `lineitem(l_orderkey, l_suppkey) INCLUDE (...)` 建索引耗时 **103.6 s**（摊销 **0.518 s**）；
+* 43 万个符合条件的 1994 年 ASIA 订单随机分布在整个 `l_orderkey` 空间，每次热跑都要扫 **~230,000 个叶子页（~1.84 GB）**——装不进 `shared_buffers`，只能靠 OS 页缓存硬扛 23 万次 `pread()`。
+
+
+
+**突破点 ①（核心架构翻转）：把 `lineitem` 索引从 `(l_orderkey, ...)` 翻转为 `(l_suppkey, ...)**`
+
+* 算一笔页数账：ASIA 地区只有 5 个国家，占全部供应商的 **20%（20,000 个 `l_suppkey`）**。
+* 如果把 `lineitem` 覆盖索引改为：
+```sql
+CREATE INDEX idx_2024201568_q5_l_supp
+ON lineitem (l_suppkey)
+INCLUDE (l_orderkey, l_extendedprice, l_discount);
+
+```
+
+
+每个供应商的 ~600 条明细在 B-tree 叶子页上**物理完全连续**，20,000 个 ASIA 供应商总共只占全索引的 20% = **约 60,000 个叶子页（仅 ~480 MB）**！
+* 这带来**三重叠加收益**：
+1. **读页量直降 3.8 倍**（230,000 页 → ~60,000 页），且全部是连续叶子页顺序扫描；
+2. **480 MB 工作集能 100% 驻留进 `shared_buffers = 768MB` 或 `1GB**`，热跑全程 `shared read = 0`（彻底消灭 23 万次 `pread()` 系统调用）；
+3. 用 1994 年 ASIA 客户的 ~43 万条 `(o_orderkey, c_nationkey)` 建成仅 ~15～20 MB 的小 Hash Table（单 batch 不落盘），在 `(l_orderkey = o_orderkey AND s_nationkey = c_nationkey)` 一步过滤掉 99.4% 的行，仅对最终存活的 ~6.9 万行做 `l_extendedprice * (1 - l_discount)` 的 `numeric` 运算。
+
+
+* **唯一需要官方实测验证的权衡**：`lineitem` 堆表原本按 `l_orderkey` 有序，按 `l_suppkey` 建索引排序会稍慢（预计多花 10～25 s，摊销增加 0.05～0.12 s），但如果热查询能从 1.58 s 压到 **~0.8～1.0 s**（省 0.6～0.8 s），净收益轻松超过 **0.5 s**，直接冲上 **100.00**。
+
+**突破点 ②：检查 `orders` 索引是否已做成 1994 年局部索引**
+
+* 如果当前在 `orders` 上建的是全表 1,500 万行索引，立刻换成仅 214 万行的局部索引（建索引 ~4 s，摊销仅 0.02 s）：
+```sql
+CREATE INDEX idx_2024201568_q5_orders_1994
+ON orders (o_custkey, o_orderkey)
+WHERE o_orderdate >= DATE '1994-01-01'
+  AND o_orderdate < DATE '1995-01-01';
+
+```
+
+
+* 同时确认 `customer(c_nationkey, c_custkey)`（150 万行，建索引 ~1.5 s）配合上述局部索引，能把构建 43 万行订单哈希表的耗时压到 30 ms 以内。
+
+---
+
+### 4. TPC-H Q9（96.63 → 100.00，只差 0.411 s，仅需再快 5.3%）
+
+Q9 离满分只差 0.41 秒，不需要推倒重来，做三处精准微调即可封顶：
+
+1. **消灭 324 万行上的 `char(25)` + `numeric` 哈希聚合（极低成本稳赚 0.2～0.4 s）**
+* PostgreSQL 14+ 中 `EXTRACT(YEAR FROM o_orderdate)` 的返回类型是 **`numeric`**，原 SQL 在 324 万行上按 `(char(25) n_name, numeric o_year)` 做 `HashAggregate` 极其费 CPU。
+* **等价改写**：中间层先按两个纯整数 `(s.s_nationkey, date_part('year', o.o_orderdate)::int4)` 聚合成仅 **175 行**（25 国 × 7 年），最外层再关联 `nation` 表取 `n_name` 并将年份转回 `numeric`（保证列名、值与类型 100% 等价）。
+
+
+2. **检查 `orders` 关联是否产生大堆表扫描**
+* Q9 会命中约 290 万个 `orders`。如果当前是扫 2.4 GB 的 `orders` 堆表或回表，建一张瘦覆盖索引：
+```sql
+CREATE INDEX idx_2024201568_q9_orders
+ON orders (o_orderkey) INCLUDE (o_orderdate);
+
+```
+
+
+体积仅 ~360 MB（比堆表小 6.7 倍），建索引仅 ~15～20 s（摊销 ~0.08 s），就能让 `orders` 全程走 `Index Only Scan`。
+* `part` 上配一张 `WHERE p_name LIKE '%green%'` 局部索引（仅 10.8 万行，建索引 ~0.5 s）。
+
+
+3. **参数精细微调**
+* Q9 工作集远超 1 GB，把 `shared_buffers` 压到 **`32MB`～`64MB**`，把尽可能多的内存留给 OS 页缓存。
+* 如果参数白名单包含 `hash_mem_multiplier`，将其适当调大，确保 43 万行 `partsupp` 哈希表零落盘。
+* **重点测 `jit**`：Q9 要算 324 万次 `l_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity`，分别测试 `jit = off` 与 `jit = on` + `jit_optimize_above_cost = -1` + `jit_inline_above_cost = -1`（只做快速 LLVM 表达式编译、跳过耗时的 O3 优化），择优提交。
+
+
+
+---
+
+## 三、冲榜通用策略（贴合平台评测机制）
+
+* **`shared_buffers` 按工作集分治**：工作集小于 1 GB（**Q17**、以及翻转索引后的 **Q5**）用 **`768MB～1GB`** 消灭 `pread()`；工作集大于 1 GB（**Q9**、当前 **Q21**）用 **`32MB～64MB`** 避免 PG 与 OS 双重缓存。
+* **严控每题只留本题用到的索引**：提交清单会重放当前容器里的所有学生索引，切题提交前务必清掉其他题的索引，防止无关索引的建表耗时被计入摊销。
+
+
+* **利用“保留历史最高分”机制**：从你们的 Q5/Q21 记录能看出不同评测节点（`judge-class2` vs `judge-class3`）本身存在 3%～8% 的波动；当某题已经冲到 98～99 分时，间隔 5 分钟再复测或微调参数，系统只留最高分。
+
+
+
+---
+
+为了让我直接帮你把**最终可提交的 SQL、索引 DDL 和 `.conf**` 一次写精确，你可以补充发我下面这几样材料（缺哪样发哪样就行）：
+
+1. **Q17、Q9、Q5（第五轮 92.67）** 对应的当前报告 / SQL / 索引 / `.conf`（或「⑥ 核对与官方提交」里的只读 YAML 清单）；
+2. **Q21** 当前最高分的 `key_counts_join.sql` 和 `q21_v3_cache128_manifest.yaml`；
+3. 「[得分排行榜](https://8.136.128.239/leaderboard)」里目前第一名的总分与四题单题分数（看看我们具体要超过多少分）；
+4. 「④ 数据库参数」表格里 22 项白名单参数名，确认 `jit`、`hash_mem_multiplier`、`min_parallel_index_scan_size` 是否允许修改。

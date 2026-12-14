@@ -1,0 +1,42 @@
+{
+  "query_id": "tpch_q5",
+  "official_score": 92.67,
+  "target_score": 90,
+  "target_reached": true,
+  "status": "final_sprint_completed",
+  "task_id": "judge_lP3lbbEbyN1wrR8R",
+  "completed_at": "2026-12-09T04:46:32.923742+00:00",
+  "timing": {
+    "amortized_setup_seconds": 0.517972455,
+    "baseline_seconds": 73.403864,
+    "effective_seconds": 1.969316455,
+    "effective_speedup": 37.273777819522664,
+    "index_build_seconds": 103.594491,
+    "measured_runs_ms": [
+      1491.672,
+      1459.759,
+      1445.869,
+      1438.691,
+      1451.344
+    ],
+    "raw_speedup": 50.57647532218413,
+    "setup_amortization_runs": 200,
+    "setup_seconds": 103.594491,
+    "speedup": 50.57647532218413,
+    "statistics_build_seconds": 0.0,
+    "tuned_seconds": 1.451344,
+    "warmup_ms": 11981.269
+  },
+  "files": {
+    "sql": "/Applications/数据库概论/lab6/q5_r90/round3/double_initarray.sql",
+    "config": "/Applications/数据库概论/lab6/q5_r90/round6/buffers16.conf",
+    "manifest": "/Applications/数据库概论/lab6/q5_r90/r6_buffers16_manifest.yaml",
+    "official_receipt": "/Applications/数据库概论/lab6/q5_r90/official_result_19_raw.json",
+    "equivalence": "/Applications/数据库概论/lab6/q5_r90/r6_buffers16_equivalence.json",
+    "catalog": "/Applications/数据库概论/lab6/final_sprint/cloud_1214/initial_catalog.json"
+  },
+  "local_state": "Current local indexes/config and signed draft match this Q5 best.",
+  "gemini_test_report": "/Applications/数据库概论/lab6/gemini_tests/REPORT_CN.md",
+  "active_sprint_report": "/Applications/数据库概论/lab6/final_sprint/REPORT_CN.md",
+  "final_sprint_report": "/Applications/数据库概论/lab6/final_sprint/REPORT_CN.md"
+}

@@ -1,0 +1,31 @@
+{
+  "case": "r2_narrow_costs",
+  "started_at": "2026-12-09T01:24:59.169071+08:00",
+  "settings": {
+    "parallel_setup_cost": "0",
+    "parallel_tuple_cost": "0",
+    "random_page_cost": "1.1",
+    "effective_io_concurrency": "200",
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 11129.326,
+      "planning_ms": 13.975,
+      "wall_seconds": 11.305445333011448,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 10093.067,
+      "planning_ms": 18.737,
+      "wall_seconds": 10.460489208810031,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 10093.067,
+  "completed_at": "2026-12-09T01:25:21.118482+08:00"
+}

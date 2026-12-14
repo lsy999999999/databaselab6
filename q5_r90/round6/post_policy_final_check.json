@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "actual_settings": {
+    "shared_buffers": "16MB",
+    "enable_sort": "on",
+    "block_size": "8192"
+  },
+  "catalog_unchanged": true,
+  "no_pending_task": true,
+  "latest_task_id": "judge_RBWs3TDYqc3mzUFt"
+}

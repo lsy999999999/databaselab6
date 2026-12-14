@@ -1,0 +1,51 @@
+{
+  "all_official_tasks_completed": true,
+  "restored_best_score": 92.5,
+  "exact_decimal": true,
+  "manifest_valid": true,
+  "student_indexes_equal_best_catalog": true,
+  "result_wall_seconds": 0.4622722500935197,
+  "latest_task_id": "judge_RasxenwthIVZi8Hp",
+  "official_results": [
+    {
+      "attempt": "2",
+      "score": 91.42,
+      "task_id": "judge_wrEJ2cukbXp61rIo"
+    },
+    {
+      "attempt": "3",
+      "score": 89.8,
+      "task_id": "judge_34356cdXYSeSBfXL"
+    },
+    {
+      "attempt": "4",
+      "score": 92.5,
+      "task_id": "judge_R3wWnOdH41aMLUW8"
+    },
+    {
+      "attempt": "5",
+      "score": 92.01,
+      "task_id": "judge_m0xXf_vCPOOTmrQj"
+    },
+    {
+      "attempt": "6",
+      "score": 91.36,
+      "task_id": "judge_RasxenwthIVZi8Hp"
+    }
+  ],
+  "all_correct": true,
+  "accepted_manifests_match_saved": true,
+  "actual_final_settings": {
+    "effective_cache_size": "3GB",
+    "jit": "off",
+    "maintenance_work_mem": "512MB",
+    "max_parallel_workers": "2",
+    "max_parallel_workers_per_gather": "0",
+    "random_page_cost": "1.1",
+    "shared_buffers": "512MB",
+    "work_mem": "32MB"
+  },
+  "live_catalog_equal_final_snapshot": true,
+  "q5_official_best_preserved": 92.67,
+  "unique_boundary_checks": 40
+}

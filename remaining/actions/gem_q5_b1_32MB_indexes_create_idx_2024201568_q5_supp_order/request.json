@@ -1,0 +1,5 @@
+{
+  "query_id": "tpch_q5",
+  "action": "index",
+  "sql": "CREATE INDEX idx_2024201568_q5_supp_order ON lineitem(l_suppkey,l_orderkey)"
+}

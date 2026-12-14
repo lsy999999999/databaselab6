@@ -1,0 +1,1 @@
+{"candidate":"exact_line_pk","reason":"Built-in PK lookup and parallel partial aggregation; permitted equivalent SQL, no enable_sort override."}

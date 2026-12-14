@@ -1,0 +1,14 @@
+{
+  "1": {
+    "name": "gem_q21_late32",
+    "sql": "baseline.sql",
+    "config": "late32.conf",
+    "catalog": "gem_q21_late32_catalog.json"
+  },
+  "2": {
+    "name": "gem_q21_late64",
+    "sql": "baseline.sql",
+    "config": "late64.conf",
+    "catalog": "gem_q21_late64_catalog.json"
+  }
+}

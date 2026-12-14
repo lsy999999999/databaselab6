@@ -1,0 +1,29 @@
+{
+  "case": "r3_supplier_explicit_collapse1",
+  "started_at": "2026-12-09T01:42:57.081093+08:00",
+  "settings": {
+    "join_collapse_limit": "1",
+    "from_collapse_limit": "1",
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 9117.402,
+      "planning_ms": 2.913,
+      "wall_seconds": 9.207580542191863,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 14806.572,
+      "planning_ms": 8.139,
+      "wall_seconds": 15.000129000283778,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 14806.572,
+  "completed_at": "2026-12-09T01:43:21.379402+08:00"
+}

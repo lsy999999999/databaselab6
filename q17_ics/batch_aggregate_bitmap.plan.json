@@ -1,0 +1,190 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Aggregate",
+      "Strategy": "Plain",
+      "Partial Mode": "Simple",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 2455.68,
+      "Total Cost": 2455.7,
+      "Plan Rows": 1,
+      "Plan Width": 32,
+      "Output": [
+        "(sum(s.l_extendedprice) / 7.0)"
+      ],
+      "Plans": [
+        {
+          "Node Type": "Bitmap Heap Scan",
+          "Parent Relationship": "InitPlan",
+          "Subplan Name": "CTE selected",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "lineitem",
+          "Schema": "public",
+          "Alias": "l",
+          "Startup Cost": 2053.5,
+          "Total Cost": 2431.2,
+          "Plan Rows": 337,
+          "Plan Width": 17,
+          "Output": [
+            "l.l_partkey",
+            "l.l_quantity",
+            "l.l_extendedprice"
+          ],
+          "Recheck Cond": "(l.l_partkey = ANY ((InitPlan 1).col1))",
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "InitPlan",
+              "Subplan Name": "InitPlan 1",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "part",
+              "Schema": "public",
+              "Alias": "p",
+              "Startup Cost": 18.97,
+              "Total Cost": 2035.47,
+              "Plan Rows": 1885,
+              "Plan Width": 4,
+              "Output": [
+                "p.p_partkey"
+              ],
+              "Recheck Cond": "((p.p_brand = 'Brand#23'::bpchar) AND (p.p_container = 'MED BOX'::bpchar))",
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "idx_2024201568_q17_part_filter",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 18.5,
+                  "Plan Rows": 1885,
+                  "Plan Width": 0
+                }
+              ]
+            },
+            {
+              "Node Type": "Bitmap Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+              "Startup Cost": 0.0,
+              "Total Cost": 17.95,
+              "Plan Rows": 337,
+              "Plan Width": 0,
+              "Index Cond": "(l.l_partkey = ANY ((InitPlan 1).col1))"
+            }
+          ]
+        },
+        {
+          "Node Type": "Hash Join",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Join Type": "Inner",
+          "Startup Cost": 16.85,
+          "Total Cost": 24.47,
+          "Plan Rows": 1,
+          "Plan Width": 18,
+          "Output": [
+            "s.l_extendedprice"
+          ],
+          "Inner Unique": true,
+          "Hash Cond": "(s.l_partkey = selected.l_partkey)",
+          "Join Filter": "(s.l_quantity < (0.2 * (avg(selected.l_quantity))))",
+          "Plans": [
+            {
+              "Node Type": "CTE Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "CTE Name": "selected",
+              "Alias": "s",
+              "Startup Cost": 0.0,
+              "Total Cost": 6.74,
+              "Plan Rows": 337,
+              "Plan Width": 40,
+              "Output": [
+                "s.l_partkey",
+                "s.l_quantity",
+                "s.l_extendedprice"
+              ]
+            },
+            {
+              "Node Type": "Hash",
+              "Parent Relationship": "Inner",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 12.64,
+              "Total Cost": 12.64,
+              "Plan Rows": 337,
+              "Plan Width": 36,
+              "Output": [
+                "selected.l_partkey",
+                "(avg(selected.l_quantity))"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Hashed",
+                  "Partial Mode": "Simple",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 8.43,
+                  "Total Cost": 12.64,
+                  "Plan Rows": 337,
+                  "Plan Width": 36,
+                  "Output": [
+                    "selected.l_partkey",
+                    "avg(selected.l_quantity)"
+                  ],
+                  "Group Key": [
+                    "selected.l_partkey"
+                  ],
+                  "Planned Partitions": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "CTE Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "CTE Name": "selected",
+                      "Alias": "selected",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 6.74,
+                      "Plan Rows": 337,
+                      "Plan Width": 22,
+                      "Output": [
+                        "selected.l_partkey",
+                        "selected.l_quantity",
+                        "selected.l_extendedprice"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Settings": {
+      "effective_cache_size": "3GB",
+      "jit": "off",
+      "max_parallel_workers": "2",
+      "max_parallel_workers_per_gather": "1",
+      "random_page_cost": "1.1",
+      "work_mem": "32MB",
+      "min_parallel_index_scan_size": "8kB",
+      "min_parallel_table_scan_size": "8kB",
+      "parallel_setup_cost": "0",
+      "parallel_tuple_cost": "0",
+      "enable_indexscan": "off",
+      "enable_indexonlyscan": "off"
+    }
+  }
+]

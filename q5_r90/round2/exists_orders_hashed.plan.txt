@@ -1,0 +1,37 @@
+Sort  (cost=1092884.83..1092884.89 rows=25 width=58)
+  Sort Key: (sum((li.l_extendedprice * ('1'::numeric - li.l_discount)))) DESC
+  ->  GroupAggregate  (cost=1092833.58..1092884.25 rows=25 width=58)
+        Group Key: n.n_name
+        ->  Sort  (cost=1092833.58..1092843.65 rows=4028 width=38)
+              Sort Key: n.n_name
+              ->  Hash Join  (cost=48983.43..1092592.39 rows=4028 width=38)
+                    Hash Cond: ((c.c_nationkey = s.s_nationkey) AND (li.l_suppkey = s.s_suppkey))
+                    ->  Nested Loop  (cost=44219.43..1087293.65 rows=101856 width=50)
+                          ->  Hash Join  (cost=44218.86..97774.65 rows=229229 width=38)
+                                Hash Cond: (c.c_nationkey = n.n_nationkey)
+                                ->  Hash Join  (cost=44216.35..91181.80 rows=1146147 width=8)
+                                      Hash Cond: (o.o_custkey = c.c_custkey)
+                                      Join Filter: (EXISTS(SubPlan 2) IS TRUE)
+                                      ->  Index Only Scan using idx_2024201568_q5_orders_1994 on orders o  (cost=0.43..37433.96 rows=2292294 width=8)
+                                      ->  Hash  (cost=25465.92..25465.92 rows=1500000 width=8)
+                                            ->  Index Only Scan using idx_2024201568_q5_customer_nation on customer c  (cost=0.43..25465.92 rows=1500000 width=8)
+                                      SubPlan 2
+                                        ->  Index Only Scan using idx_2024201568_q5_order_supplier on lineitem k  (cost=3514.57..3518.80 rows=72 width=0)
+                                              Index Cond: (l_orderkey = o.o_orderkey)
+                                              Filter: ((ANY ((l_suppkey = (hashed SubPlan 1).col1) AND (c.c_nationkey = (hashed SubPlan 1).col2))) IS TRUE)
+                                              SubPlan 1
+                                                ->  Seq Scan on supplier sk  (cost=0.00..3264.00 rows=100000 width=8)
+                                ->  Hash  (cost=2.45..2.45 rows=5 width=30)
+                                      ->  Hash Join  (cost=1.07..2.45 rows=5 width=30)
+                                            Hash Cond: (n.n_regionkey = r.r_regionkey)
+                                            ->  Seq Scan on nation n  (cost=0.00..1.25 rows=25 width=34)
+                                            ->  Hash  (cost=1.06..1.06 rows=1 width=4)
+                                                  ->  Seq Scan on region r  (cost=0.00..1.06 rows=1 width=4)
+                                                        Filter: (r_name = 'ASIA'::bpchar)
+                          ->  Index Scan using idx_2024201568_q5_order_supplier on lineitem li  (cost=0.56..4.16 rows=16 width=20)
+                                Index Cond: ((l_orderkey >= o.o_orderkey) AND (l_orderkey <= o.o_orderkey) AND (l_orderkey = o.o_orderkey))
+                    ->  Hash  (cost=3264.00..3264.00 rows=100000 width=8)
+                          ->  Seq Scan on supplier s  (cost=0.00..3264.00 rows=100000 width=8)
+JIT:
+  Functions: 57
+  Options: Inlining true, Optimization true, Expressions true, Deforming true

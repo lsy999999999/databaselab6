@@ -1,0 +1,12 @@
+{
+  "17": {
+    "name": "r5_buffers64",
+    "sql": "round3/double_initarray.sql",
+    "config": "round5/buffers64.conf"
+  },
+  "18": {
+    "name": "r5_buffers32",
+    "sql": "round3/double_initarray.sql",
+    "config": "round5/buffers32.conf"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "case": "country_bulk_screen",
+  "started_at": "2026-12-08T22:52:56.642725+08:00",
+  "settings": {},
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 13654.665,
+      "planning_ms": 8.57,
+      "wall_seconds": 13.822748707607388,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 7813.057,
+      "planning_ms": 4.835,
+      "wall_seconds": 8.018906249664724,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 7813.057,
+  "completed_at": "2026-12-08T22:53:18.687754+08:00"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.postgresql.org/docs/17/sql-createindex.html",
+    "file": "sql-createindex.txt",
+    "retrieved_at": "2026-12-08T16:52:46.732855+00:00",
+    "characters": 25679
+  },
+  {
+    "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html",
+    "file": "indexes-index-only-scans.txt",
+    "retrieved_at": "2026-12-08T16:52:46.808959+00:00",
+    "characters": 10235
+  },
+  {
+    "url": "https://www.postgresql.org/docs/17/parallel-plans.html",
+    "file": "parallel-plans.txt",
+    "retrieved_at": "2026-12-08T16:52:47.594367+00:00",
+    "characters": 9037
+  },
+  {
+    "url": "https://www.postgresql.org/docs/17/runtime-config-resource.html",
+    "file": "runtime-config-resource.txt",
+    "retrieved_at": "2026-12-08T16:52:50.389321+00:00",
+    "characters": 34675
+  },
+  {
+    "url": "https://www.postgresql.org/docs/17/runtime-config-query.html",
+    "file": "runtime-config-query.txt",
+    "retrieved_at": "2026-12-08T16:52:49.674943+00:00",
+    "characters": 23560
+  },
+  {
+    "url": "https://www.postgresql.org/docs/17/release-17.html",
+    "file": "release-17.txt",
+    "retrieved_at": "2026-12-08T16:52:49.133351+00:00",
+    "characters": 35453
+  }
+]

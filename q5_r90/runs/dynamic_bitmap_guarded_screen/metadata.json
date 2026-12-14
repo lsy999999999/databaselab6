@@ -1,0 +1,27 @@
+{
+  "case": "dynamic_bitmap_guarded_screen",
+  "started_at": "2026-12-08T23:29:38.428542+08:00",
+  "settings": {
+    "jit": "off"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 7184.33,
+      "planning_ms": 3.175,
+      "wall_seconds": 7.256771208718419,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 3410.496,
+      "planning_ms": 5.871,
+      "wall_seconds": 3.531200584024191,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3410.496,
+  "completed_at": "2026-12-08T23:29:49.320584+08:00"
+}

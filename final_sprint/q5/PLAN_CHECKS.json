@@ -1,0 +1,17 @@
+{
+  "cover_direct": {
+    "eligible_for_submission": true,
+    "status": "user_authorized_groupaggregate",
+    "reason": "用户明确取消HashAggregate前提，允许提交当前Index Only Scan及Gather内Partial GroupAggregate版本，以官方成绩判断。"
+  },
+  "cover_country_plus0": {
+    "eligible_for_submission": false,
+    "reason": "与cover_direct计划结构相同，仅保存估算备选，未选择额外提交。HashAggregate前提已由用户取消。",
+    "status": "not_selected"
+  },
+  "cover_country_bigint": {
+    "eligible_for_submission": false,
+    "reason": "与cover_direct计划结构相同，仅保存估算备选，未选择额外提交。HashAggregate前提已由用户取消。",
+    "status": "not_selected"
+  }
+}

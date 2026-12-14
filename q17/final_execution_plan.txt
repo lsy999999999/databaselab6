@@ -1,0 +1,7 @@
+Execution Time: 53.068 ms
+Aggregate  actual_ms=53.016; rows=1; loops=1; estimated_rows=1; Shared Hit Blocks=67526; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0
+  Subquery Scan  actual_ms=52.778; rows=5526; loops=1; estimated_rows=18843; Shared Hit Blocks=67526; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0
+    WindowAgg  actual_ms=48.893; rows=61385; loops=1; estimated_rows=56529; Shared Hit Blocks=67526; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0
+      Nested Loop  actual_ms=39.307; rows=61385; loops=1; estimated_rows=56529; Shared Hit Blocks=67526; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0
+        Index Only Scan on part using idx_2024201568_q17_part_filter  actual_ms=0.109; rows=2044; loops=1; estimated_rows=1885; Heap Fetches=0; Shared Hit Blocks=9; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0
+        Index Scan on lineitem using dbqo_baseline_lineitem_partkey_idx  actual_ms=0.017; rows=30; loops=2044; estimated_rows=31; Shared Hit Blocks=67517; Shared Read Blocks=0; Temp Read Blocks=0; Temp Written Blocks=0

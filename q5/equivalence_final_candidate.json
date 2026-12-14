@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "actual_rows": 5,
+  "expected_rows": 5,
+  "same_sql_as_original": true,
+  "original_sql_sha256": "e347dd66db16a8acb4813f4230e959c850151b9c2f1ce9814371d09de30cd0ba",
+  "comparison": "Ordered country names and exact Decimal revenue values match the teacher-distributed expected output.",
+  "query_wall_seconds": 2.642792667262256
+}

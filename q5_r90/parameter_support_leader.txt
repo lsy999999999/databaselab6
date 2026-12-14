@@ -1,0 +1,1 @@
+HTTP 400: {"ok": false, "error": "Parameter 'parallel_leader_participation' is not allowed."}

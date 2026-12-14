@@ -1,0 +1,142 @@
+{
+  "q21": {
+    "task_id": "judge_f2ojYsCm7c6y0pJI",
+    "status": "succeeded",
+    "result": {
+      "best_updated": false,
+      "historical_best_score": 98.22,
+      "message": "TPCH_Q21 官方评测完成（节点 judge-class3）：5 次热启动中位数 2.776s，候选得分 98.12。 未超过历史最佳 98.22。",
+      "node_id": "judge-class3",
+      "ok": true,
+      "query_id": "tpch_q21",
+      "query_score": 98.12,
+      "status": "accepted_not_best",
+      "timing": {
+        "amortized_setup_seconds": 0.8057011799999999,
+        "baseline_seconds": 153.683658,
+        "effective_seconds": 3.58212618,
+        "effective_speedup": 42.902915831959895,
+        "index_build_seconds": 161.140236,
+        "measured_runs_ms": [
+          3573.972,
+          2747.514,
+          2798.349,
+          2776.425,
+          2770.951
+        ],
+        "raw_speedup": 55.353073826953725,
+        "setup_amortization_runs": 200,
+        "setup_seconds": 161.140236,
+        "speedup": 55.353073826953725,
+        "statistics_build_seconds": 0.0,
+        "tuned_seconds": 2.776425,
+        "warmup_ms": 19730.202
+      }
+    }
+  },
+  "q17": {
+    "task_id": "judge_rj-ojaUoVXPKT-x2",
+    "status": "succeeded",
+    "result": {
+      "best_updated": false,
+      "historical_best_score": 93.79,
+      "message": "TPCH_Q17 官方评测完成（节点 judge-class1）：5 次热启动中位数 0.080s，候选得分 92.62。 未超过历史最佳 93.79。",
+      "node_id": "judge-class1",
+      "ok": true,
+      "query_id": "tpch_q17",
+      "query_score": 92.62,
+      "status": "accepted_not_best",
+      "timing": {
+        "amortized_setup_seconds": 0.004322745,
+        "baseline_seconds": 50.744620000000005,
+        "effective_seconds": 0.084794745,
+        "effective_speedup": 598.4406227060415,
+        "index_build_seconds": 0.864549,
+        "measured_runs_ms": [
+          91.304,
+          85.166,
+          80.472,
+          77.554,
+          78.113
+        ],
+        "raw_speedup": 630.5872850183915,
+        "setup_amortization_runs": 200,
+        "setup_seconds": 0.864549,
+        "speedup": 630.5872850183915,
+        "statistics_build_seconds": 0.0,
+        "tuned_seconds": 0.080472,
+        "warmup_ms": 13024.148
+      }
+    }
+  },
+  "q5": {
+    "task_id": "judge_J11NcBl5nQhtHgJj",
+    "status": "succeeded",
+    "result": {
+      "best_updated": false,
+      "historical_best_score": 92.67,
+      "message": "TPCH_Q5 官方评测完成（节点 judge-class1）：5 次热启动中位数 1.494s，候选得分 89.01。 未超过历史最佳 92.67。",
+      "node_id": "judge-class1",
+      "ok": true,
+      "query_id": "tpch_q5",
+      "query_score": 89.01,
+      "status": "accepted_not_best",
+      "timing": {
+        "amortized_setup_seconds": 0.6733501099999999,
+        "baseline_seconds": 73.403864,
+        "effective_seconds": 2.1672711099999997,
+        "effective_speedup": 33.86925782441681,
+        "index_build_seconds": 134.670022,
+        "measured_runs_ms": [
+          1520.528,
+          1493.921,
+          1492.31,
+          1494.821,
+          1482.026
+        ],
+        "raw_speedup": 49.13503726100644,
+        "setup_amortization_runs": 200,
+        "setup_seconds": 134.670022,
+        "speedup": 49.13503726100644,
+        "statistics_build_seconds": 0.0,
+        "tuned_seconds": 1.493921,
+        "warmup_ms": 13736.53
+      }
+    }
+  },
+  "q9": {
+    "task_id": "judge_sk2pgjA1p2GhWGWG",
+    "status": "succeeded",
+    "result": {
+      "best_updated": true,
+      "historical_best_score": 100.0,
+      "message": "TPCH_Q9 官方评测完成（节点 judge-class2）：5 次热启动中位数 6.286s，候选得分 100.00。 已刷新历史最佳！",
+      "node_id": "judge-class2",
+      "ok": true,
+      "query_id": "tpch_q9",
+      "query_score": 100.0,
+      "status": "accepted",
+      "timing": {
+        "amortized_setup_seconds": 0.822684445,
+        "baseline_seconds": 81.31941499999999,
+        "effective_seconds": 7.109133445,
+        "effective_speedup": 11.43872394984984,
+        "index_build_seconds": 164.536889,
+        "measured_runs_ms": [
+          6206.434,
+          6264.445,
+          6308.802,
+          6319.05,
+          6286.449
+        ],
+        "raw_speedup": 12.935667655937397,
+        "setup_amortization_runs": 200,
+        "setup_seconds": 164.536889,
+        "speedup": 12.935667655937397,
+        "statistics_build_seconds": 0.0,
+        "tuned_seconds": 6.286449,
+        "warmup_ms": 17370.891
+      }
+    }
+  }
+}

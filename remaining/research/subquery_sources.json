@@ -1,0 +1,21 @@
+[
+  {
+    "name": "duckdb_correlated",
+    "url": "https://duckdb.org/2023/05/26/correlated-subqueries-in-sql.html",
+    "chars": 13475,
+    "relevant_links": [
+      "#uncorrelated-scalar-subqueries",
+      "#correlated-scalar-subqueries",
+      "https://cs.emis.de/LNI/Proceedings/Proceedings241/383.pdf",
+      "https://cs.emis.de/LNI/Proceedings/Proceedings241/383.pdf",
+      "#uncorrelated-scalar-subqueries",
+      "#correlated-scalar-subqueries"
+    ]
+  },
+  {
+    "name": "postgres_subquery",
+    "url": "https://www.postgresql.org/docs/17/functions-subquery.html",
+    "chars": 9768,
+    "relevant_links": []
+  }
+]

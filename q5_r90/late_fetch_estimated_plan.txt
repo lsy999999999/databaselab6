@@ -1,0 +1,40 @@
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=570368.39..570368.41 rows=9 width=136)
+   Sort Key: (sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))) DESC
+   CTE eligible_pairs
+     ->  Unique  (cost=402864.94..410682.93 rows=61114 width=34)
+           ->  Gather Merge  (cost=402864.94..410224.58 rows=61114 width=34)
+                 Workers Planned: 2
+                 ->  Unique  (cost=401864.91..402170.48 rows=30557 width=34)
+                       ->  Sort  (cost=401864.91..401941.31 rows=30557 width=34)
+                             Sort Key: n.n_name, l_1.l_orderkey, l_1.l_suppkey
+                             ->  Parallel Hash Join  (cost=16839.89..399588.54 rows=30557 width=34)
+                                   Hash Cond: ((c.c_nationkey = s.s_nationkey) AND (l_1.l_suppkey = s.s_suppkey))
+                                   ->  Nested Loop  (cost=13105.29..391843.37 rows=763918 width=42)
+                                         ->  Hash Join  (cost=13104.73..46404.90 rows=191025 width=38)
+                                               Hash Cond: (o.o_custkey = c.c_custkey)
+                                               ->  Parallel Index Only Scan using idx_2024201568_q5_orders_1994 on orders o  (cost=0.43..27808.65 rows=955122 width=8)
+                                               ->  Hash  (cost=9354.30..9354.30 rows=300000 width=38)
+                                                     ->  Nested Loop  (cost=0.56..9354.30 rows=300000 width=38)
+                                                           ->  Nested Loop  (cost=0.14..5.25 rows=5 width=30)
+                                                                 Join Filter: (r.r_regionkey = n.n_regionkey)
+                                                                 ->  Index Scan using nation_pkey on nation n  (cost=0.14..3.81 rows=25 width=34)
+                                                                 ->  Materialize  (cost=0.00..1.07 rows=1 width=4)
+                                                                       ->  Seq Scan on region r  (cost=0.00..1.06 rows=1 width=4)
+                                                                             Filter: (r_name = 'ASIA'::bpchar)
+                                                           ->  Index Only Scan using idx_2024201568_q5_customer_nation on customer c  (cost=0.43..1269.81 rows=60000 width=8)
+                                                                 Index Cond: (c_nationkey = n.n_nationkey)
+                                         ->  Index Only Scan using idx_2024201568_q5_order_supplier on lineitem l_1  (cost=0.56..1.66 rows=15 width=8)
+                                               Index Cond: (l_orderkey = o.o_orderkey)
+                                   ->  Parallel Hash  (cost=2852.24..2852.24 rows=58824 width=8)
+                                         ->  Parallel Seq Scan on supplier s  (cost=0.00..2852.24 rows=58824 width=8)
+   ->  GroupAggregate  (cost=0.56..159685.31 rows=9 width=136)
+         Group Key: p.n_name
+         ->  Nested Loop  (cost=0.56..159685.11 rows=9 width=116)
+               ->  CTE Scan on eligible_pairs p  (cost=0.00..1222.28 rows=61114 width=112)
+               ->  Index Scan using idx_2024201568_q5_order_supplier on lineitem l  (cost=0.56..2.58 rows=1 width=20)
+                     Index Cond: ((l_orderkey = p.l_orderkey) AND (l_suppkey = p.l_suppkey))
+ Settings: max_parallel_workers = '2', effective_cache_size = '3GB', jit = 'off', random_page_cost = '1.1', work_mem = '64MB'
+(36 rows)
+

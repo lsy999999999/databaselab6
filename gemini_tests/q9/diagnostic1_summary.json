@@ -1,0 +1,9 @@
+{
+  "Actual Rows": 175,
+  "Shared Hit Blocks": 4877617,
+  "Shared Read Blocks": 185453,
+  "Temp Read Blocks": 0,
+  "Temp Written Blocks": 0,
+  "source": "local-runner",
+  "not_official_performance_comparison": true
+}

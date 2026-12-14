@@ -1,0 +1,62 @@
+{
+  "sizes": [
+    {
+      "relname": "part",
+      "bytes": 335806464
+    },
+    {
+      "relname": "lineitem",
+      "bytes": 9217179648
+    },
+    {
+      "relname": "idx_2024201568_q17_part_filter",
+      "bytes": 65536
+    },
+    {
+      "relname": "dbqo_baseline_lineitem_partkey_idx",
+      "bytes": 450371584
+    }
+  ],
+  "correlation": [
+    {
+      "tablename": "part",
+      "attname": "p_partkey",
+      "correlation": 0.9999996,
+      "n_distinct": -1
+    },
+    {
+      "tablename": "lineitem",
+      "attname": "l_orderkey",
+      "correlation": 1,
+      "n_distinct": 415771
+    },
+    {
+      "tablename": "lineitem",
+      "attname": "l_partkey",
+      "correlation": 0.005844111,
+      "n_distinct": 1779043.0
+    },
+    {
+      "tablename": "lineitem",
+      "attname": "l_quantity",
+      "correlation": 0.005205772,
+      "n_distinct": 50
+    }
+  ],
+  "columns": [
+    {
+      "column_name": "l_extendedprice",
+      "data_type": "numeric",
+      "numeric_precision": 15,
+      "numeric_scale": 2,
+      "is_nullable": "NO"
+    },
+    {
+      "column_name": "l_quantity",
+      "data_type": "numeric",
+      "numeric_precision": 15,
+      "numeric_scale": 2,
+      "is_nullable": "NO"
+    }
+  ]
+}

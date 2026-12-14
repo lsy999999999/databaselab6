@@ -1,0 +1,66 @@
+{
+  "experiments": {
+    "q21": [
+      {
+        "task": "judge_qEGjlfX7Ug3imLwK",
+        "name": "c1214_q21_late_bounds",
+        "hot_ms": 3020.259,
+        "setup_s": 160.277429,
+        "node": "judge-class1",
+        "effective_ms": 3821.646145,
+        "delta_ms": 248.67711,
+        "score": 95.6,
+        "boundaries": 4,
+        "best": 98.22
+      }
+    ],
+    "q17": [
+      {
+        "task": "judge_UZkxrFRHFcBe80Aw",
+        "name": "c1214_q17_paired",
+        "hot_ms": 86.552,
+        "setup_s": 0.860562,
+        "node": "judge-class2",
+        "effective_ms": 90.85481,
+        "delta_ms": 10.508355,
+        "score": 91.12,
+        "boundaries": 5,
+        "best": 93.79
+      },
+      {
+        "task": "judge_QhVdw4JK_sIjU4zv",
+        "name": "c1214_q17_single",
+        "hot_ms": 85.237,
+        "setup_s": 0.86758,
+        "node": "judge-class1",
+        "effective_ms": 89.5749,
+        "delta_ms": 9.228445,
+        "score": 91.43,
+        "boundaries": 5,
+        "best": 93.79
+      }
+    ],
+    "q5": [
+      {
+        "task": "judge_k1YID9Cj2a8Bg35J",
+        "name": "c1214_q5_reuse",
+        "hot_ms": 1475.022,
+        "setup_s": 103.905126,
+        "node": "judge-class2",
+        "effective_ms": 1994.54763,
+        "delta_ms": 25.231175,
+        "score": 92.18,
+        "boundaries": 5,
+        "best": 92.67
+      }
+    ]
+  },
+  "total": 384.68,
+  "q9_unchanged": true,
+  "restored": {
+    "current_local_query": "tpch_q5",
+    "score": 92.67,
+    "catalog_and_22_settings_match_best": true,
+    "signed_draft_valid": true
+  }
+}

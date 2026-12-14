@@ -1,0 +1,200 @@
+**够改 Q21 和 Q5 了**——你刚上传的 8 个文件全都是 **Q21 和 Q5** 的最高分清单与执行计划，已经足够我**直接给出这两题的可落地修改方案**；**Q17 和 Q9** 的清单还没传，后面补给我即可继续动刀。
+
+---
+
+## 一、全院榜首差距账本（目标：反超 394.19 登顶）
+
+对照当前[得分排行榜](https://8.136.128.239/leaderboard)，你目前 **378.98（全院第 6）**，距第 1 名（颜韬，394.19）差 **15.21 分**：
+
+| 题目 | 你 vs 第 1 名 | 差距 |
+| --- | --- | --- |
+| **Q5** | 92.67 vs 96.37 | **-3.70** |
+| **Q17** | 92.50 vs 97.81 | **-5.31** |
+| **Q21** | 97.18 vs 100.00 | **-2.82** |
+| **Q9** | 96.63 vs 100.00 | **-3.37** |
+
+> 路线很清晰：先用下面改好的 **Q21（冲 100.00）+ Q5（冲 97～100）** 直接拉涨 7～10 分冲进全院第 2，再补传 **Q17 + Q9** 清单把总分推过 **395+** 拿第一。
+
+---
+
+## 二、Q21 直接改版方案（97.18 → 锁死 100.00）
+
+读完 `q21_v3_cache128_manifest.yaml` 和 `key_counts_join_estimated.plan.json`，我定位到**一处决定性浪费**：
+
+* 你建的 `idx_2024201568_q21_order_cover (l_orderkey, l_suppkey) INCLUDE (l_receiptdate, l_commitdate)` 索引了 **全部 6,000 万行 × 4 列（~2.3 GB）**，光建索引就吃掉约 110 秒，导致总建设耗时高达 **190.055 s（摊销 0.950 s）**，并且反连接 `l3` 扫描了 **220,982 块（~1.77 GB）**。
+
+
+* 实际上 `l3` 过滤完只剩 **66,378 行** 进入 `l2`！完全不需要为了最后 6.6 万行去给 6,000 万行建 4 列全表覆盖索引：
+
+
+* 把 `order_cover` 砍成 **2 列晚到局部索引 `late_order**`（仅 3,790 万行 × 2 列 ≈ 850 MB，且 `lineitem` 堆表本身按 `l_orderkey` 有序，建索引极快，**直省 55～65 秒建设时间 = 摊销立减 ~0.30 s**，同时 `l3` 读页量直接腰斩）；
+* `l2` 最后 6.6 万次探测直接白嫖**内置免费主键 `lineitem_pkey**`（0 建设摊销），而且你的 `idx_2024201568_q21_finished` 输出严格按 `o_orderkey` 升序，所以 6.6 万次探查全都是单调递增顺序访问，工作集约 480 MB 全部常驻 OS 页缓存。
+
+
+
+### Q21 改版清单（直接替换测试）
+
+**1. 索引 DDL（先清旧学生索引，只建这 3 个）**
+
+```sql
+CREATE INDEX idx_2024201568_q21_late_supplier
+  ON lineitem (l_suppkey, l_orderkey)
+  WITH (fillfactor = 100)
+  WHERE (l_receiptdate > l_commitdate);
+
+CREATE INDEX idx_2024201568_q21_late_order
+  ON lineitem (l_orderkey, l_suppkey)
+  WITH (fillfactor = 100)
+  WHERE (l_receiptdate > l_commitdate);
+
+CREATE INDEX idx_2024201568_q21_finished
+  ON orders (o_orderkey)
+  WITH (fillfactor = 100)
+  WHERE (o_orderstatus = 'F'::bpchar);
+
+```
+
+> 注：先点一次「校验合规性」（不消耗 5 分钟冷却）确认平台静态校验器允许 `WITH (fillfactor = 100)`；若拦截则去掉 `WITH (fillfactor = 100)`，它只是锦上添花再省 10% 体积和读页。
+
+**2. SQL**：沿用你已通过全部边界校验的 `key_counts_join.sql` 不动。
+
+**3. `.conf` 参数（测 `32MB` 和 `64MB` 两组）**
+
+```ini
+default_statistics_target = 100
+effective_cache_size = 3GB
+jit = off
+maintenance_work_mem = 512MB
+max_parallel_workers = 2
+max_parallel_workers_per_gather = 1
+random_page_cost = 0.5
+shared_buffers = 32MB
+work_mem = 64MB
+
+```
+
+> 预期效果：建设耗时 190 s → **~125 s**（摊销 -0.32 s），热执行 2.72 s → **~2.0～2.3 s**，有效耗时压到 **~2.7～3.0 s**（远低于 100 分门槛 **3.415 s**）。
+
+---
+
+## 三、Q5 直接改版方案（92.67 → 冲 97～100，反超榜首 96.37）
+
+看完你的 92.67 清单 `final_manifest.yaml`，你的“先用瘦索引 `(l_orderkey, l_suppkey)` 筛出 6.9 万行，再回 `lineitem_pkey` 取金额”思路非常聪明，但卡死在两个物理极限上：
+
+1. **键序方向吃亏 5 倍**：45.5 万个 1994 ASIA 订单均匀散落在 1,500 万订单中，导致每次热跑都要把 1.32 GB 的 `idx_2024201568_q5_order_supplier` 叶子页**几乎 100% 扫一遍（~16.5 万页）**，外加 45.5 万次 B-tree 下钻。
+2. **多了无谓的去重聚合**：因为没在回表前对 `(l_orderkey, l_suppkey)` 去重，不得不回表后对 6.9 万行做 `GROUP BY (c_nationkey, l_orderkey, l_linenumber)` + `MAX(numeric)`。
+
+
+
+**核心破局：把 `lineitem` 索引键序翻转为 `(l_suppkey, l_orderkey)`！**
+
+* ASIA 只有 20,000 个供应商（正好占全表 **20%**），按 `l_suppkey` 建索引后，这 20% 的数据在叶子页上**完全连续**，扫描量从 **1.32 GB 骤降到仅 ~232 MB（5 倍缩减）**，B-tree 下钻次数从 45.5 万次降到 **2 万次**！
+* 同时在 SQL 里用**非 `MATERIALIZED` 子查询 + `DISTINCT**`（注意绝不能写 `MATERIALIZED` CTE，否则 PG17 的 `CteScan` 会强行把查询打回单线程！）在进入 `li` 之前去重，**彻底消灭 6.9 万行上的 `MAX(numeric)` 分组**。
+
+给你 **B1（最稳，建设耗时和现在相当）** 和 **B2（激进，彻底消灭回表）** 两个完整版本，建议优先测 **B1**：
+
+### Q5 方案 B1（瘦翻转索引 + 去重回表，推荐首选）
+
+**1. 索引 DDL**
+
+```sql
+CREATE INDEX idx_2024201568_q5_customer_nation
+  ON customer (c_nationkey, c_custkey)
+  WITH (fillfactor = 100);
+
+CREATE INDEX idx_2024201568_q5_orders_1994
+  ON orders (o_orderkey) INCLUDE (o_custkey)
+  WITH (fillfactor = 100)
+  WHERE (o_orderdate >= DATE '1994-01-01' AND o_orderdate < DATE '1995-01-01');
+
+CREATE INDEX idx_2024201568_q5_supp_order
+  ON lineitem (l_suppkey, l_orderkey)
+  WITH (fillfactor = 100);
+
+```
+
+**2. 改写 SQL（100% 语义等价，全程 Parallel-Safe）**
+
+```sql
+SELECT n.n_name, SUM(totals.revenue) AS revenue
+FROM (
+  SELECT h.c_nationkey,
+         SUM(li.l_extendedprice * (1 - li.l_discount)) AS revenue
+  FROM (
+    SELECT DISTINCT c.c_nationkey, k.l_orderkey, k.l_suppkey
+    FROM supplier s
+    JOIN lineitem k ON k.l_suppkey = s.s_suppkey
+    JOIN orders o ON o.o_orderkey = k.l_orderkey
+    JOIN customer c ON c.c_custkey = o.o_custkey
+                   AND c.c_nationkey = s.s_nationkey
+    WHERE s.s_nationkey = ANY (ARRAY(
+        SELECT sn.n_nationkey
+        FROM nation sn
+        JOIN region sr ON sr.r_regionkey = sn.n_regionkey
+        WHERE sr.r_name = 'ASIA'
+      ))
+      AND c.c_nationkey = ANY (ARRAY(
+        SELECT cn.n_nationkey
+        FROM nation cn
+        JOIN region cr ON cr.r_regionkey = cn.n_regionkey
+        WHERE cr.r_name = 'ASIA'
+      ))
+      AND o.o_orderdate >= DATE '1994-01-01'
+      AND o.o_orderdate < DATE '1995-01-01'
+  ) h
+  JOIN lineitem li ON li.l_orderkey = h.l_orderkey
+                  AND li.l_suppkey = h.l_suppkey
+  GROUP BY h.c_nationkey
+) totals
+JOIN nation n ON n.n_nationkey = totals.c_nationkey
+GROUP BY n.n_name
+ORDER BY revenue DESC;
+
+```
+
+**3. `.conf` 参数**
+
+```ini
+default_statistics_target = 100
+effective_cache_size = 3GB
+enable_parallel_hash = on
+jit = off
+maintenance_work_mem = 256MB
+max_parallel_workers = 1
+max_parallel_workers_per_gather = 1
+random_page_cost = 0.5
+shared_buffers = 32MB
+work_mem = 64MB
+
+```
+
+> 跑之前先看一眼 `EXPLAIN`（预估计划），确认 3 件事：
+> 1. `k` 走的是 `Index Only Scan using idx_2024201568_q5_supp_order`；
+> 2. `c JOIN o` 先建成 ~45 万行小 Hash Table，由 `s JOIN k` 去探测它；
+> 3. `li` 走的是 `Index Scan using lineitem_pkey` 且主连接在 `Gather` 并行内部。
+> （如果 `shared_buffers = 32MB` 跑进 95～97，顺手再测一版 `shared_buffers = 1GB`——因为 B1 总工作集只有 ~900 MB，有可能 100% 锁进 PG 缓冲池实现零 `pread()`！）
+> 
+> 
+
+### Q5 方案 B2（如果 B1 热耗时仍 > 1.0 s，测全覆盖免回表版）
+
+* 把 `idx_2024201568_q5_supp_order` 换成：
+```sql
+CREATE INDEX idx_2024201568_q5_supp_cover
+  ON lineitem (l_suppkey)
+  INCLUDE (l_orderkey, l_extendedprice, l_discount)
+  WITH (fillfactor = 100);
+
+```
+
+
+* SQL 删掉外层 `JOIN lineitem li` 和 `DISTINCT`，直接 `SUM(k.l_extendedprice * (1 - k.l_discount))`；
+* 参数配 `shared_buffers = 768MB`（ASIA 20% 切片仅 ~390 MB，可 100% 装进 `shared_buffers`，零回表、零 `pread()`）。
+
+---
+
+## 四、接下来怎么配合最快拿第一？
+
+1. **先跑 Q21 和 Q5**：把上面两套方案直接丢进你本地的脚本/工作台跑 `EXPLAIN` 确认计划形状，再提交官方评测（**记住切题前清理另一题的学生索引**）。
+2. **同时把 Q17 和 Q9 的文件传给我**：只要把这两题当前最高分的 `manifest.yaml` 和 `estimated/actual plan.json` 发过来，我马上照这个精度给你开完 Q17（92.50 → 98+）和 Q9（96.63 → 100.00）的手术方案。
+3. 如果需要我直接在当前浏览器的[调优工作台](https://8.136.128.239/workspace)里帮你操作某一步，直接说一声就行（不过看你本地有 `continue_q21.py` 自动化脚本，用本地脚本改建索引和切换参数比网页点快得多）。

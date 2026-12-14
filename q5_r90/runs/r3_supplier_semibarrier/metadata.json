@@ -1,0 +1,27 @@
+{
+  "case": "r3_supplier_semibarrier",
+  "started_at": "2026-12-09T01:41:01.987185+08:00",
+  "settings": {
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 7793.073,
+      "planning_ms": 6.224,
+      "wall_seconds": 7.9507588325068355,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 3765.015,
+      "planning_ms": 14.13,
+      "wall_seconds": 4.053895875811577,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3765.015,
+  "completed_at": "2026-12-09T01:41:14.135873+08:00"
+}

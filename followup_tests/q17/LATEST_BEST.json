@@ -1,0 +1,36 @@
+{
+  "query_id": "tpch_q17",
+  "official_score": 93.79,
+  "status": "followup_tests_completed",
+  "task_id": "judge_U8YvDznsQqnAdC6N",
+  "timing": {
+    "amortized_setup_seconds": 0.004303455,
+    "baseline_seconds": 50.744620000000005,
+    "effective_seconds": 0.080346455,
+    "effective_speedup": 631.5726064080861,
+    "index_build_seconds": 0.860691,
+    "measured_runs_ms": [
+      83.728,
+      78.093,
+      76.043,
+      75.555,
+      75.216
+    ],
+    "raw_speedup": 667.3148087266416,
+    "setup_amortization_runs": 200,
+    "setup_seconds": 0.860691,
+    "speedup": 667.3148087266416,
+    "statistics_build_seconds": 0.0,
+    "tuned_seconds": 0.076043,
+    "warmup_ms": 13506.708
+  },
+  "files": {
+    "sql": "baseline.sql",
+    "config": "baseline.conf",
+    "manifest": "baseline_manifest.yaml",
+    "official_receipt": "baseline_receipt.json",
+    "catalog": "baseline_catalog.json"
+  },
+  "local_state": "Shared local database restored to Q9 best. This query best remains saved in its accepted manifest and reproduction files.",
+  "baseline_source": "q17_ics"
+}

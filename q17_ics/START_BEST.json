@@ -1,0 +1,35 @@
+{
+  "query_id": "tpch_q17",
+  "official_score": 91.91,
+  "status": "q17_ics_in_progress",
+  "task_id": "judge_hOcMsmCiZBntVwiM",
+  "timing": {
+    "amortized_setup_seconds": 0.00436452,
+    "baseline_seconds": 50.744620000000005,
+    "effective_seconds": 0.08761152,
+    "effective_speedup": 579.2003152096894,
+    "index_build_seconds": 0.872904,
+    "measured_runs_ms": [
+      93.315,
+      85.133,
+      83.247,
+      82.111,
+      81.314
+    ],
+    "raw_speedup": 609.5669513616107,
+    "setup_amortization_runs": 200,
+    "setup_seconds": 0.872904,
+    "speedup": 609.5669513616107,
+    "statistics_build_seconds": 0.0,
+    "tuned_seconds": 0.083247,
+    "warmup_ms": 18431.265
+  },
+  "files": {
+    "sql": "../q17/final.sql",
+    "config": "../q17/final.conf",
+    "manifest": "../q17/final_manifest.yaml",
+    "official_receipt": "../q17/official_result_raw.json",
+    "catalog": "../q17/final_catalog.json"
+  },
+  "local_state": "Switching shared local database from Q5 to Q17; original Q17 best files frozen and preserved."
+}

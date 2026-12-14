@@ -1,0 +1,5 @@
+{
+  "query_id": "tpch_q5",
+  "action": "index",
+  "sql": "CREATE INDEX idx_2024201568_q5_bulk_cover ON lineitem (l_orderkey) INCLUDE (l_suppkey, l_extendedprice, l_discount)"
+}

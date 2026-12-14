@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "case": "baseline",
+      "first_ms": 27416.685,
+      "subsequent_ms": [
+        13360.901,
+        12559.861,
+        13455.724
+      ],
+      "median_ms": 13360.901
+    },
+    {
+      "case": "sql_window",
+      "first_ms": 795.156,
+      "subsequent_ms": [
+        491.138,
+        243.031,
+        246.451
+      ],
+      "median_ms": 246.451
+    },
+    {
+      "case": "rewrite_parameters",
+      "first_ms": 1448.729,
+      "subsequent_ms": [
+        158.412,
+        164.455,
+        168.844
+      ],
+      "median_ms": 164.455
+    },
+    {
+      "case": "aggregate_parameters",
+      "first_ms": 177.73,
+      "subsequent_ms": [
+        177.907,
+        198.293,
+        187.595
+      ],
+      "median_ms": 187.595
+    },
+    {
+      "case": "combined_final",
+      "first_ms": 292.711,
+      "subsequent_ms": [
+        62.752,
+        53.068,
+        52.931
+      ],
+      "median_ms": 53.068
+    }
+  ],
+  "official_result": {
+    "status": "passed",
+    "query_id": "tpch_q17",
+    "submission_id": "sub_2024201568_tpch_q17_1f1e81a4",
+    "task_id": "judge_hOcMsmCiZBntVwiM",
+    "node_id": "judge-class1",
+    "official_score": 91.91,
+    "historical_best_score": 91.91,
+    "full_mark_threshold": 60,
+    "correctness_passed": true,
+    "timing": {
+      "amortized_setup_seconds": 0.00436452,
+      "baseline_seconds": 50.744620000000005,
+      "effective_seconds": 0.08761152,
+      "effective_speedup": 579.2003152096894,
+      "index_build_seconds": 0.872904,
+      "measured_runs_ms": [
+        93.315,
+        85.133,
+        83.247,
+        82.111,
+        81.314
+      ],
+      "raw_speedup": 609.5669513616107,
+      "setup_amortization_runs": 200,
+      "setup_seconds": 0.872904,
+      "speedup": 609.5669513616107,
+      "statistics_build_seconds": 0.0,
+      "tuned_seconds": 0.083247,
+      "warmup_ms": 18431.265
+    },
+    "completed_at": "2026-12-08T12:34:54.504116+00:00",
+    "sql": "final.sql",
+    "indexes": "final_indexes.sql",
+    "config": "final.conf",
+    "manifest": "final_manifest.yaml",
+    "score_recomputed_with_manual_T120": 91.91
+  }
+}

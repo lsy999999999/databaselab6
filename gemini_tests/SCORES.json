@@ -1,0 +1,53 @@
+{
+  "total": 384.68,
+  "queries": {
+    "q5": {
+      "before": 92.67,
+      "after": 92.67,
+      "files": {
+        "sql": "baseline.sql",
+        "config": "baseline.conf",
+        "manifest": "baseline_manifest.yaml",
+        "catalog": "baseline_catalog.json",
+        "official_receipt": "/Applications/数据库概论/lab6/q5_r90/official_result_19_raw.json"
+      },
+      "task_id": "judge_lP3lbbEbyN1wrR8R"
+    },
+    "q17": {
+      "before": 92.5,
+      "after": 93.79,
+      "files": {
+        "sql": "lateral_sum.sql",
+        "config": "wide768.conf",
+        "manifest": "gem_q17_wide_window_manifest.yaml",
+        "official_receipt": "official_result_1_raw.json",
+        "catalog": "gem_q17_wide_window_catalog.json"
+      },
+      "task_id": "judge_U8YvDznsQqnAdC6N"
+    },
+    "q21": {
+      "before": 97.18,
+      "after": 98.22,
+      "files": {
+        "sql": "baseline.sql",
+        "config": "late32.conf",
+        "manifest": "gem_q21_late32_manifest.yaml",
+        "official_receipt": "official_result_1_raw.json",
+        "catalog": "gem_q21_late32_catalog.json"
+      },
+      "task_id": "judge_pnz6QP4r3jmBEHam"
+    },
+    "q9": {
+      "before": 96.63,
+      "after": 100.0,
+      "files": {
+        "sql": "integer_year.sql",
+        "config": "cache1g.conf",
+        "manifest": "gem_q9_int1g_manifest.yaml",
+        "official_receipt": "official_result_1_raw.json",
+        "catalog": "gem_q9_int1g_catalog.json"
+      },
+      "task_id": "judge_sk2pgjA1p2GhWGWG"
+    }
+  }
+}

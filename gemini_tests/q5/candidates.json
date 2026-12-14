@@ -1,0 +1,14 @@
+{
+  "1": {
+    "name": "gem_q5_b1_32",
+    "sql": "b1.sql",
+    "config": "cache32MB.conf",
+    "catalog": "gem_q5_b1_32_catalog.json"
+  },
+  "2": {
+    "name": "gem_q5_b2_768",
+    "sql": "b2.sql",
+    "config": "cache768MB.conf",
+    "catalog": "gem_q5_b2_768_catalog.json"
+  }
+}

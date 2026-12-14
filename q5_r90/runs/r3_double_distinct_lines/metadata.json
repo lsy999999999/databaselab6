@@ -1,0 +1,41 @@
+{
+  "case": "r3_double_distinct_lines",
+  "started_at": "2026-12-09T01:58:18.007405+08:00",
+  "settings": {
+    "statement_timeout": "45000"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 31765.618,
+      "planning_ms": 16.377,
+      "wall_seconds": 32.09730524942279,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 11926.718,
+      "planning_ms": 33.246,
+      "wall_seconds": 12.196288250386715,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 8732.443,
+      "planning_ms": 8.194,
+      "wall_seconds": 8.929180250503123,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 18713.754,
+      "planning_ms": 25.135,
+      "wall_seconds": 19.219036040827632,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 11926.718,
+  "completed_at": "2026-12-09T01:59:50.311374+08:00"
+}

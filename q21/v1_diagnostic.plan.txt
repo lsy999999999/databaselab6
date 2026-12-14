@@ -1,0 +1,55 @@
+Limit (cost=311724.87..311724.88 rows=1 width=34) (actual time=9407.98..9424.09 rows=100 loops=1)
+  Buffers: shared hit=3137642 read=251465
+  ->  Sort (cost=311724.87..311724.88 rows=1 width=34) (actual time=9407.98..9424.08 rows=100 loops=1)
+      Sort Key: (count(*)) DESC, supplier.s_name
+      Buffers: shared hit=3137642 read=251465
+      ->  Aggregate (cost=311724.84..311724.86 rows=1 width=34) (actual time=9403.71..9423.28 rows=4009 loops=1)
+          Group Key: supplier.s_name
+          Buffers: shared hit=3137636 read=251465
+          ->  Sort (cost=311724.84..311724.85 rows=1 width=26) (actual time=9403.69..9420.79 rows=39448 loops=1)
+              Sort Key: supplier.s_name
+              Buffers: shared hit=3137636 read=251465
+              ->  Nested Loop (cost=25061.55..311724.83 rows=1 width=26) (actual time=2465.59..9341.53 rows=39448 loops=1)
+                  Join Filter: (l2.l_suppkey <> l1.l_suppkey)
+                  Rows Removed by Join Filter: 42331
+                  Buffers: shared hit=3137636 read=251465
+                  ->  Gather (cost=25060.99..311719.50 rows=1 width=38) (actual time=2465.04..9219.93 rows=66378 loops=1)
+                      Workers Planned: 1
+                      Workers Launched: 1
+                      Buffers: shared hit=2871971 read=251465
+                      ->  Nested Loop (cost=24060.99..310719.40 rows=1 width=38) (actual time=2455.36..9225.20 rows=33189 loops=2)
+                          Buffers: shared hit=2871971 read=251465
+                          ->  Hash Join (cost=24060.42..142539.52 rows=228840 width=38) (actual time=2454.74..4888.80 rows=367262 loops=2)
+                              Hash Cond: (orders.o_orderkey = l1.l_orderkey)
+                              Buffers: shared hit=152461 read=30483
+                              ->  Index Only Scan using idx_2024201568_q21_finished on orders (cost=0.43..90004.73 rows=4340588 width=4) (actual time=0.49..644.28 rows=3654592 loops=2)
+                                  Buffers: shared hit=161 read=19981
+                              ->  Hash (cost=18245.18..18245.18 rows=465185 width=34) (actual time=2439.37..2439.38 rows=761183 loops=2)
+                                  Buffers: shared hit=152270 read=10502
+                                  ->  Nested Loop (cost=1.89..18245.18 rows=465185 width=34) (actual time=2.57..1863.64 rows=761183 loops=2)
+                                      Buffers: shared hit=152270 read=10502
+                                      ->  Hash Join (cost=1.32..3034.15 rows=2353 width=30) (actual time=0.56..170.41 rows=2005 loops=2)
+                                          Hash Cond: (supplier.s_nationkey = nation.n_nationkey)
+                                          Buffers: shared hit=139 read=2127
+                                          ->  Seq Scan on supplier (cost=0.00..2852.24 rows=58824 width=34) (actual time=0.16..157.85 rows=50000 loops=2)
+                                              Buffers: shared hit=137 read=2127
+                                          ->  Hash (cost=1.31..1.31 rows=1 width=4) (actual time=0.09..0.09 rows=1 loops=2)
+                                              Buffers: shared hit=2
+                                              ->  Seq Scan on nation (cost=0.00..1.31 rows=1 width=4) (actual time=0.06..0.06 rows=1 loops=2)
+                                                  Filter: (n_name = 'SAUDI ARABIA'::bpchar)
+                                                  Rows Removed by Filter: 24
+                                                  Buffers: shared hit=2
+                                      ->  Index Only Scan using idx_2024201568_q21_late_supplier on lineitem l1 (cost=0.56..4.48 rows=198 width=8) (actual time=0.44..0.82 rows=380 loops=4010)
+                                          Index Cond: (l_suppkey = supplier.s_suppkey)
+                                          Buffers: shared hit=152131 read=8375
+                          ->  Index Only Scan using idx_2024201568_q21_order_cover on lineitem l3 (cost=0.56..4.26 rows=48 width=8) (actual time=0.01..0.01 rows=1 loops=734523)
+                              Index Cond: (l_orderkey = l1.l_orderkey)
+                              Filter: ((l_receiptdate > l_commitdate) AND (l_suppkey <> l1.l_suppkey))
+                              Rows Removed by Filter: 1
+                              Buffers: shared hit=2719510 read=220982
+                  ->  Index Only Scan using idx_2024201568_q21_order_cover on lineitem l2 (cost=0.56..3.54 rows=144 width=8) (actual time=0.00..0.00 rows=1 loops=66378)
+                      Index Cond: (l_orderkey = orders.o_orderkey)
+                      Buffers: shared hit=265665
+Settings: effective_cache_size = 3GB, jit = off, max_parallel_workers = 2, max_parallel_workers_per_gather = 1, random_page_cost = 0.5, search_path = public, work_mem = 64MB
+Planning Time: 6.61 ms
+Execution Time: 9425.31 ms

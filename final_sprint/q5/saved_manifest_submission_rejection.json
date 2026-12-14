@@ -1,0 +1,11 @@
+{
+  "stage": "submit-query",
+  "accepted": false,
+  "valid": false,
+  "errors": [
+    "禁止直接手工编辑提交 YAML：请先在前面步骤（② SQL 改写 / ③ 索引调优 / ④ 数据库参数 / ⑤ 统计信息）完成调优，并点击「同步本地状态到提交草稿」自动生成清单后再正式提交。"
+  ],
+  "source_manifest": "cover_review_manifest.yaml",
+  "cause": "Saved candidate validated, but the platform draft had since been synchronized to the restored best state.",
+  "recorded_at": "2026-12-11T13:32:48.772675+08:00"
+}

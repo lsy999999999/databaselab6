@@ -1,0 +1,39 @@
+{
+  "case": "combined_final",
+  "started_at": "2026-12-08T20:33:15.503102+08:00",
+  "settings": {},
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 292.711,
+      "planning_ms": 0.467,
+      "wall_seconds": 0.3513295827433467,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 62.752,
+      "planning_ms": 0.413,
+      "wall_seconds": 0.11790375038981438,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 53.068,
+      "planning_ms": 0.305,
+      "wall_seconds": 0.10780070815235376,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 52.931,
+      "planning_ms": 0.255,
+      "wall_seconds": 0.10255833342671394,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 53.068,
+  "completed_at": "2026-12-08T20:33:16.242363+08:00"
+}

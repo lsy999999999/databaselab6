@@ -1,0 +1,59 @@
+                                                                                                                                  QUERY PLAN                                                                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=4281771.09..4282917.14 rows=458421 width=136)
+   Output: eo.n_name, (sum((l.l_extendedprice * ('1'::numeric - l.l_discount))))
+   Sort Key: (sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))) DESC
+   CTE eligible_orders
+     ->  Hash Join  (cost=65703.32..585388.65 rows=458421 width=34)
+           Output: o.o_orderkey, c.c_nationkey, n.n_name
+           Hash Cond: (o.o_custkey = c.c_custkey)
+           ->  Seq Scan on public.orders o  (cost=0.00..486253.71 rows=2292107 width=8)
+                 Output: o.o_orderkey, o.o_custkey
+                 Filter: ((o.o_orderdate >= '1994-01-01'::date) AND (o.o_orderdate < '1995-01-01 00:00:00'::timestamp without time zone))
+           ->  Hash  (cost=59609.62..59609.62 rows=299976 width=34)
+                 Output: n.n_name, c.c_nationkey, c.c_custkey
+                 ->  Hash Join  (cost=2.51..59609.62 rows=299976 width=34)
+                       Output: n.n_name, c.c_nationkey, c.c_custkey
+                       Hash Cond: (c.c_nationkey = n.n_nationkey)
+                       ->  Seq Scan on public.customer c  (cost=0.00..50982.80 rows=1499880 width=8)
+                             Output: c.c_custkey, c.c_name, c.c_address, c.c_nationkey, c.c_phone, c.c_acctbal, c.c_mktsegment, c.c_comment
+                       ->  Hash  (cost=2.45..2.45 rows=5 width=30)
+                             Output: n.n_name, n.n_nationkey
+                             ->  Hash Join  (cost=1.07..2.45 rows=5 width=30)
+                                   Output: n.n_name, n.n_nationkey
+                                   Inner Unique: true
+                                   Hash Cond: (n.n_regionkey = r.r_regionkey)
+                                   ->  Seq Scan on public.nation n  (cost=0.00..1.25 rows=25 width=34)
+                                         Output: n.n_nationkey, n.n_name, n.n_regionkey, n.n_comment
+                                   ->  Hash  (cost=1.06..1.06 rows=1 width=4)
+                                         Output: r.r_regionkey
+                                         ->  Seq Scan on public.region r  (cost=0.00..1.06 rows=1 width=4)
+                                               Output: r.r_regionkey
+                                               Filter: (r.r_name = 'ASIA'::bpchar)
+   ->  HashAggregate  (cost=3500728.89..3590598.40 rows=458421 width=136)
+         Output: eo.n_name, sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))
+         Group Key: eo.n_name
+         Planned Partitions: 32
+         ->  Hash Join  (cost=28169.74..3092373.11 rows=2393294 width=116)
+               Output: eo.n_name, l.l_extendedprice, l.l_discount
+               Hash Cond: ((l.l_orderkey = eo.o_orderkey) AND (s.s_nationkey = eo.c_nationkey))
+               ->  Hash Join  (cost=4514.00..1887000.02 rows=59846321 width=20)
+                     Output: l.l_extendedprice, l.l_discount, l.l_orderkey, s.s_nationkey
+                     Inner Unique: true
+                     Hash Cond: (l.l_suppkey = s.s_suppkey)
+                     ->  Seq Scan on public.lineitem l  (cost=0.00..1725013.60 rows=59986960 width=20)
+                           Output: l.l_orderkey, l.l_partkey, l.l_suppkey, l.l_linenumber, l.l_quantity, l.l_extendedprice, l.l_discount, l.l_tax, l.l_returnflag, l.l_linestatus, l.l_shipdate, l.l_commitdate, l.l_receiptdate, l.l_shipinstruct, l.l_shipmode, l.l_comment
+                     ->  Hash  (cost=3264.00..3264.00 rows=100000 width=8)
+                           Output: s.s_suppkey, s.s_nationkey
+                           ->  Seq Scan on public.supplier s  (cost=0.00..3264.00 rows=100000 width=8)
+                                 Output: s.s_suppkey, s.s_nationkey
+               ->  Hash  (cost=9168.42..9168.42 rows=458421 width=112)
+                     Output: eo.n_name, eo.o_orderkey, eo.c_nationkey
+                     ->  CTE Scan on eligible_orders eo  (cost=0.00..9168.42 rows=458421 width=112)
+                           Output: eo.n_name, eo.o_orderkey, eo.c_nationkey
+ Settings: effective_cache_size = '512MB', max_parallel_workers = '2', max_parallel_workers_per_gather = '0'
+ JIT:
+   Functions: 54
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+(55 rows)
+

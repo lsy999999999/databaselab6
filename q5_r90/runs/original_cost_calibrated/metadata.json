@@ -1,0 +1,39 @@
+{
+  "case": "original_cost_calibrated",
+  "started_at": "2026-12-08T23:08:35.429630+08:00",
+  "settings": {},
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 7879.55,
+      "planning_ms": 1.531,
+      "wall_seconds": 7.948788458481431,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 9891.792,
+      "planning_ms": 4.629,
+      "wall_seconds": 10.02717987447977,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 11575.543,
+      "planning_ms": 132.313,
+      "wall_seconds": 11.931721249595284,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 11643.475,
+      "planning_ms": 15.841,
+      "wall_seconds": 11.83701862487942,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 11575.543,
+  "completed_at": "2026-12-08T23:09:17.254566+08:00"
+}

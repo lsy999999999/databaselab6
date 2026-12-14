@@ -1,0 +1,25 @@
+{
+  "case": "supplier_arrays_screen",
+  "started_at": "2026-12-08T22:33:11.348994+08:00",
+  "settings": {},
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 37268.849,
+      "planning_ms": 1.005,
+      "wall_seconds": 37.324159250594676,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 31927.192,
+      "planning_ms": 2.378,
+      "wall_seconds": 32.04585495777428,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 31927.192,
+  "completed_at": "2026-12-08T22:34:20.810517+08:00"
+}

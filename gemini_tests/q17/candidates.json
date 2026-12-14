@@ -1,0 +1,14 @@
+{
+  "1": {
+    "name": "gem_q17_wide_window",
+    "sql": "lateral_sum.sql",
+    "config": "wide768.conf",
+    "catalog": "gem_q17_wide_window_catalog.json"
+  },
+  "2": {
+    "name": "gem_q17_wide_array",
+    "sql": "array_sum.sql",
+    "config": "wide768.conf",
+    "catalog": "gem_q17_wide_array_catalog.json"
+  }
+}

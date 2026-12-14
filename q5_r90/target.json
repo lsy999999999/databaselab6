@@ -1,0 +1,11 @@
+{
+  "target_score": 90,
+  "T": 15,
+  "baseline_seconds": 73.403864,
+  "maximum_effective_seconds": 2.1115598662711546,
+  "comparison_score_98_maximum_effective_seconds": 1.7162484953634705,
+  "latest_best_score": 81.87,
+  "latest_best_effective_seconds": 2.623176565,
+  "gap_seconds_to_90": 0.5116166987288455,
+  "required_hot_seconds_with_current_best_setup": 1.5897203012711545
+}

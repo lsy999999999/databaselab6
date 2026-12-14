@@ -1,0 +1,19 @@
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=315010.79..315010.80 rows=1 width=32)
+   ->  Subquery Scan on candidate_lines  (cost=313126.45..314963.68 rows=18843 width=8)
+         Filter: (candidate_lines.l_quantity < (0.2 * candidate_lines.mean_quantity))
+         ->  WindowAgg  (cost=313126.45..314115.73 rows=56530 width=49)
+               ->  Sort  (cost=313126.45..313267.78 rows=56530 width=17)
+                     Sort Key: l.l_partkey
+                     ->  Nested Loop  (cost=0.44..308664.33 rows=56530 width=17)
+                           ->  Seq Scan on part p  (cost=0.00..70991.57 rows=1885 width=4)
+                                 Filter: ((p_brand = 'Brand#23'::bpchar) AND (p_container = 'MED BOX'::bpchar))
+                           ->  Index Scan using dbqo_baseline_lineitem_partkey_idx on lineitem l  (cost=0.44..125.78 rows=31 width=17)
+                                 Index Cond: (l_partkey = p.p_partkey)
+ Settings: effective_cache_size = '512MB', max_parallel_workers = '2', max_parallel_workers_per_gather = '0'
+ JIT:
+   Functions: 14
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+(15 rows)
+

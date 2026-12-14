@@ -1,0 +1,273 @@
+{
+  "ok": true,
+  "query_id": "tpch_q17",
+  "database": "tpch_sf10",
+  "source": "local-runner",
+  "sql": "SELECT SUM(v.revenue)/7.0 AS avg_yearly\nFROM part p\nCROSS JOIN LATERAL (\n SELECT SUM(w.l_extendedprice) AS revenue\n FROM (\n  SELECT l.l_extendedprice,l.l_quantity,AVG(l.l_quantity) OVER () AS mean_quantity\n  FROM lineitem l WHERE l.l_partkey=p.p_partkey\n ) w WHERE w.l_quantity < 0.2*w.mean_quantity\n) v\nWHERE p.p_brand='Brand#23' AND p.p_container='MED BOX'",
+  "analyze": false,
+  "plan_json": {
+    "Plan": {
+      "Node Type": "Aggregate",
+      "Strategy": "Plain",
+      "Partial Mode": "Simple",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 76440.77,
+      "Total Cost": 76440.78,
+      "Plan Rows": 1,
+      "Plan Width": 32,
+      "Plans": [
+        {
+          "Node Type": "Nested Loop",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Join Type": "Inner",
+          "Startup Cost": 40.78,
+          "Total Cost": 76436.05,
+          "Plan Rows": 1885,
+          "Plan Width": 32,
+          "Inner Unique": false,
+          "Plans": [
+            {
+              "Node Type": "Gather",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 0.28,
+              "Total Cost": 58.19,
+              "Plan Rows": 1885,
+              "Plan Width": 4,
+              "Workers Planned": 1,
+              "Single Copy": false,
+              "Plans": [
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": true,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "idx_2024201568_q17_part_par",
+                  "Relation Name": "part",
+                  "Alias": "p",
+                  "Startup Cost": 0.28,
+                  "Total Cost": 58.19,
+                  "Plan Rows": 1109,
+                  "Plan Width": 4
+                }
+              ]
+            },
+            {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Simple",
+              "Parent Relationship": "Inner",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 40.5,
+              "Total Cost": 40.51,
+              "Plan Rows": 1,
+              "Plan Width": 32,
+              "Plans": [
+                {
+                  "Node Type": "Subquery Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Alias": "w",
+                  "Startup Cost": 38.8,
+                  "Total Cost": 40.47,
+                  "Plan Rows": 11,
+                  "Plan Width": 8,
+                  "Filter": "(w.l_quantity < (0.2 * w.mean_quantity))",
+                  "Plans": [
+                    {
+                      "Node Type": "WindowAgg",
+                      "Parent Relationship": "Subquery",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 38.8,
+                      "Total Cost": 39.96,
+                      "Plan Rows": 34,
+                      "Plan Width": 45,
+                      "Plans": [
+                        {
+                          "Node Type": "Index Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Scan Direction": "Forward",
+                          "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+                          "Relation Name": "lineitem",
+                          "Alias": "l",
+                          "Startup Cost": 0.44,
+                          "Total Cost": 39.53,
+                          "Plan Rows": 34,
+                          "Plan Width": 13,
+                          "Index Cond": "(l_partkey = p.p_partkey)"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_text": "Aggregate (cost=76440.77..76440.78 rows=1 width=32)\n  ->  Nested Loop (cost=40.78..76436.05 rows=1885 width=32)\n      ->  Gather (cost=0.28..58.19 rows=1885 width=4)\n          Workers Planned: 1\n          ->  Index Only Scan using idx_2024201568_q17_part_par on part p (cost=0.28..58.19 rows=1109 width=4)\n      ->  Aggregate (cost=40.50..40.51 rows=1 width=32)\n          ->  Subquery Scan w (cost=38.80..40.47 rows=11 width=8)\n              Filter: (w.l_quantity < (0.2 * w.mean_quantity))\n              ->  WindowAgg (cost=38.80..39.96 rows=34 width=45)\n                  ->  Index Scan using dbqo_baseline_lineitem_partkey_idx on lineitem l (cost=0.44..39.53 rows=34 width=13)\n                      Index Cond: (l_partkey = p.p_partkey)",
+  "plan_summary": {
+    "node_type": "Aggregate",
+    "relation": null,
+    "index": null,
+    "join_type": null,
+    "plan_rows": 1,
+    "actual_rows": null,
+    "actual_loops": null,
+    "actual_total_time_ms": null,
+    "shared_hit_blocks": 0,
+    "shared_read_blocks": 0,
+    "temp_read_blocks": 0,
+    "temp_written_blocks": 0,
+    "children": [
+      {
+        "node_type": "Nested Loop",
+        "relation": null,
+        "index": null,
+        "join_type": "Inner",
+        "plan_rows": 1885,
+        "actual_rows": null,
+        "actual_loops": null,
+        "actual_total_time_ms": null,
+        "shared_hit_blocks": 0,
+        "shared_read_blocks": 0,
+        "temp_read_blocks": 0,
+        "temp_written_blocks": 0,
+        "children": [
+          {
+            "node_type": "Gather",
+            "relation": null,
+            "index": null,
+            "join_type": null,
+            "plan_rows": 1885,
+            "actual_rows": null,
+            "actual_loops": null,
+            "actual_total_time_ms": null,
+            "shared_hit_blocks": 0,
+            "shared_read_blocks": 0,
+            "temp_read_blocks": 0,
+            "temp_written_blocks": 0,
+            "children": [
+              {
+                "node_type": "Index Only Scan",
+                "relation": "part",
+                "index": "idx_2024201568_q17_part_par",
+                "join_type": null,
+                "plan_rows": 1109,
+                "actual_rows": null,
+                "actual_loops": null,
+                "actual_total_time_ms": null,
+                "shared_hit_blocks": 0,
+                "shared_read_blocks": 0,
+                "temp_read_blocks": 0,
+                "temp_written_blocks": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "node_type": "Aggregate",
+            "relation": null,
+            "index": null,
+            "join_type": null,
+            "plan_rows": 1,
+            "actual_rows": null,
+            "actual_loops": null,
+            "actual_total_time_ms": null,
+            "shared_hit_blocks": 0,
+            "shared_read_blocks": 0,
+            "temp_read_blocks": 0,
+            "temp_written_blocks": 0,
+            "children": [
+              {
+                "node_type": "Subquery Scan",
+                "relation": null,
+                "index": null,
+                "join_type": null,
+                "plan_rows": 11,
+                "actual_rows": null,
+                "actual_loops": null,
+                "actual_total_time_ms": null,
+                "shared_hit_blocks": 0,
+                "shared_read_blocks": 0,
+                "temp_read_blocks": 0,
+                "temp_written_blocks": 0,
+                "children": [
+                  {
+                    "node_type": "WindowAgg",
+                    "relation": null,
+                    "index": null,
+                    "join_type": null,
+                    "plan_rows": 34,
+                    "actual_rows": null,
+                    "actual_loops": null,
+                    "actual_total_time_ms": null,
+                    "shared_hit_blocks": 0,
+                    "shared_read_blocks": 0,
+                    "temp_read_blocks": 0,
+                    "temp_written_blocks": 0,
+                    "children": [
+                      {
+                        "node_type": "Index Scan",
+                        "relation": "lineitem",
+                        "index": "dbqo_baseline_lineitem_partkey_idx",
+                        "join_type": null,
+                        "plan_rows": 34,
+                        "actual_rows": null,
+                        "actual_loops": null,
+                        "actual_total_time_ms": null,
+                        "shared_hit_blocks": 0,
+                        "shared_read_blocks": 0,
+                        "temp_read_blocks": 0,
+                        "temp_written_blocks": 0,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "planning_time_ms": null,
+  "execution_time_ms": null,
+  "settings": {},
+  "workspace": {
+    "student_id": "2024201568",
+    "container_name": "dbqo-pg-2024201568",
+    "database": "tpch_sf10",
+    "db_host": "127.0.0.1",
+    "db_port": 57971,
+    "engine": "postgresql",
+    "runner_username": "student",
+    "container_network": "dbqo_2024201568_net",
+    "data_volume": "dbqo_2024201568_pgdata",
+    "isolation_mode": "local-runner",
+    "local_runner_port": 17890,
+    "status": "running",
+    "provider": "local-runner",
+    "execution_available": true,
+    "image": "dbqo/postgres-tpch10:pg17.11-tpch-sf10-v1",
+    "resources": {
+      "cpus": "2",
+      "memory": "4g",
+      "memory_swap": "4g",
+      "shm": "512m"
+    }
+  }
+}

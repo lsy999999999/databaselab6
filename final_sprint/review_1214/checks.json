@@ -1,0 +1,552 @@
+[
+  {
+    "query": "q17_lateral.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q17_lateral.sql",
+    "fixture": "endpoints",
+    "passed": true
+  },
+  {
+    "query": "q17_lateral.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q17_lateral.sql",
+    "fixture": "nullqty",
+    "passed": true
+  },
+  {
+    "query": "q17_lateral.sql",
+    "fixture": "nanqty",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_lateral.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_lateral.sql",
+    "fixture": "endpoints",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_lateral.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_lateral.sql",
+    "fixture": "nullqty",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_lateral.sql",
+    "fixture": "nanqty",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_paired.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_paired.sql",
+    "fixture": "endpoints",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_paired.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_paired.sql",
+    "fixture": "nullqty",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_paired.sql",
+    "fixture": "nanqty",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_window.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_window.sql",
+    "fixture": "endpoints",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_window.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_window.sql",
+    "fixture": "nullqty",
+    "passed": true
+  },
+  {
+    "query": "q17_outer_window.sql",
+    "fixture": "nanqty",
+    "passed": true
+  },
+  {
+    "query": "q17_paired.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q17_paired.sql",
+    "fixture": "endpoints",
+    "passed": true
+  },
+  {
+    "query": "q17_paired.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q17_paired.sql",
+    "fixture": "nullqty",
+    "passed": true
+  },
+  {
+    "query": "q17_paired.sql",
+    "fixture": "nanqty",
+    "passed": true
+  },
+  {
+    "query": "q17_window.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q17_window.sql",
+    "fixture": "endpoints",
+    "passed": true
+  },
+  {
+    "query": "q17_window.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q17_window.sql",
+    "fixture": "nullqty",
+    "passed": true
+  },
+  {
+    "query": "q17_window.sql",
+    "fixture": "nanqty",
+    "passed": true
+  },
+  {
+    "query": "q21_control.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q21_control.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q21_control.sql",
+    "fixture": "unfinished",
+    "passed": true
+  },
+  {
+    "query": "q21_control.sql",
+    "fixture": "nullsupplier",
+    "passed": true
+  },
+  {
+    "query": "q21_diff.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q21_diff.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q21_diff.sql",
+    "fixture": "unfinished",
+    "passed": true
+  },
+  {
+    "query": "q21_diff.sql",
+    "fixture": "nullsupplier",
+    "passed": true
+  },
+  {
+    "query": "q21_disjunction.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q21_disjunction.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q21_disjunction.sql",
+    "fixture": "unfinished",
+    "passed": true
+  },
+  {
+    "query": "q21_disjunction.sql",
+    "fixture": "nullsupplier",
+    "passed": true
+  },
+  {
+    "query": "q21_late_both.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q21_late_both.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q21_late_both.sql",
+    "fixture": "unfinished",
+    "passed": true
+  },
+  {
+    "query": "q21_late_both.sql",
+    "fixture": "nullsupplier",
+    "passed": true
+  },
+  {
+    "query": "q21_late_both_or.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q21_late_both_or.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q21_late_both_or.sql",
+    "fixture": "unfinished",
+    "passed": true
+  },
+  {
+    "query": "q21_late_both_or.sql",
+    "fixture": "nullsupplier",
+    "passed": true
+  },
+  {
+    "query": "q21_late_bounds.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q21_late_bounds.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q21_late_bounds.sql",
+    "fixture": "unfinished",
+    "passed": true
+  },
+  {
+    "query": "q21_late_bounds.sql",
+    "fixture": "nullsupplier",
+    "passed": true
+  },
+  {
+    "query": "q21_late_bounds_or.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q21_late_bounds_or.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q21_late_bounds_or.sql",
+    "fixture": "unfinished",
+    "passed": true
+  },
+  {
+    "query": "q21_late_bounds_or.sql",
+    "fixture": "nullsupplier",
+    "passed": true
+  },
+  {
+    "query": "q21_late_order.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q21_late_order.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q21_late_order.sql",
+    "fixture": "unfinished",
+    "passed": true
+  },
+  {
+    "query": "q21_late_order.sql",
+    "fixture": "nullsupplier",
+    "passed": true
+  },
+  {
+    "query": "q21_late_order_or.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q21_late_order_or.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q21_late_order_or.sql",
+    "fixture": "unfinished",
+    "passed": true
+  },
+  {
+    "query": "q21_late_order_or.sql",
+    "fixture": "nullsupplier",
+    "passed": true
+  },
+  {
+    "query": "q21_truth.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q21_truth.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q21_truth.sql",
+    "fixture": "unfinished",
+    "passed": true
+  },
+  {
+    "query": "q21_truth.sql",
+    "fixture": "nullsupplier",
+    "passed": true
+  },
+  {
+    "query": "q5_control.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q5_control.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q5_control.sql",
+    "fixture": "nullprice",
+    "passed": true
+  },
+  {
+    "query": "q5_control.sql",
+    "fixture": "nulldiscount",
+    "passed": true
+  },
+  {
+    "query": "q5_control.sql",
+    "fixture": "nan",
+    "passed": true
+  },
+  {
+    "query": "q5_keyfirst.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q5_keyfirst.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q5_keyfirst.sql",
+    "fixture": "nullprice",
+    "passed": true
+  },
+  {
+    "query": "q5_keyfirst.sql",
+    "fixture": "nulldiscount",
+    "passed": true
+  },
+  {
+    "query": "q5_keyfirst.sql",
+    "fixture": "nan",
+    "passed": true
+  },
+  {
+    "query": "q5_none.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q5_none.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q5_none.sql",
+    "fixture": "nullprice",
+    "passed": true
+  },
+  {
+    "query": "q5_none.sql",
+    "fixture": "nulldiscount",
+    "passed": true
+  },
+  {
+    "query": "q5_none.sql",
+    "fixture": "nan",
+    "passed": true
+  },
+  {
+    "query": "q5_once.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q5_once.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q5_once.sql",
+    "fixture": "nullprice",
+    "passed": true
+  },
+  {
+    "query": "q5_once.sql",
+    "fixture": "nulldiscount",
+    "passed": true
+  },
+  {
+    "query": "q5_once.sql",
+    "fixture": "nan",
+    "passed": true
+  },
+  {
+    "query": "q5_reuse.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q5_reuse.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q5_reuse.sql",
+    "fixture": "nullprice",
+    "passed": true
+  },
+  {
+    "query": "q5_reuse.sql",
+    "fixture": "nulldiscount",
+    "passed": true
+  },
+  {
+    "query": "q5_reuse.sql",
+    "fixture": "nan",
+    "passed": true
+  },
+  {
+    "query": "q5_reuse_late.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q5_reuse_late.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q5_reuse_late.sql",
+    "fixture": "nullprice",
+    "passed": true
+  },
+  {
+    "query": "q5_reuse_late.sql",
+    "fixture": "nulldiscount",
+    "passed": true
+  },
+  {
+    "query": "q5_reuse_late.sql",
+    "fixture": "nan",
+    "passed": true
+  },
+  {
+    "query": "q5_singlecond.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q5_singlecond.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q5_singlecond.sql",
+    "fixture": "nullprice",
+    "passed": true
+  },
+  {
+    "query": "q5_singlecond.sql",
+    "fixture": "nulldiscount",
+    "passed": true
+  },
+  {
+    "query": "q5_singlecond.sql",
+    "fixture": "nan",
+    "passed": true
+  },
+  {
+    "query": "q5_stream.sql",
+    "fixture": "standard",
+    "passed": true
+  },
+  {
+    "query": "q5_stream.sql",
+    "fixture": "empty",
+    "passed": true
+  },
+  {
+    "query": "q5_stream.sql",
+    "fixture": "nullprice",
+    "passed": true
+  },
+  {
+    "query": "q5_stream.sql",
+    "fixture": "nulldiscount",
+    "passed": true
+  },
+  {
+    "query": "q5_stream.sql",
+    "fixture": "nan",
+    "passed": true
+  }
+]

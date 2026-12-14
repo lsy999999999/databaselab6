@@ -1,0 +1,42 @@
+{
+  "case": "cover_bounds_parallel2_jit",
+  "started_at": "2026-12-09T00:17:39.645358+08:00",
+  "settings": {
+    "max_parallel_workers_per_gather": "2",
+    "jit": "on"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 4437.931,
+      "planning_ms": 6.542,
+      "wall_seconds": 4.525168124586344,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 6242.608,
+      "planning_ms": 2.163,
+      "wall_seconds": 6.3260608753189445,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 4909.074,
+      "planning_ms": 10.212,
+      "wall_seconds": 5.087441584095359,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 4500.358,
+      "planning_ms": 2.743,
+      "wall_seconds": 4.602967834100127,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 4909.074,
+  "completed_at": "2026-12-09T00:18:00.312874+08:00"
+}

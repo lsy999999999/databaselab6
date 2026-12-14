@@ -1,0 +1,22 @@
+{
+  "13": {
+    "name": "r4_private_hash",
+    "sql": "round3/double_initarray.sql",
+    "config": "round4/private_hash.conf"
+  },
+  "14": {
+    "name": "r4_buffers768",
+    "sql": "round3/double_initarray.sql",
+    "config": "round4/buffers768.conf"
+  },
+  "15": {
+    "name": "r4_buffers128",
+    "sql": "round3/double_initarray.sql",
+    "config": "round4/buffers128.conf"
+  },
+  "16": {
+    "name": "r4_cache128_build256_worker1",
+    "sql": "round3/double_initarray.sql",
+    "config": "round4/cache128_build256_worker1.conf"
+  }
+}

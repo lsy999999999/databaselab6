@@ -1,0 +1,42 @@
+{
+  "case": "original_jit_private_hash",
+  "started_at": "2026-12-08T23:02:31.388036+08:00",
+  "settings": {
+    "jit": "on",
+    "enable_parallel_hash": "off"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 1653.948,
+      "planning_ms": 2.243,
+      "wall_seconds": 1.7129497500136495,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 1539.777,
+      "planning_ms": 2.131,
+      "wall_seconds": 1.6105379583314061,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 2436.347,
+      "planning_ms": 2.732,
+      "wall_seconds": 2.5249623330309987,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 2131.16,
+      "planning_ms": 3.091,
+      "wall_seconds": 2.247015416622162,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 2131.16,
+  "completed_at": "2026-12-08T23:02:39.607151+08:00"
+}

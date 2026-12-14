@@ -1,0 +1,41 @@
+                                                                             QUERY PLAN                                                                              
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=90759.19..90759.26 rows=25 width=58)
+   Sort Key: (sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))) DESC
+   CTE eligible_orders
+     ->  Hash Join  (cost=12625.58..67044.30 rows=458459 width=8)
+           Hash Cond: (o.o_custkey = c.c_custkey)
+           ->  Index Only Scan using idx_2024201568_q5_orders_customer on orders o  (cost=0.43..41238.46 rows=2292294 width=8)
+           ->  Hash  (cost=8875.15..8875.15 rows=300000 width=8)
+                 ->  Nested Loop  (cost=0.56..8875.15 rows=300000 width=8)
+                       ->  Nested Loop  (cost=0.14..5.25 rows=5 width=4)
+                             Join Filter: (r.r_regionkey = n_1.n_regionkey)
+                             ->  Index Scan using nation_pkey on nation n_1  (cost=0.14..3.81 rows=25 width=8)
+                             ->  Materialize  (cost=0.00..1.07 rows=1 width=4)
+                                   ->  Seq Scan on region r  (cost=0.00..1.06 rows=1 width=4)
+                                         Filter: (r_name = 'ASIA'::bpchar)
+                       ->  Index Only Scan using idx_2024201568_q5_customer_nation on customer c  (cost=0.43..1173.98 rows=60000 width=8)
+                             Index Cond: (c_nationkey = n_1.n_nationkey)
+   ->  GroupAggregate  (cost=23705.10..23714.31 rows=25 width=58)
+         Group Key: n.n_name
+         ->  Sort  (cost=23705.10..23706.88 rows=712 width=38)
+               Sort Key: n.n_name
+               ->  Hash Join  (cost=12759.42..23671.36 rows=712 width=38)
+                     Hash Cond: (eo.c_nationkey = n.n_nationkey)
+                     ->  Hash Join  (cost=12757.86..23667.62 rows=712 width=16)
+                           Hash Cond: (eo.o_orderkey = l.l_orderkey)
+                           Join Filter: ((ANY ((l.l_suppkey = (hashed SubPlan 2).col1) AND (eo.c_nationkey = (hashed SubPlan 2).col2))) IS TRUE)
+                           ->  CTE Scan on eligible_orders eo  (cost=0.00..9169.18 rows=458459 width=8)
+                           ->  Hash  (cost=9226.06..9226.06 rows=1424 width=20)
+                                 ->  Subquery Scan on l  (cost=9169.75..9226.06 rows=1424 width=20)
+                                       ->  Index Only Scan using idx_2024201568_q5_bulk_cover on lineitem l_1  (cost=9169.75..9211.82 rows=1424 width=20)
+                                             Index Cond: (l_orderkey = ANY ((InitPlan 3).col1))
+                                             InitPlan 3
+                                               ->  CTE Scan on eligible_orders  (cost=0.00..9169.18 rows=458459 width=4)
+                           SubPlan 2
+                             ->  Seq Scan on supplier s  (cost=0.00..3264.00 rows=100000 width=8)
+                     ->  Hash  (cost=1.25..1.25 rows=25 width=30)
+                           ->  Seq Scan on nation n  (cost=0.00..1.25 rows=25 width=30)
+ Settings: max_parallel_workers = '1', effective_cache_size = '3GB', jit = 'off', max_parallel_workers_per_gather = '1', random_page_cost = '1.1', work_mem = '64MB'
+(37 rows)
+

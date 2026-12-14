@@ -1,0 +1,298 @@
+[
+  {
+    "name": "array_record",
+    "nodes": [
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Function Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 3
+      }
+    ]
+  },
+  {
+    "name": "parallel_twopass2",
+    "nodes": [
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Append",
+        "Parallel Aware": false,
+        "Plan Rows": 2
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      }
+    ]
+  },
+  {
+    "name": "parallel_twopass4",
+    "nodes": [
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Append",
+        "Parallel Aware": false,
+        "Plan Rows": 4
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      }
+    ]
+  },
+  {
+    "name": "parallel_arrayrecord2",
+    "nodes": [
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Append",
+        "Parallel Aware": false,
+        "Plan Rows": 2
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Function Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 3
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Function Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 3
+      }
+    ]
+  },
+  {
+    "name": "parallel_arrayrecord4",
+    "nodes": [
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Append",
+        "Parallel Aware": false,
+        "Plan Rows": 4
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Function Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 3
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Function Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 3
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Function Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 3
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Aggregate",
+        "Partial Mode": "Simple",
+        "Parallel Aware": false,
+        "Plan Rows": 1
+      },
+      {
+        "Node Type": "Function Scan",
+        "Parallel Aware": false,
+        "Plan Rows": 3
+      }
+    ]
+  }
+]

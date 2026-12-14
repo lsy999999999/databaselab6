@@ -1,0 +1,8 @@
+Execution Time: 12559.861 ms
+Aggregate  actual_ms=12537.426; rows=1; loops=1; estimated_rows=1; Shared Hit Blocks=709575; Shared Read Blocks=2544929; Temp Read Blocks=0; Temp Written Blocks=0
+  Hash Join  actual_ms=12536.006; rows=5526; loops=1; estimated_rows=18843; Shared Hit Blocks=709575; Shared Read Blocks=2544929; Temp Read Blocks=0; Temp Written Blocks=0
+    Seq Scan on lineitem  actual_ms=5417.56; rows=59986052; loops=1; estimated_rows=59977640; Shared Hit Blocks=15701; Shared Read Blocks=1109443; Temp Read Blocks=0; Temp Written Blocks=0
+    Hash  actual_ms=248.046; rows=2044; loops=1; estimated_rows=1885; Shared Hit Blocks=0; Shared Read Blocks=40992; Temp Read Blocks=0; Temp Written Blocks=0; Hash Batches=1
+      Seq Scan on part  actual_ms=247.713; rows=2044; loops=1; estimated_rows=1885; Shared Hit Blocks=0; Shared Read Blocks=40992; Temp Read Blocks=0; Temp Written Blocks=0
+    Aggregate  actual_ms=0.066; rows=1; loops=61385; estimated_rows=1; Shared Hit Blocks=693874; Shared Read Blocks=1394494; Temp Read Blocks=0; Temp Written Blocks=0
+      Index Scan on lineitem using dbqo_baseline_lineitem_partkey_idx  actual_ms=0.063; rows=31; loops=61385; estimated_rows=31; Shared Hit Blocks=693874; Shared Read Blocks=1394494; Temp Read Blocks=0; Temp Written Blocks=0

@@ -1,0 +1,5 @@
+{
+  "query_id": "tpch_q17",
+  "action": "index",
+  "sql": "CREATE INDEX idx_2024201568_q17_part_filter\nON part (p_partkey)\nWHERE p_brand = 'Brand#23'\n  AND p_container = 'MED BOX';\n"
+}

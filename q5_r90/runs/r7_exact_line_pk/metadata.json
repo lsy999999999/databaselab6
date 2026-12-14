@@ -1,0 +1,34 @@
+{
+  "case": "r7_exact_line_pk",
+  "started_at": "2026-12-09T13:28:04.697879+08:00",
+  "settings": {
+    "statement_timeout": "45000"
+  },
+  "repeats": 2,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 6486.902,
+      "planning_ms": 2.05,
+      "wall_seconds": 6.579624084755778,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 6052.905,
+      "planning_ms": 2.773,
+      "wall_seconds": 6.159744665957987,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 4242.76,
+      "planning_ms": 2.517,
+      "wall_seconds": 4.343801999464631,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 5147.8325,
+  "completed_at": "2026-12-09T13:28:21.983093+08:00"
+}

@@ -1,0 +1,39 @@
+{
+  "case": "parallel_deferred_workers1_nojit",
+  "started_at": "2026-12-09T00:09:12.116250+08:00",
+  "settings": {},
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 6662.786,
+      "planning_ms": 3.311,
+      "wall_seconds": 6.770215000025928,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 11148.988,
+      "planning_ms": 6.525,
+      "wall_seconds": 11.306221332401037,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 6602.599,
+      "planning_ms": 5.862,
+      "wall_seconds": 6.78275700006634,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 8493.316,
+      "planning_ms": 13.126,
+      "wall_seconds": 8.674157083034515,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 8493.316,
+  "completed_at": "2026-12-09T00:09:45.725972+08:00"
+}

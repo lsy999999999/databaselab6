@@ -1,0 +1,44 @@
+{
+  "case": "parameters_only",
+  "started_at": "2026-12-08T19:38:15.157613+08:00",
+  "settings": {
+    "work_mem": "64MB",
+    "effective_cache_size": "3GB",
+    "max_parallel_workers_per_gather": "2",
+    "jit": "off"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 26554.771,
+      "planning_ms": 3.75,
+      "wall_seconds": 26.980089667253196,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 58656.044,
+      "planning_ms": 13.865,
+      "wall_seconds": 60.17268725018948,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 30772.353,
+      "planning_ms": 5.661,
+      "wall_seconds": 31.07159533444792,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 27174.188,
+      "planning_ms": 3.182,
+      "wall_seconds": 27.428862833417952,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 30772.353,
+  "completed_at": "2026-12-08T19:40:40.875703+08:00"
+}

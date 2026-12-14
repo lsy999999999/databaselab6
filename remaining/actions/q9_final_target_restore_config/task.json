@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "task": {
+    "task_id": "54edf2ded5644ac3893afeb791d1a5a2",
+    "action": "config",
+    "status": "succeeded",
+    "progress_percent": 100,
+    "phase": "\u5df2\u5b8c\u6210",
+    "notes": "\u672c\u673a PostgreSQL \u914d\u7f6e\u5df2\u5728\u7ebf\u91cd\u8f7d\uff1b\u53ef\u5728\u7ebf\u91cd\u8f7d\u53c2\u6570\u5df2\u751f\u6548\uff1bshared_buffers \u5c5e\u4e8e\u542f\u52a8\u65f6\u53c2\u6570\uff0c\u5df2\u4fdd\u5b58\uff0c\u5c06\u5728\u4e0b\u6b21\u91cd\u542f\u8be5\u672c\u5730\u5bb9\u5668\u540e\u751f\u6548\u3002",
+    "error": "",
+    "result": {
+      "ok": true,
+      "message": "\u672c\u673a PostgreSQL \u914d\u7f6e\u5df2\u5728\u7ebf\u91cd\u8f7d\uff1b\u53ef\u5728\u7ebf\u91cd\u8f7d\u53c2\u6570\u5df2\u751f\u6548\uff1bshared_buffers \u5c5e\u4e8e\u542f\u52a8\u65f6\u53c2\u6570\uff0c\u5df2\u4fdd\u5b58\uff0c\u5c06\u5728\u4e0b\u6b21\u91cd\u542f\u8be5\u672c\u5730\u5bb9\u5668\u540e\u751f\u6548\u3002",
+      "config": {
+        "normalized_text": "default_statistics_target = 100\neffective_cache_size = 3GB\njit = off\nmaintenance_work_mem = 512MB\nmax_parallel_workers = 2\nmax_parallel_workers_per_gather = 1\nrandom_page_cost = 0.5\nshared_buffers = 512MB\nwork_mem = 64MB\n",
+        "sha256": "b9a8ef295b98deb8b27bbe2369ab3a69d8394b0c85da5ad2c7b2fcbb21f20ac7",
+        "restart_required": [
+          "shared_buffers"
+        ]
+      },
+      "workspace": {
+        "student_id": "2024201568",
+        "container_name": "dbqo-pg-2024201568",
+        "database": "tpch_sf10",
+        "db_host": "127.0.0.1",
+        "db_port": 57971,
+        "engine": "postgresql",
+        "runner_username": "student",
+        "container_network": "dbqo_2024201568_net",
+        "data_volume": "dbqo_2024201568_pgdata",
+        "isolation_mode": "local-runner",
+        "local_runner_port": 17890,
+        "status": "running",
+        "provider": "local-runner",
+        "execution_available": true,
+        "image": "dbqo/postgres-tpch10:pg17.11-tpch-sf10-v1",
+        "resources": {
+          "cpus": "2",
+          "memory": "4g",
+          "memory_swap": "4g",
+          "shm": "512m"
+        }
+      }
+    },
+    "events": [
+      {
+        "phase": "\u5df2\u6392\u961f",
+        "message": "\u6b63\u5728\u7b49\u5f85\u672c\u673a Docker \u64cd\u4f5c\u5f00\u59cb\u3002"
+      },
+      {
+        "phase": "\u6b63\u5728\u6267\u884c",
+        "message": "\u6b63\u5728\u64cd\u4f5c\u672c\u673a Docker \u4e0e PostgreSQL\u3002"
+      },
+      {
+        "phase": "\u5df2\u5b8c\u6210",
+        "message": "\u672c\u673a PostgreSQL \u914d\u7f6e\u5df2\u5728\u7ebf\u91cd\u8f7d\uff1b\u53ef\u5728\u7ebf\u91cd\u8f7d\u53c2\u6570\u5df2\u751f\u6548\uff1bshared_buffers \u5c5e\u4e8e\u542f\u52a8\u65f6\u53c2\u6570\uff0c\u5df2\u4fdd\u5b58\uff0c\u5c06\u5728\u4e0b\u6b21\u91cd\u542f\u8be5\u672c\u5730\u5bb9\u5668\u540e\u751f\u6548\u3002"
+      }
+    ]
+  },
+  "error": ""
+}

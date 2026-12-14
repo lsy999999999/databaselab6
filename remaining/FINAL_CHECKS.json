@@ -1,0 +1,50 @@
+{
+  "q21": {
+    "best_score": 97.18,
+    "target_reached": true,
+    "attempts": [
+      {
+        "round": "1",
+        "task_id": "judge_kLJI6lfmuRiDtZY2",
+        "score": 91.99,
+        "correct": true,
+        "accepted_manifest_matches_saved": true
+      },
+      {
+        "round": "2",
+        "task_id": "judge_b8UMX6T5oOen66hD",
+        "score": 92.91,
+        "correct": true,
+        "accepted_manifest_matches_saved": true
+      },
+      {
+        "round": "3",
+        "task_id": "judge_uGFNTB9-jojRHAPq",
+        "score": 97.18,
+        "correct": true,
+        "accepted_manifest_matches_saved": true
+      }
+    ],
+    "live_last_task_terminal": true,
+    "final_saved_manifest_valid": true
+  },
+  "q9": {
+    "best_score": 96.63,
+    "target_reached": true,
+    "attempts": [
+      {
+        "round": "1",
+        "task_id": "judge_4zzYuxuOwTTp5tsQ",
+        "score": 96.63,
+        "correct": true,
+        "accepted_manifest_matches_saved": true
+      }
+    ],
+    "live_last_task_terminal": true,
+    "final_saved_manifest_valid": true
+  },
+  "current_local_query": "tpch_q9",
+  "q9_catalog_matches_best": true,
+  "q9_historical_config_alias_identical": true,
+  "verified_at": "2026-12-10T02:22:07.453548+08:00"
+}

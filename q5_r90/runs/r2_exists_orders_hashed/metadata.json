@@ -1,0 +1,28 @@
+{
+  "case": "r2_exists_orders_hashed",
+  "started_at": "2026-12-09T01:05:23.193743+08:00",
+  "settings": {
+    "statement_timeout": "45000",
+    "jit": "off"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 9860.226,
+      "planning_ms": 2.302,
+      "wall_seconds": 9.922741333954036,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 7164.235,
+      "planning_ms": 2.717,
+      "wall_seconds": 7.27122687548399,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 7164.235,
+  "completed_at": "2026-12-09T01:05:40.520094+08:00"
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "candidate": "range4_window",
+    "case": "duplicates_threshold_empty_negative",
+    "passed": true
+  },
+  {
+    "candidate": "range8_window",
+    "case": "duplicates_threshold_empty_negative",
+    "passed": true
+  },
+  {
+    "candidate": "range4_lateral",
+    "case": "duplicates_threshold_empty_negative",
+    "passed": true
+  },
+  {
+    "candidate": "range8_lateral",
+    "case": "duplicates_threshold_empty_negative",
+    "passed": true
+  },
+  {
+    "candidate": "range4_window",
+    "case": "nan_quantity",
+    "passed": true
+  },
+  {
+    "candidate": "range8_window",
+    "case": "nan_quantity",
+    "passed": true
+  },
+  {
+    "candidate": "range4_lateral",
+    "case": "nan_quantity",
+    "passed": true
+  },
+  {
+    "candidate": "range8_lateral",
+    "case": "nan_quantity",
+    "passed": true
+  },
+  {
+    "candidate": "range4_window",
+    "case": "nan_price",
+    "passed": true
+  },
+  {
+    "candidate": "range8_window",
+    "case": "nan_price",
+    "passed": true
+  },
+  {
+    "candidate": "range4_lateral",
+    "case": "nan_price",
+    "passed": true
+  },
+  {
+    "candidate": "range8_lateral",
+    "case": "nan_price",
+    "passed": true
+  },
+  {
+    "candidate": "range4_window",
+    "case": "empty",
+    "passed": true
+  },
+  {
+    "candidate": "range8_window",
+    "case": "empty",
+    "passed": true
+  },
+  {
+    "candidate": "range4_lateral",
+    "case": "empty",
+    "passed": true
+  },
+  {
+    "candidate": "range8_lateral",
+    "case": "empty",
+    "passed": true
+  },
+  {
+    "candidate": "range4_window",
+    "case": "null_quantity",
+    "passed": true
+  },
+  {
+    "candidate": "range8_window",
+    "case": "null_quantity",
+    "passed": true
+  },
+  {
+    "candidate": "range4_lateral",
+    "case": "null_quantity",
+    "passed": true
+  },
+  {
+    "candidate": "range8_lateral",
+    "case": "null_quantity",
+    "passed": true
+  },
+  {
+    "candidate": "range4_window",
+    "case": "all_partition_boundaries_and_int_extremes",
+    "passed": true
+  },
+  {
+    "candidate": "range8_window",
+    "case": "all_partition_boundaries_and_int_extremes",
+    "passed": true
+  },
+  {
+    "candidate": "range4_lateral",
+    "case": "all_partition_boundaries_and_int_extremes",
+    "passed": true
+  },
+  {
+    "candidate": "range8_lateral",
+    "case": "all_partition_boundaries_and_int_extremes",
+    "passed": true
+  }
+]

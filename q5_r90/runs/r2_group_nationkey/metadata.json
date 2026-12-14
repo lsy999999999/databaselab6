@@ -1,0 +1,27 @@
+{
+  "case": "r2_group_nationkey",
+  "started_at": "2026-12-09T01:25:21.123054+08:00",
+  "settings": {
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 6135.563,
+      "planning_ms": 16.284,
+      "wall_seconds": 6.324450166895986,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 12874.409,
+      "planning_ms": 19.908,
+      "wall_seconds": 13.173415457829833,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 12874.409,
+  "completed_at": "2026-12-09T01:25:40.870860+08:00"
+}

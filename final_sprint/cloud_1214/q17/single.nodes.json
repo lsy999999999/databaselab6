@@ -1,0 +1,86 @@
+[
+  {
+    "depth": 0,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Total Cost": 44290.42
+  },
+  {
+    "depth": 1,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Total Cost": 44290.4
+  },
+  {
+    "depth": 2,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Join Type": "Inner",
+    "Plan Rows": 6283,
+    "Plan Width": 32,
+    "Total Cost": 44274.68
+  },
+  {
+    "depth": 3,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1885,
+    "Plan Width": 68,
+    "Total Cost": 43963.66
+  },
+  {
+    "depth": 4,
+    "Node Type": "Gather Merge",
+    "Parallel Aware": false,
+    "Plan Rows": 56537,
+    "Workers Planned": 1,
+    "Plan Width": 17,
+    "Total Cost": 43506.64
+  },
+  {
+    "depth": 5,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Join Type": "Inner",
+    "Plan Rows": 33257,
+    "Plan Width": 17,
+    "Total Cost": 43082.6
+  },
+  {
+    "depth": 6,
+    "Node Type": "Index Only Scan",
+    "Parallel Aware": true,
+    "Index Name": "idx_2024201568_q17_part_filter",
+    "Alias": "p",
+    "Plan Rows": 1109,
+    "Plan Width": 4,
+    "Total Cost": 30.69
+  },
+  {
+    "depth": 6,
+    "Node Type": "Index Scan",
+    "Parallel Aware": false,
+    "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+    "Alias": "l",
+    "Plan Rows": 34,
+    "Plan Width": 17,
+    "Total Cost": 38.48,
+    "Index Cond": "(l.l_partkey = p.p_partkey)"
+  },
+  {
+    "depth": 3,
+    "Node Type": "Function Scan",
+    "Parallel Aware": false,
+    "Alias": "i",
+    "Plan Rows": 3,
+    "Plan Width": 64,
+    "Total Cost": 0.13
+  }
+]

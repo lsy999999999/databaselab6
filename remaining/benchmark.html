@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>成绩总览 · 查询调优实验平台</title>
+  <link rel="icon" type="image/png" href="/static/images/dbqo-logo.png">
+  <link rel="stylesheet" href="/static/css/app.css?v=20261209b">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="实验导航">
+    <div class="brand"><span class="brand-mark"><img class="brand-logo-image" src="/static/images/dbqo-logo.png" alt="" aria-hidden="true"></span><span><strong>查询调优实验</strong><small>PostgreSQL 17 · 纯 TPC-H (4 题)</small></span></div>
+    <nav class="nav-list"><a class="" href="/workspace" title="调优工作台" aria-label="调优工作台"><svg viewBox="0 0 24 24"><path d="M12 3v4M7 8h10a3 3 0 0 1 3 3v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5a3 3 0 0 1 3-3Z"/></svg>调优工作台</a>
+<a class="" href="/plan-visualizer" title="可视化执行计划" aria-label="可视化执行计划"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-7M5 8h2M11 5h2M17 3h2"/></svg>可视化执行计划</a>
+<a class="" href="/agent" title="调优智能体" aria-label="调优智能体"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5ZM8 9h8M8 13h5"/></svg>调优智能体</a>
+<a class="active" href="/benchmark" title="成绩总览" aria-label="成绩总览"><svg viewBox="0 0 24 24"><path d="M5 19V5M5 19h14M9 16v-5M13 16V8M17 16v-9"/></svg>成绩总览</a>
+<a class="" href="/leaderboard" title="得分排行榜" aria-label="得分排行榜"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>得分排行榜</a></nav>
+    <div class="sidebar-footer"><span class="status-dot"></span><span>2024201568 · 学生已登录</span><a href="/logout">退出</a></div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar"><div><h1>成绩总览</h1><p>2024201568 · tpch_sf10 · 2 vCPU / 4 GiB</p></div><div class="topbar-metrics"><span>已测查询 <strong>2/4</strong></span><span>已达满分线 <strong>2/4</strong></span><span>汇总得分 <strong>185.17</strong></span><span>数据集 <strong>PG17 · TPC-H SF=10</strong></span></div></header>
+    <section class="grid teacher-stack"><div class="panel benchmark-panel" id="benchmark">
+        <div class="panel-heading">
+          <div><h2>成绩总览</h2><p>各题单项官方得分达到或超过「实验满分线」（默认统一 60 分）即达标满分，60～100 分为冲榜区间；计分公式：min(100, 60 × (log10(有效加速比) / log10(各题达标倍率))^1.5)，达标倍率 Q5: 15× / Q17: 120× / Q21: 15× / Q9: 5.5×（均按 200 次执行分摊建索引开销）。</p></div>
+          <span class="tag neutral">只读</span>
+        </div>
+        <div class="score-strip">
+          <div><span>已测查询</span><strong>2/4</strong></div>
+          <div><span>已达满分线</span><strong>2/4</strong></div>
+          <div><span>几何平均</span><strong>178x</strong></div>
+          <div><span>汇总得分（满分 400）</span><strong>185.17</strong></div>
+        </div>
+        <div class="table-scroll"><table class="data-table">
+          <thead><tr><th>查询</th><th>基线</th><th>调优后</th><th>原始加速比</th><th>准备时间</th><th>有效加速比</th><th>单项得分</th><th>实验满分线</th><th>状态</th></tr></thead>
+          <tbody><tr class="selected-row" data-query-row="tpch_q5">
+          <td><strong>TPCH_Q5</strong></td>
+          <td>73.40 s</td>
+          <td>1.45 s</td>
+          <td>50.6x</td>
+          <td>103.59 s</td>
+          <td>37.3x</td>
+          <td>92.67</td>
+          <td><div class="threshold-cell"><div class="threshold-cell-top"><span>92.7 / 60</span><span class="tag good">已达满分线</span></div><div class="threshold-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span class="threshold-bar-fill reached" style="width: 100.0%"></span></div></div></td>
+          <td><span class="tag good">已提交</span></td>
+        </tr>
+<tr data-query-row="tpch_q17">
+          <td><strong>TPCH_Q17</strong></td>
+          <td>50.74 s</td>
+          <td>81 ms</td>
+          <td>627x</td>
+          <td>861 ms</td>
+          <td>595x</td>
+          <td>92.50</td>
+          <td><div class="threshold-cell"><div class="threshold-cell-top"><span>92.5 / 60</span><span class="tag good">已达满分线</span></div><div class="threshold-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span class="threshold-bar-fill reached" style="width: 100.0%"></span></div></div></td>
+          <td><span class="tag good">已提交</span></td>
+        </tr>
+<tr data-query-row="tpch_q21">
+          <td><strong>TPCH_Q21</strong></td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td><div class="threshold-cell"><div class="threshold-cell-top"><span>- / 60</span><span class="tag neutral">未达线</span></div><div class="threshold-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="threshold-bar-fill" style="width: 0.0%"></span></div></div></td>
+          <td><span class="tag neutral">未运行</span></td>
+        </tr>
+<tr data-query-row="tpch_q9">
+          <td><strong>TPCH_Q9</strong></td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td><div class="threshold-cell"><div class="threshold-cell-top"><span>- / 60</span><span class="tag neutral">未达线</span></div><div class="threshold-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="threshold-bar-fill" style="width: 0.0%"></span></div></div></td>
+          <td><span class="tag neutral">未运行</span></td>
+        </tr></tbody>
+        </table></div>
+        <div class="history-block">
+          <h3>个人评测记录</h3>
+          <div class="table-scroll history-table-scroll"><table class="data-table compact-table">
+            <thead><tr><th>查询</th><th>运行时间</th><th>原始加速比</th><th>准备时间</th><th>有效加速比</th><th>评分细节</th><th>测试时间</th></tr></thead>
+            <tbody><tr><td>TPCH_Q5</td><td>1.45 s</td><td>50.6x</td><td>103.59 s</td><td>37.3x</td><td class="score-detail-cell">索引 103.59 s；统计 0 ms；摊销 518 ms；有效执行 1.97 s</td><td><div class="submission-time-cell"><span>2026-12-09</span><small>12:46:32</small></div></td></tr>
+<tr><td>TPCH_Q17</td><td>81 ms</td><td>627x</td><td>861 ms</td><td>595x</td><td class="score-detail-cell">索引 861 ms；统计 0 ms；摊销 4 ms；有效执行 85 ms</td><td><div class="submission-time-cell"><span>2026-12-09</span><small>14:12:26</small></div></td></tr></tbody>
+          </table></div>
+        </div>
+      </div></section>
+  </main>
+</div>
+<dialog class="submission-dialog" id="submission-dialog" aria-labelledby="submission-dialog-title">
+      <div class="submission-dialog-state" id="submission-dialog-state" aria-hidden="true"></div>
+      <div class="submission-dialog-copy">
+        <h2 id="submission-dialog-title">方案提交结果</h2>
+        <p id="submission-dialog-detail">等待服务器返回。</p>
+      </div>
+      <button class="primary-button" type="button" data-action="close-submission-dialog">确定</button>
+    </dialog>
+<dialog class="operation-progress-dialog" id="operation-progress-dialog" aria-labelledby="operation-progress-title">
+      <div class="operation-progress-copy">
+        <div class="operation-progress-heading"><span class="operation-progress-state" id="operation-progress-state" aria-hidden="true"></span><div><h2 id="operation-progress-title">服务器正在处理</h2><p id="operation-progress-detail">任务已排队。</p></div></div>
+        <div class="operation-progress-track" id="operation-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="operation-progress-value"></span></div>
+        <strong class="operation-progress-percent" id="operation-progress-percent">0%</strong>
+        <ol class="operation-progress-events" id="operation-progress-events"></ol>
+        <p class="operation-progress-error" id="operation-progress-error" hidden></p>
+      </div>
+      <div class="operation-progress-actions">
+        <button class="secondary-button" type="button" data-action="close-operation-progress" id="operation-progress-close">关闭</button>
+        <button class="secondary-button" type="button" data-action="retry-operation-task" id="operation-progress-retry" hidden>重试</button>
+      </div>
+    </dialog>
+<dialog class="operation-progress-dialog execution-progress-dialog" id="execution-progress-dialog" aria-labelledby="execution-progress-title">
+      <div class="operation-progress-copy">
+        <div class="operation-progress-heading"><span class="operation-progress-state" aria-hidden="true"></span><div><h2 id="execution-progress-title">正在执行验证</h2><p id="execution-progress-detail">正在连接本机 PostgreSQL 容器。</p></div></div>
+        <div class="operation-progress-track indeterminate" id="execution-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuetext="正在执行"><span id="execution-progress-value"></span></div>
+        <ol class="operation-progress-events" id="execution-progress-events"><li>执行期间已锁定工作台操作。</li></ol>
+        <p class="operation-progress-error" id="execution-progress-error" hidden></p>
+      </div>
+      <div class="operation-progress-actions"><button class="primary-button" type="button" data-action="close-execution-progress" id="execution-progress-close" hidden>查看结果</button></div>
+    </dialog>
+<script id="course-query-sql" type="application/json">{"tpch_q5": "SELECT n_name, SUM(l_extendedprice * (1 - l_discount)) AS revenue\nFROM customer, orders, lineitem, supplier, nation, region\nWHERE c_custkey = o_custkey\n  AND l_orderkey = o_orderkey\n  AND l_suppkey = s_suppkey\n  AND c_nationkey = s_nationkey\n  AND s_nationkey = n_nationkey\n  AND n_regionkey = r_regionkey\n  AND r_name = 'ASIA'\n  AND o_orderdate \u003e= DATE '1994-01-01'\n  AND o_orderdate \u003c DATE '1994-01-01' + INTERVAL '1 year'\nGROUP BY n_name\nORDER BY revenue DESC;", "tpch_q17": "SELECT SUM(l_extendedprice) / 7.0 AS avg_yearly\nFROM lineitem, part\nWHERE p_partkey = l_partkey\n  AND p_brand = 'Brand#23'\n  AND p_container = 'MED BOX'\n  AND l_quantity \u003c (\n    SELECT 0.2 * AVG(l_quantity)\n    FROM lineitem\n    WHERE l_partkey = p_partkey\n  );", "tpch_q21": "SELECT s_name, COUNT(*) AS numwait\nFROM supplier, lineitem l1, orders, nation\nWHERE s_suppkey = l1.l_suppkey\n  AND o_orderkey = l1.l_orderkey\n  AND o_orderstatus = 'F'\n  AND l1.l_receiptdate \u003e l1.l_commitdate\n  AND EXISTS (\n    SELECT *\n    FROM lineitem l2\n    WHERE l2.l_orderkey = l1.l_orderkey\n      AND l2.l_suppkey \u003c\u003e l1.l_suppkey\n  )\n  AND NOT EXISTS (\n    SELECT *\n    FROM lineitem l3\n    WHERE l3.l_orderkey = l1.l_orderkey\n      AND l3.l_suppkey \u003c\u003e l1.l_suppkey\n      AND l3.l_receiptdate \u003e l3.l_commitdate\n  )\n  AND s_nationkey = n_nationkey\n  AND n_name = 'SAUDI ARABIA'\nGROUP BY s_name\nORDER BY numwait DESC, s_name\nLIMIT 100;", "tpch_q9": "SELECT nation, o_year, SUM(amount) AS sum_profit\nFROM (\n  SELECT n_name AS nation, EXTRACT(YEAR FROM o_orderdate) AS o_year,\n         l_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity AS amount\n  FROM part, supplier, lineitem, partsupp, orders, nation\n  WHERE s_suppkey = l_suppkey\n    AND ps_suppkey = l_suppkey\n    AND ps_partkey = l_partkey\n    AND p_partkey = l_partkey\n    AND o_orderkey = l_orderkey\n    AND s_nationkey = n_nationkey\n    AND p_name LIKE '%green%'\n) AS profit\nGROUP BY nation, o_year\nORDER BY nation, o_year DESC;"}</script>
+<script id="course-meta" type="application/json">{"student_id": "2024201568", "tpch_database": "tpch_sf10", "tpch_label": "TPC-H SF=10", "dataset": "postgres_tpch_course", "thresholds": {"tpch_q5": 60.0, "tpch_q17": 60.0, "tpch_q21": 60.0, "tpch_q9": 60.0}, "query_ids": ["tpch_q5", "tpch_q17", "tpch_q21", "tpch_q9"], "byok_providers": [{"id": "deepseek", "label": "DeepSeek 官方", "base_url": "https://api.deepseek.com/v1", "default_model": "deepseek-chat", "models": ["deepseek-chat", "deepseek-flash", "deepseek-reasoner"]}, {"id": "dashscope", "label": "阿里云百炼 (DashScope)", "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1", "default_model": "qwen-plus", "models": ["qwen-plus", "qwen-max", "qwen-turbo"]}, {"id": "zhipu", "label": "智谱 GLM", "base_url": "https://open.bigmodel.cn/api/paas/v4", "default_model": "glm-4-plus", "models": ["glm-4-plus", "glm-4-flash"]}, {"id": "siliconflow", "label": "硅基流动 (SiliconFlow)", "base_url": "https://api.siliconflow.cn/v1", "default_model": "deepseek-ai/DeepSeek-V3", "models": ["deepseek-ai/DeepSeek-V3", "Qwen/Qwen2.5-72B-Instruct"]}, {"id": "openai", "label": "OpenAI 官方", "base_url": "https://api.openai.com/v1", "default_model": "gpt-4o-mini", "models": ["gpt-4o-mini", "gpt-4o", "gpt-5-mini"]}, {"id": "custom", "label": "自定义 OpenAI 兼容 HTTPS", "base_url": "", "default_model": "", "models": []}], "mock_llm_stream": false}</script>
+<script src="/static/js/app.js?v=20261209c" defer></script>
+</body>
+</html>

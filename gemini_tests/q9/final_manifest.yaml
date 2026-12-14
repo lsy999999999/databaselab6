@@ -1,0 +1,54 @@
+student_id: "2024201568"
+benchmark: postgres_tpch_course
+scale_factor: tpch_sf10
+indexes:
+  - name: idx_2024201568_q9_line_cover
+    sql: |
+      CREATE INDEX idx_2024201568_q9_line_cover ON lineitem (l_partkey, l_suppkey) INCLUDE (l_orderkey, l_extendedprice, l_discount, l_quantity)
+    target_queries: [tpch_q9]
+    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q9.
+  - name: idx_2024201568_q9_orders_cover
+    sql: |
+      CREATE INDEX idx_2024201568_q9_orders_cover ON orders (o_orderkey) INCLUDE (o_orderdate)
+    target_queries: [tpch_q9]
+    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q9.
+  - name: idx_2024201568_q9_green
+    sql: |
+      CREATE INDEX idx_2024201568_q9_green ON part (p_partkey) WHERE ((p_name)::text ~~ '%green%'::text)
+    target_queries: [tpch_q9]
+    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q9.
+  - name: idx_2024201568_q9_ps_cover
+    sql: |
+      CREATE INDEX idx_2024201568_q9_ps_cover ON partsupp (ps_partkey, ps_suppkey) INCLUDE (ps_supplycost)
+    target_queries: [tpch_q9]
+    rationale: Live student-owned index captured from local PostgreSQL for TPCH_Q9.
+statistics:
+  []
+rewrites:
+  - query_id: tpch_q9
+    sql: |
+      SELECT n.n_name AS nation,y.o_year::numeric AS o_year,SUM(y.sum_profit) AS sum_profit
+      FROM (
+       SELECT s.s_nationkey,date_part('year',o.o_orderdate)::int4 AS o_year,
+       SUM(l.l_extendedprice*(1-l.l_discount)-ps.ps_supplycost*l.l_quantity) AS sum_profit
+       FROM part p
+       JOIN partsupp ps ON ps.ps_partkey=p.p_partkey
+       JOIN lineitem l ON l.l_partkey=ps.ps_partkey AND l.l_suppkey=ps.ps_suppkey
+       JOIN orders o ON o.o_orderkey=l.l_orderkey
+       JOIN supplier s ON s.s_suppkey=l.l_suppkey
+       WHERE p.p_name LIKE '%green%'
+       GROUP BY s.s_nationkey,date_part('year',o.o_orderdate)::int4
+      ) y JOIN nation n ON n.n_nationkey=y.s_nationkey
+      GROUP BY n.n_name,y.o_year ORDER BY nation,o_year DESC
+    rationale: Current browser SQL rewrite for TPCH_Q9.
+config: |
+  default_statistics_target = 100
+  effective_cache_size = 3GB
+  jit = off
+  maintenance_work_mem = 512MB
+  max_parallel_workers = 2
+  max_parallel_workers_per_gather = 1
+  random_page_cost = 0.5
+  shared_buffers = 1GB
+  work_mem = 64MB
+notes: Replaced from a live local-runner PostgreSQL catalog snapshot before official evaluation.

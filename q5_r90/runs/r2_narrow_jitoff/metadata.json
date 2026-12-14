@@ -1,0 +1,28 @@
+{
+  "case": "r2_narrow_jitoff",
+  "started_at": "2026-12-09T01:24:12.025210+08:00",
+  "settings": {
+    "jit": "off",
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 7576.986,
+      "planning_ms": 10.633,
+      "wall_seconds": 7.718209583312273,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 13529.995,
+      "planning_ms": 17.559,
+      "wall_seconds": 13.840854249894619,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 13529.995,
+  "completed_at": "2026-12-09T01:24:33.803248+08:00"
+}

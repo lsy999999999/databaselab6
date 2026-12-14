@@ -1,0 +1,16 @@
+{
+  "rows": 61385,
+  "parts": 2044,
+  "distinct_heap_blocks": 59749,
+  "quantity_min": 1.0,
+  "quantity_max": 50.0,
+  "fractional_quantity_rows": 0,
+  "nan_quantity_rows": 0,
+  "price_min": 922.98,
+  "price_max": 104649.0,
+  "part_count_distribution": {
+    "min": 13,
+    "max": 50,
+    "avg": 30.03180039138943
+  }
+}

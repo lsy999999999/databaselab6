@@ -1,0 +1,71 @@
+[
+  {
+    "depth": 0,
+    "Node Type": "Aggregate",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Actual Rows": 1,
+    "Actual Loops": 1,
+    "Shared Read Blocks": 61989
+  },
+  {
+    "depth": 1,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Actual Rows": 2044,
+    "Actual Loops": 1,
+    "Shared Read Blocks": 61989
+  },
+  {
+    "depth": 2,
+    "Node Type": "Gather",
+    "Parallel Aware": false,
+    "Actual Rows": 2044,
+    "Actual Loops": 1,
+    "Workers Launched": 1,
+    "Shared Read Blocks": 34
+  },
+  {
+    "depth": 3,
+    "Node Type": "Index Only Scan",
+    "Parallel Aware": true,
+    "Actual Rows": 1022,
+    "Actual Loops": 2,
+    "Index Name": "idx_2024201568_q17_part_par",
+    "Shared Read Blocks": 34
+  },
+  {
+    "depth": 2,
+    "Node Type": "Aggregate",
+    "Partial Mode": "Simple",
+    "Parallel Aware": false,
+    "Actual Rows": 1,
+    "Actual Loops": 2044,
+    "Shared Read Blocks": 61955
+  },
+  {
+    "depth": 3,
+    "Node Type": "Subquery Scan",
+    "Parallel Aware": false,
+    "Actual Rows": 3,
+    "Actual Loops": 2044,
+    "Shared Read Blocks": 61955
+  },
+  {
+    "depth": 4,
+    "Node Type": "WindowAgg",
+    "Parallel Aware": false,
+    "Actual Rows": 30,
+    "Actual Loops": 2044,
+    "Shared Read Blocks": 61955
+  },
+  {
+    "depth": 5,
+    "Node Type": "Index Scan",
+    "Parallel Aware": false,
+    "Actual Rows": 30,
+    "Actual Loops": 2044,
+    "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+    "Shared Read Blocks": 61955
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "case": "parallel_deferred_reuse_index",
+  "started_at": "2026-12-09T00:10:18.130861+08:00",
+  "settings": {
+    "jit": "on"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 8046.886,
+      "planning_ms": 7.268,
+      "wall_seconds": 8.14042566716671,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 3935.563,
+      "planning_ms": 7.929,
+      "wall_seconds": 4.08237833250314,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3935.563,
+  "completed_at": "2026-12-09T00:10:30.439625+08:00"
+}

@@ -1,0 +1,17 @@
+query,run,execution_ms
+tpch_q5,1,73403.864
+tpch_q5,2,73405.311
+tpch_q5,3,73361.524
+tpch_q5,median,73403.864
+tpch_q17,1,50752.099
+tpch_q17,2,50743.952
+tpch_q17,3,50744.620
+tpch_q17,median,50744.620
+tpch_q21,1,161064.864
+tpch_q21,2,152959.234
+tpch_q21,3,153683.658
+tpch_q21,median,153683.658
+tpch_q9,1,81417.212
+tpch_q9,2,81043.912
+tpch_q9,3,81319.415
+tpch_q9,median,81319.415

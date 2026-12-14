@@ -1,0 +1,10 @@
+{
+  "1": {
+    "name": "q9_v1_cover_late_nation",
+    "sql": "late_nation.sql",
+    "config": "round1_cache512_work64.conf",
+    "catalog": "q9_v1_cover_late_nation_catalog.json",
+    "original_config_filename": "work128.conf",
+    "note": "Original filename misleading; original and alias contents identical, actual work_mem=64MB, signed accepted manifest unchanged."
+  }
+}

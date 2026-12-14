@@ -1,0 +1,18 @@
+{
+  "range4_window": {
+    "eligible_for_submission": false,
+    "reason": "EXPLAIN生成串行Append，Parallel Aware=false，无Gather/Parallel Append。分支估计465至475零件，enable_parallel_append=on。"
+  },
+  "range4_lateral": {
+    "eligible_for_submission": false,
+    "reason": "等价逐零件LATERAL也生成串行Append，无Gather/Parallel Append。"
+  },
+  "range8_window": {
+    "eligible_for_submission": false,
+    "reason": "仅准备并核对语义。四分支未通过计划条件，未满足追加八分支的触发条件。"
+  },
+  "range8_lateral": {
+    "eligible_for_submission": false,
+    "reason": "仅准备并核对语义。四分支未通过计划条件。"
+  }
+}

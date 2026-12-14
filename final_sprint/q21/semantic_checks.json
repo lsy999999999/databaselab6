@@ -1,0 +1,102 @@
+[
+  {
+    "candidate": "key_counts",
+    "case": "duplicate_late_lines_and_supplier_names",
+    "passed": true
+  },
+  {
+    "candidate": "saop_ordered",
+    "case": "duplicate_late_lines_and_supplier_names",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2",
+    "case": "duplicate_late_lines_and_supplier_names",
+    "passed": true
+  },
+  {
+    "candidate": "group_range4",
+    "case": "duplicate_late_lines_and_supplier_names",
+    "passed": true
+  },
+  {
+    "candidate": "key_counts",
+    "case": "empty_saudi",
+    "passed": true
+  },
+  {
+    "candidate": "saop_ordered",
+    "case": "empty_saudi",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2",
+    "case": "empty_saudi",
+    "passed": true
+  },
+  {
+    "candidate": "group_range4",
+    "case": "empty_saudi",
+    "passed": true
+  },
+  {
+    "candidate": "key_counts",
+    "case": "all_unfinished",
+    "passed": true
+  },
+  {
+    "candidate": "saop_ordered",
+    "case": "all_unfinished",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2",
+    "case": "all_unfinished",
+    "passed": true
+  },
+  {
+    "candidate": "group_range4",
+    "case": "all_unfinished",
+    "passed": true
+  },
+  {
+    "candidate": "key_counts",
+    "case": "order_partition_boundaries",
+    "passed": true
+  },
+  {
+    "candidate": "saop_ordered",
+    "case": "order_partition_boundaries",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2",
+    "case": "order_partition_boundaries",
+    "passed": true
+  },
+  {
+    "candidate": "group_range4",
+    "case": "order_partition_boundaries",
+    "passed": true
+  },
+  {
+    "candidate": "key_counts",
+    "case": "null_supplier_late_line",
+    "passed": true
+  },
+  {
+    "candidate": "saop_ordered",
+    "case": "null_supplier_late_line",
+    "passed": true
+  },
+  {
+    "candidate": "group_range2",
+    "case": "null_supplier_late_line",
+    "passed": true
+  },
+  {
+    "candidate": "group_range4",
+    "case": "null_supplier_late_line",
+    "passed": true
+  }
+]

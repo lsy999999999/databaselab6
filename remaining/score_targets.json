@@ -1,0 +1,14 @@
+{
+  "formula": "min(100,60*(log10(effective_speedup)/log10(target_multiplier))**1.5)",
+  "baseline_reference_approximate": true,
+  "effective_seconds_limits": {
+    "q21": {
+      "93": 4.087460954359071,
+      "100": 3.414855622765297
+    },
+    "q9": {
+      "93": 8.290898670520615,
+      "100": 7.4036958378409095
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "query_id": "tpch_q9",
+  "official_score": 100.0,
+  "target_score": 93,
+  "status": "gemini_tests_completed",
+  "files": {
+    "sql": "/Applications/数据库概论/lab6/gemini_tests/q9/integer_year.sql",
+    "config": "/Applications/数据库概论/lab6/gemini_tests/q9/cache1g.conf",
+    "manifest": "/Applications/数据库概论/lab6/gemini_tests/q9/gem_q9_int1g_manifest.yaml",
+    "official_receipt": "/Applications/数据库概论/lab6/gemini_tests/q9/official_result_1_raw.json",
+    "catalog": "/Applications/数据库概论/lab6/gemini_tests/q9/gem_q9_int1g_catalog.json"
+  },
+  "task_id": "judge_sk2pgjA1p2GhWGWG",
+  "timing": {
+    "amortized_setup_seconds": 0.822684445,
+    "baseline_seconds": 81.31941499999999,
+    "effective_seconds": 7.109133445,
+    "effective_speedup": 11.43872394984984,
+    "index_build_seconds": 164.536889,
+    "measured_runs_ms": [
+      6206.434,
+      6264.445,
+      6308.802,
+      6319.05,
+      6286.449
+    ],
+    "raw_speedup": 12.935667655937397,
+    "setup_amortization_runs": 200,
+    "setup_seconds": 164.536889,
+    "speedup": 12.935667655937397,
+    "statistics_build_seconds": 0.0,
+    "tuned_seconds": 6.286449,
+    "warmup_ms": 17370.891
+  },
+  "local_state": "Shared local environment is Q5 after final_sprint. Q9 official 100 and reproduction files are preserved.",
+  "baseline_source": "q9",
+  "previous_official_score": 96.63,
+  "experiment_directory": "/Applications/数据库概论/lab6/gemini_tests/q9",
+  "gemini_test_report": "/Applications/数据库概论/lab6/gemini_tests/REPORT_CN.md",
+  "active_sprint_report": "/Applications/数据库概论/lab6/final_sprint/REPORT_CN.md"
+}

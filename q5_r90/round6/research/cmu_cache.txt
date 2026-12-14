@@ -1,0 +1,1488 @@
+PAGE 1
+© Carnegie Mellon
+1
+14
+-
+513
+ 18
+-
+613
+PAGE 2
+© Carnegie Mellon
+2
+Cache Memories
+15-213/14-513/15-513: Introduction to Computer Systems
+10th Lecture,  September 24th, 2026
+PAGE 3
+© Carnegie Mellon
+3
+Today
+ Cache memory organization and operation CSAPP 6.4-6.5
+ Performance impact of caches
+ The memory mountain    CSAPP 6.6.1
+ Rearranging loops to improve spatial locality  CSAPP 6.6.2
+ Using blocking to improve temporal locality  CSAPP 6.6.3
+PAGE 4
+© Carnegie Mellon
+4
+Recall: Locality
+ Principle of Locality: Programs tend to use data and 
+instructions with addresses near or equal to those they 
+have used recently
+ Temporal locality:  
+ Recently referenced items are likely 
+to be referenced again in the near future
+ Spatial locality:  
+ Items with nearby addresses tend 
+to be referenced close together in time
+PAGE 5
+© Carnegie Mellon
+5
+Recall: Locality Example
+ Question: Can you permute the loops so that the function 
+scans the 3-d array a with a stride-1 reference pattern?
+int sum_array_3d(int a[M][N][N])
+{
+int i, j, k, sum = 0;
+for (i = 0; i < N; i++)
+for (j = 0; j < N; j++)
+for (k = 0; k < M; k++)
+sum += a[k][i][j];
+return sum;
+}
+Answer: make j the innermost loop
+(and make k the outermost loop)
+int sum_array_3d(int a[M][N][N])
+{
+int i, j, k, sum = 0;
+for (k = 0; k < M; k++)
+for (i = 0; i < N; i++)
+      for (j = 0; j < N; j++)
+sum += a[k][i][j];
+return sum;
+}
+PAGE 6
+© Carnegie Mellon
+6
+Recall: Data Copied Between Cache and
+Memory in (Aligned) “Blocks”
+0 1 2 3
+4 5 6 7
+8 9 10 11
+12 13 14 15
+8 9 14 3Cache
+Memory
+Larger, slower, cheaper memory
+viewed as partitioned into “blocks”
+Data are copied in block-sized 
+transfer units
+Smaller, faster, more expensive
+memory caches a subset of
+the blocks
+4
+4
+4
+PAGE 7
+© Carnegie Mellon
+7
+Recall: Cache Hit
+0 1 2 3
+4 5 6 7
+8 9 10 11
+12 13 14 15
+8 9 14 3Cache
+Memory
+Data in block b are neededRequest: 14
+14 Block b is in cache:Hit!
+PAGE 8
+© Carnegie Mellon
+8
+Recall: Cache Miss
+0 1 2 3
+4 5 6 7
+8 9 10 11
+12 13 14 15
+8 9 14 3Cache
+Memory
+Data in block b are neededRequest: 12
+Block b is not in cache:
+Miss!
+Block b is fetched from
+memoryRequest: 12
+12
+12
+12
+Block b is stored in cache
+• Placement policy:
+determines where b goes
+• Replacement policy:
+determines which block
+gets evicted (victim)
+PAGE 9
+© Carnegie Mellon
+9
+Recall: 3 Types of Cache Misses
+ Cold (compulsory) miss
+ Cold misses occur because this is the first reference to the block.
+     (Misses with infinitely large cache with no placement restrictions)
+ Capacity miss
+ Occurs when the set of active cache blocks is larger than the cache.
+(Additional misses from finite-sized cache with no placement restrictions)
+ Conflict miss
+ Occurs when the cache is large enough, but too many data objects all 
+map (by the placement policy) to the same limited set of blocks 
+(Additional misses due to actual placement policy)
+PAGE 10
+© Carnegie Mellon
+10
+Cache Organization is Defined by 
+Configuration Parameters S, E, B
+E = 2e lines per set
+S = 2s sets
+set
+line
+0 1 2 B-1tagv
+B = 2b bytes per cache block (the data)
+Cache size
+ = S x E x B data bytes
+valid bit
+PAGE 11
+© Carnegie Mellon
+11
+Cache Read
+E = 2e lines per set
+S = 2s sets
+0 1 2 B-1tagv
+valid bit B = 2b bytes per cache block (the data)
+t bits s bits b bits
+Address of word:
+tag set
+index
+block
+offset
+Target data begin at this offset
+• Locate set
+• Check if any line in set
+has matching tag
+• Yes + line valid: hit
+• Locate data starting
+at offset
+PAGE 12
+© Carnegie Mellon
+12
+Example: Direct Mapped Cache (E = 1)
+S = 2s sets
+Direct mapped: One line per set
+Assume: cache block size B=8 bytes
+t bits 0…01 100
+Address of int:
+0 1 2 7tagv 3 654
+0 1 2 7tagv 3 654
+0 1 2 7tagv 3 654
+0 1 2 7tagv 3 654
+find set
+PAGE 13
+© Carnegie Mellon
+13
+Example: Direct Mapped Cache (E = 1)
+Direct mapped: One line per set
+Assume: cache block size B=8 bytes
+t bits 0…01 100
+Address of int:
+0 1 2 7tagv 3 654
+match: if yes (= hit)valid?   +
+block offset
+tag
+PAGE 14
+© Carnegie Mellon
+14
+Example: Direct Mapped Cache (E = 1)
+Direct mapped: One line per set
+Assume: cache block size B=8 bytes
+t bits 0…01 100
+Address of int:
+0 1 2 7tagv 3 654
+match: if yes (= hit)valid?   +
+int (4 Bytes) is here
+block offset
+If tag doesn’t match (= miss): old line is evicted and replaced
+PAGE 15
+© Carnegie Mellon
+15
+Direct-Mapped Cache Simulation
+4-bit addresses (address space size M=16 bytes) 
+S=4 sets, E=1 Blocks/set, B=2 bytes/block
+Address trace (reads, one byte per read):
+ 0 [00002], 
+ 1 [00012],  
+ 7 [01112],  
+ 8 [10002],  
+ 0 [00002]
+x
+t=1 s=2 b=1
+xx x
+0
+v Tag Block
+0
+0
+0
+miss
+1 0 M[0-1]
+hit
+miss
+1 0 M[6-7]
+miss
+1 1 M[8-9]
+miss
+0 M[0-1]Set 0
+Set 1
+Set 2
+Set 3
+PAGE 16
+© Carnegie Mellon
+16
+E-way Set Associative Cache (Here: E = 2)
+E = 2: Two lines per set
+Assume: cache block size B=8 bytes
+t bits 0…01 100
+Address of short int:
+0 1 2 7tagv 3 654 0 1 2 7tagv 3 654
+0 1 2 7tagv 3 654 0 1 2 7tagv 3 654
+0 1 2 7tagv 3 654 0 1 2 7tagv 3 654
+0 1 2 7tagv 3 654 0 1 2 7tagv 3 654
+find set
+2 lines per set
+S sets
+PAGE 17
+© Carnegie Mellon
+17
+E-way Set Associative Cache (Here: E = 2)
+E = 2: Two lines per set
+Assume: cache block size B=8 bytes
+t bits 0…01 100
+Address of short int:
+0 1 2 7tagv 3 654 0 1 2 7tagv 3 654
+compare both
+valid?  + match: yes (= hit)
+block offset
+tag
+PAGE 18
+© Carnegie Mellon
+18
+E-way Set Associative Cache (Here: E = 2)
+E = 2: Two lines per set
+Assume: cache block size B=8 bytes
+t bits 0…01 100
+Address of short int:
+0 1 2 7tagv 3 654 0 1 2 7tagv 3 654
+compare both
+valid?  + match: yes (= hit)
+block offset
+tag 54
+short int (2 Bytes) is here
+No match or not valid (= miss): 
+• One line in set is selected for eviction and replacement
+• Replacement policies: random, least recently used (LRU), …
+PAGE 19
+© Carnegie Mellon
+19
+2-Way Set Associative Cache Simulation
+4-bit addresses (M=16 bytes) 
+S=2 sets, E=2 blocks/set, B=2 bytes/block 
+Address trace (reads, one byte per read):
+ 0 [00002], 
+ 1 [00012],  
+ 7 [01112],  
+ 8 [10002],  
+ 0 [00002]
+xx
+t=2 s=1 b=1
+x x
+0
+v Tag Block
+0
+0
+0
+miss
+1 00 M[0-1]
+hit
+miss
+1 01 M[6-7]
+miss
+1 10 M[8-9]
+hit
+Set 0
+Set 1
+PAGE 20
+© Carnegie Mellon
+20
+What about writes?
+ Multiple copies of data exist:
+ L1, L2, L3, Main Memory
+ What to do on a write-hit?
+ Write-through (write immediately to memory)
+ Write-back (defer write to memory until replacement of line)
+ Each cache line needs a dirty bit (set if data has been written to)
+ What to do on a write-miss?
+ Write-allocate (load into cache, update line in cache)
+ Good if more writes to the location will follow
+ No-write-allocate (writes straight to memory,
+       does not load into cache)
+ Typical
+ Write-through + No-write-allocate
+ Write-back + Write-allocate
+0 1 2 B-1tagd
+B = 2b bytesdirty bit
+v
+valid bit
+
+PAGE 21
+© Carnegie Mellon
+21
+Practical Write-back Write-allocate
+ A write to address X is issued
+ If it is a hit
+ Update the contents of block
+ Set dirty bit to 1 (bit is sticky and only cleared on eviction)
+ If it is a miss
+ Fetch block from memory (per a read miss)
+ Then perform the write operations (per a write hit)
+ If a line is evicted and dirty bit is set to 1
+ The entire block of 2b bytes are written back to memory
+ Dirty bit is cleared (set to 0)
+ Line is replaced by new contents
+0 1 2 B-1tagd
+B = 2b bytesdirty bit
+v
+valid bit
+PAGE 22
+© Carnegie Mellon
+22
+Intel Core i7 Cache Hierarchy
+Regs
+L1 
+d-cache
+L1 
+i-cache
+L2 unified cache
+Core 0
+Regs
+L1 
+d-cache
+L1 
+i-cache
+L2 unified cache
+Core 3
+…
+L3 unified cache
+(shared by all cores)
+Main memory
+Processor package
+L1 i-cache and d-cache:
+32 KB,  8-way, 
+Access: 4 cycles
+L2 unified cache:
+ 256 KB, 8-way, 
+Access: 10 cycles
+L3 unified cache:
+8 MB, 16-way,
+Access: 40-75 cycles
+Block size: 64 bytes for 
+all caches. 
+PAGE 23
+© Carnegie Mellon
+23
+Cache Performance Metrics
+ Miss Rate
+ Fraction of memory references not found in cache (misses / accesses)
+= 1 – hit rate
+ Typical numbers (in percentages):
+ 3-10% for L1
+ can be quite small (e.g., < 1%) for L2, depending on L2’s size, etc.
+ Hit Time
+ Time to deliver a line in the cache to the processor
+ includes time to determine whether the line is in the cache
+ Typical numbers:
+ 4 clock cycle for L1
+ 10 clock cycles for L2
+ Miss Penalty
+ Additional time required because of a miss
+ typically 50-200 cycles for main memory (Trend: increasing!)
+PAGE 24
+© Carnegie Mellon
+24
+Let’s think about those numbers
+ Huge difference between a hit and a miss
+ Could be 100x, if just L1 and main memory
+ Would you believe 99% hits is twice as good as 97%?
+ Consider this simplified example: 
+       cache hit time of 1 cycle
+       miss penalty of 100 cycles
+ Average access time:
+  97% hits:  1 cycle + 0.03 x 100 cycles = 4 cycles
+  99% hits:  1 cycle + 0.01 x 100 cycles = 2 cycles
+ This is why “miss rate” is used instead of “hit rate”
+PAGE 25
+© Carnegie Mellon
+25
+Writing Cache Friendly Code
+ Make the common case go fast
+ Focus on the inner loops of the core functions
+ Minimize the misses in the inner loops
+ Repeated references to variables are good (temporal locality)
+ Stride-1 reference patterns are good (spatial locality)
+Key idea: Our qualitative notion of locality is quantified 
+through our understanding of cache memories
+PAGE 26
+© Carnegie Mellon
+26
+Quiz Time!
+Check out:
+https://canvas.cmu.edu/courses/55964/quizzes/169257
+PAGE 27
+© Carnegie Mellon
+27
+Today
+ Cache organization and operation
+ Performance impact of caches
+ The memory mountain
+ Rearranging loops to improve spatial locality
+ Using blocking to improve temporal locality
+PAGE 28
+© Carnegie Mellon
+28
+The Memory Mountain
+ Read throughput (read bandwidth)
+ Number of bytes read from memory per second (MB/s)
+ Memory mountain: Measured read throughput
+as a function of spatial and temporal locality
+ Compact way to
+characterize memory
+system performance 
+128m
+32m
+8m
+2m 512k
+128k
+32k
+0
+2000
+4000
+6000
+8000
+10000
+12000
+14000
+16000
+s1
+s3
+s5
+s7
+s9
+s11
+Size (bytes)
+Read throughput (MB/s)
+Stride (x8 bytes)
+PAGE 29
+© Carnegie Mellon
+29
+Memory Mountain Test Function
+long data[MAXELEMS];  /* Global array to traverse */
+/* test - Iterate over first "elems" elements of
+ *        array "data" with stride of "stride“, 
+ *        using 4x4 loop unrolling.                                                     
+ */ 
+int test(int elems, int stride) {
+    long i, sx2=stride*2, sx3=stride*3, sx4=stride*4;
+    long acc0 = 0, acc1 = 0, acc2 = 0, acc3 = 0;
+    long length = elems, limit = length - sx4;
+    /* Combine 4 elements at a time */
+    for (i = 0; i < limit; i += sx4) {
+acc0 = acc0 + data[i];
+acc1 = acc1 + data[i+stride];
+acc2 = acc2 + data[i+sx2];
+acc3 = acc3 + data[i+sx3];
+}
+/* Finish any remaining elements */
+    for (; i < length; i++) {
+acc0 = acc0 + data[i];
+}
+    return ((acc0 + acc1) + (acc2 + acc3));
+}
+Call test() with many 
+combinations of elems 
+and stride.
+For each elems and 
+stride:
+1. Call test() once to 
+warm up the caches.
+2. Call test() again and 
+measure the read 
+throughput (MB/s)
+mountain/mountain.c
+PAGE 30
+© Carnegie Mellon
+30
+The Memory Mountain
+128m
+32m
+8m
+2m
+512k
+128k
+32k
+0
+2000
+4000
+6000
+8000
+10000
+12000
+14000
+16000
+s1
+s3
+s5
+s7
+s9
+s11
+Size (bytes)
+Read throughput (MB/s)
+Stride (x8 bytes)
+Core i7 Haswell
+2.1 GHz
+32 KB L1 d-cache
+256 KB L2 cache
+8 MB L3 cache
+64 B block size
+Slopes 
+of spatial 
+locality
+Ridges 
+of temporal 
+locality
+L1
+Mem
+L2
+L3
+Aggressive 
+prefetching
+PAGE 31
+© Carnegie Mellon
+31
+Today
+ Cache organization and operation
+ Performance impact of caches
+ The memory mountain
+ Rearranging loops to improve spatial locality
+ Using blocking to improve temporal locality
+PAGE 32
+© Carnegie Mellon
+32
+Remember matrix multiplication
+Out[i, j] = 
+    dot product(A[i, ..], B[..,j])
+ = sum (  
+a[i, 0] * b[0, j],
+a[i, 1] * b[1, j],
+…
+)
+PAGE 33
+© Carnegie Mellon
+33
+Matrix Multiplication Example
+ Description:
+ Multiply N x N matrices
+ Matrix elements are 
+doubles (8 bytes)
+ O(N3) total operations
+ N reads per source 
+element
+ N values summed per 
+destination
+ but may be able to 
+hold in register
+/* ijk */
+for (i=0; i<n; i++)  {
+  for (j=0; j<n; j++) {
+    sum = 0.0;
+    for (k=0; k<n; k++) 
+      sum += a[i][k] * b[k][j];
+    c[i][j] = sum;
+  }
+} 
+Variable sum
+held in register
+matmult/mm.c
+PAGE 34
+© Carnegie Mellon
+34
+Miss Rate Analysis for Matrix Multiply
+ Assume:
+ Block size = 32B (big enough for four doubles)
+ Matrix dimension (N) is very large
+ Approximate 1/N as 0.0
+ Cache is not even big enough to hold multiple rows
+ Analysis Method:
+ Look at access pattern of inner loop
+A
+k
+i
+B
+k
+j
+C
+i
+j
+= x
+PAGE 35
+© Carnegie Mellon
+35
+Layout of C Arrays in Memory (review)
+ C arrays allocated in row-major order
+ Stepping through columns in one row:
+ for (i = 0; i < N; i++)
+sum += a[0][i]
+ if block size (B) > sizeof(aij) bytes, exploit spatial locality
+ miss rate = sizeof(aij) / B
+ Stepping through rows in one column:
+ for (i = 0; i < M; i++)
+sum += a[i][0];
+ accesses distant elements: no spatial locality!
+ miss rate = 1 (i.e. 100%)
+• • •
+a
+[0]
+[0]
+a
+[0]
+[N-1]
+• • •
+a
+[1]
+[0]
+a
+[1]
+[N-1]
+• • •
+a
+[M-1]
+[0]
+a
+[M-1]
+[N-1]
+• •  •
+PAGE 36
+© Carnegie Mellon
+36
+Matrix Multiplication (ijk)
+/* ijk */
+for (i=0; i<n; i++)  {
+  for (j=0; j<n; j++) {
+    sum = 0.0;
+    for (k=0; k<n; k++) 
+      sum += a[i][k] * b[k][j];
+    c[i][j] = sum;
+  }
+} 
+A B C
+(i,*)
+(*,j)
+(i,j)
+Inner loop:
+Column-
+wise
+Row-wise Fixed
+Miss rate for inner loop iterations:
+  A B C
+    
+matmult/mm.c
+Block size = 32B (four doubles)
+PAGE 37
+© Carnegie Mellon
+37
+Matrix Multiplication (ijk)
+/* ijk */
+for (i=0; i<n; i++)  {
+  for (j=0; j<n; j++) {
+    sum = 0.0;
+    for (k=0; k<n; k++) 
+      sum += a[i][k] * b[k][j];
+    c[i][j] = sum;
+  }
+} 
+A B C
+(i,*)
+(*,j)
+(i,j)
+Inner loop:
+Column-
+wise
+Row-wise Fixed
+Miss rate for inner loop iterations:
+  A B C
+  0.25 1.0 0.0
+matmult/mm.c
+Block size = 32B (four doubles)
+PAGE 38
+© Carnegie Mellon
+38
+Matrix Multiplication (kij)
+/* kij */
+for (k=0; k<n; k++) {
+  for (i=0; i<n; i++) {
+    r = a[i][k];
+    for (j=0; j<n; j++)
+      c[i][j] += r * b[k][j];   
+  }
+}
+A B C
+(i,*)
+(i,k) (k,*)
+Inner loop:
+Row-wise Row-wiseFixed
+Miss rate for inner loop iterations:
+  A B C
+    
+matmult/mm.c
+Block size = 32B (four doubles)
+PAGE 39
+© Carnegie Mellon
+39
+Matrix Multiplication (kij)
+/* kij */
+for (k=0; k<n; k++) {
+  for (i=0; i<n; i++) {
+    r = a[i][k];
+    for (j=0; j<n; j++)
+      c[i][j] += r * b[k][j];   
+  }
+}
+A B C
+(i,*)
+(i,k) (k,*)
+Inner loop:
+Row-wise Row-wiseFixed
+Miss rate for inner loop iterations:
+  A B C
+  0.0 0.25 0.25
+matmult/mm.c
+Block size = 32B (four doubles)
+PAGE 40
+© Carnegie Mellon
+40
+Matrix Multiplication (jki)
+/* jki */
+for (j=0; j<n; j++) {
+  for (k=0; k<n; k++) {
+    r = b[k][j];
+    for (i=0; i<n; i++)
+      c[i][j] += a[i][k] * r;
+  }
+} 
+A B C
+(*,j)
+(k,j)
+Inner loop:
+(*,k)
+Column-
+wise
+Column-
+wise
+Fixed
+Miss rate for inner loop iterations:
+  A B C
+    
+matmult/mm.c
+Block size = 32B (four doubles)
+PAGE 41
+© Carnegie Mellon
+41
+Matrix Multiplication (jki)
+/* jki */
+for (j=0; j<n; j++) {
+  for (k=0; k<n; k++) {
+    r = b[k][j];
+    for (i=0; i<n; i++)
+      c[i][j] += a[i][k] * r;
+  }
+} 
+A B C
+(*,j)
+(k,j)
+Inner loop:
+(*,k)
+Column-
+wise
+Column-
+wise
+Fixed
+Miss rate for inner loop iterations:
+  A B C
+  1.0 0.0 1.0
+matmult/mm.c
+Block size = 32B (four doubles)
+PAGE 42
+© Carnegie Mellon
+42
+Summary of Matrix Multiplication
+ijk (& jik): 
+• 2 loads, 0 stores
+• avg misses/iter = 1.25
+kij (& ikj): 
+• 2 loads, 1 store
+• avg misses/iter = 0.5
+jki (& kji): 
+• 2 loads, 1 store
+• avg misses/iter = 2.0
+for (i=0; i<n; i++) {
+  for (j=0; j<n; j++) {
+   sum = 0.0;
+   for (k=0; k<n; k++) 
+     sum += a[i][k] * b[k][j];
+   c[i][j] = sum;
+ }
+} 
+for (k=0; k<n; k++) {
+ for (i=0; i<n; i++) {
+  r = a[i][k];
+  for (j=0; j<n; j++)
+   c[i][j] += r * b[k][j];   
+ }
+}
+for (j=0; j<n; j++) {
+ for (k=0; k<n; k++) {
+   r = b[k][j];
+   for (i=0; i<n; i++)
+    c[i][j] += a[i][k] * r;
+ }
+}
+PAGE 43
+© Carnegie Mellon
+43
+Core i7 Matrix Multiply Performance
+1
+10
+100
+50 100 150 200 250 300 350 400 450 500 550 600 650 700
+Array size (n)
+jki
+kji
+ijk
+jik
+kij
+ikj ijk / jik (1.25)
+jki / kji (2.0)
+kij / ikj (0.5)
+Cycles per inner loop iteration
+PAGE 44
+© Carnegie Mellon
+44
+Today
+ Cache organization and operation
+ Performance impact of caches
+ The memory mountain
+ Rearranging loops to improve spatial locality
+ Using blocking to improve temporal locality
+PAGE 45
+© Carnegie Mellon
+45
+Example: Matrix Multiplication
+a b
+i
+j
+x
+c
+=
+c = (double *) calloc(sizeof(double), n*n);
+/* Multiply n x n matrices a and b  */
+void mmm(double *a, double *b, double *c, int n) {
+    int i, j, k;
+    for (i = 0; i < n; i++)
+ for (j = 0; j < n; j++)
+             for (k = 0; k < n; k++)
+          c[i*n + j] += a[i*n + k] * b[k*n + j];
+}
+PAGE 46
+© Carnegie Mellon
+46
+Cache Miss Analysis
+ Assume: 
+ Matrix elements are doubles
+ Cache block = 8 doubles
+ Cache size C << n (much smaller than n)
+ First iteration:
+ n/8 + n = 9n/8 misses
+ Afterwards in cache:
+(schematic)
+x=
+n
+x=
+8 wide
+PAGE 47
+© Carnegie Mellon
+47
+Cache Miss Analysis
+ Assume: 
+ Matrix elements are doubles
+ Cache block = 8 doubles
+ Cache size C << n (much smaller than n)
+ Second iteration:
+ Again:
+n/8 + n = 9n/8 misses
+ Total misses:
+ 9n/8 n2 = (9/8) n3 
+n
+x=
+8 wide
+PAGE 48
+© Carnegie Mellon
+48
+Blocked Matrix Multiplication
+c = (double *) calloc(sizeof(double), n*n);
+/* Multiply n x n matrices a and b  */
+void mmm(double *a, double *b, double *c, int n) {
+    int i, j, k;
+    for (i = 0; i < n; i+=B)
+ for (j = 0; j < n; j+=B)
+             for (k = 0; k < n; k+=B)
+   /* B x B mini matrix multiplications */
+                  for (i1 = i; i1 < i+B; i1++)
+                      for (j1 = j; j1 < j+B; j1++)
+                          for (k1 = k; k1 < k+B; k1++)
+                       c[i1*n+j1] += a[i1*n + k1]*b[k1*n + j1];
+}
+a b
+i1
+j1
+x
+c
+=
+c
++
+Block size B x B
+matmult/bmm.c
+Notation Note
+This “B” is not the 
+cache block size B
+PAGE 49
+© Carnegie Mellon
+49
+Cache Miss Analysis
+ Assume: 
+ Cache block = 8 doubles
+ Cache size C << n (much smaller than n)
+ Three blocks       fit into cache: 3B2 < C
+ First (block) iteration:
+ B*B/8 misses for each block
+ 2n/B x B2/8 = nB/4
+(omitting matrix c)
+ Afterwards in cache
+(schematic)
+x=
+x=
+Block size B x B
+n/B blocks
+PAGE 50
+© Carnegie Mellon
+50
+Cache Miss Analysis
+ Assume: 
+ Cache block = 8 doubles
+ Cache size C << n (much smaller than n)
+ Three blocks       fit into cache: 3B2 < C
+ Second (block) iteration:
+ Same as first iteration
+ 2n/B x B2/8 = nB/4
+ Total misses:
+ nB/4 * (n/B)2 = n3/(4B)
+x=
+Block size B x B
+n/B blocks
+PAGE 51
+© Carnegie Mellon
+51
+Blocking Summary
+ No blocking: (9/8) n3  misses
+ Blocking:  (1/(4B)) n3  misses
+ Use largest block size B, such that B satisfies 3B2 < C
+ Fit three blocks in cache!  Two input, one output.
+ Reason for dramatic difference:
+ Matrix multiplication has inherent temporal locality:
+ Input data: 3n2, computation 2n3
+ Every array elements used O(n) times!
+ But program has to be written properly
+PAGE 52
+© Carnegie Mellon
+52
+Cache Summary 
+ Cache memories can have significant performance impact
+ You can write your programs to exploit this!
+ Focus on the inner loops, where bulk of computations and memory 
+accesses occur. 
+ Try to maximize spatial locality by reading data objects sequentially 
+with stride 1.
+ Try to maximize temporal locality by using a data object as often as 
+possible once it’s read from memory. 
+PAGE 53
+© Carnegie Mellon
+53
+ADDITIONAL SLIDES
+PAGE 54
+© Carnegie Mellon
+54
+Recall: Modern CPU Design
+Execution
+Functional
+Units
+Instruction Control
+Branch Arith Arith Load Store
+Instruction
+Cache
+Data
+Cache
+Fetch
+Control
+Instruction
+Decode
+Address
+Instructions
+Operations
+Prediction OK?
+DataData
+Addr. Addr.
+Arith
+Operation Results
+Retirement
+Unit
+Register
+File
+Register Updates
+PAGE 55
+© Carnegie Mellon
+55
+What it Really Looks Like
+Bus interface
+ALU
+Register file
+CPU chip
+Cache 
+memory
+Core i7-3960XAMD FX 8150Nehalem
+PAGE 56
+© Carnegie Mellon
+56
+What it Really Looks Like (Cont.)
+Intel Sandy Bridge
+Processor Die
+L1: 32KB Instruction + 32KB Data
+L2: 256KB
+L3: 3–20MB
+PAGE 57
+© Carnegie Mellon
+57
+Ideal memory
+ Goal: Big & Fast
+ Physics: Pick (only) one
+Processor Big & Slow Memory
+Processor
+Small & 
+Fast 
+Memory
+PAGE 58
+© Carnegie Mellon
+58
+Cache Hierarchy ≈ Ideal Memory
+ Trick: Locality
+Processor Big & Slow MemorySmall & Fast Memory
+PAGE 59
+© Carnegie Mellon
+59
+Cache Hierarchy ≈ Ideal Memory
+ Behaves like an ideal memory
+ Functionally, the processor can ignore cache
+ (with rare exceptions)
+Processor Big & Fast Memory
+PAGE 60
+© Carnegie Mellon
+60
+Why Index Using Middle Bits? 
+S = 2s sets
+Direct mapped: One line per set
+Assume: cache block size 8 bytes
+0 1 2 7tagv 3 654
+0 1 2 7tagv 3 654
+0 1 2 7tagv 3 654
+0 1 2 7tagv 3 654
+t bits 0…01 100
+Address of int:
+find set
+Standard Method: 
+Middle bit indexing
+t bits1…11 100
+Address of int:
+find set
+Alternative Method:
+High bit indexing
+PAGE 61
+© Carnegie Mellon
+61
+Illustration of Indexing 
+Approaches
+ 64-byte memory
+ 6-bit addresses
+ 16 byte, direct-mapped cache
+ Block size = 4. (Thus, 4 sets; why?)
+ 2 bits tag, 2 bits index, 2 bits offset
+Set 0
+Set 1
+Set 2
+Set 3
+1111xx
+1110xx
+1101xx
+1100xx
+1011xx
+1010xx
+1001xx
+1000xx
+0111xx
+0110xx
+0101xx
+0100xx
+0011xx
+0010xx
+0001xx
+0000xx
+PAGE 62
+© Carnegie Mellon
+62
+Middle Bit Indexing
+ Addresses of form TTSSBB
+ TT Tag bits
+ SS Set index bits
+ BB Offset bits
+ Makes good use of spatial locality
+Set 0
+Set 1
+Set 2
+Set 3
+1111xx
+1110xx
+1101xx
+1100xx
+1011xx
+1010xx
+1001xx
+1000xx
+0111xx
+0110xx
+0101xx
+0100xx
+0011xx
+0010xx
+0001xx
+0000xx
+PAGE 63
+© Carnegie Mellon
+63
+High Bit Indexing
+ Addresses of form SSTTBB
+ SS Set index bits
+ TT Tag bits
+ BB Offset bits
+ Program with high spatial locality 
+would generate lots of conflicts
+Set 0
+Set 1
+Set 2
+Set 3
+1111xx
+1110xx
+1101xx
+1100xx
+1011xx
+1010xx
+1001xx
+1000xx
+0111xx
+0110xx
+0101xx
+0100xx
+0011xx
+0010xx
+0001xx
+0000xx
+PAGE 64
+© Carnegie Mellon
+64
+Example: Core i7 L1 Data Cache
+B =
+S =    , s = 
+E =    , e = 
+C = 
+Block offset:  . bits
+Set index: . bits
+Tag: . bits
+Stack Address:
+0x00007f7262a1e010
+Block offset: 0x??
+Set index:  0x??
+Tag: 0x??
+32 kB 8-way set associative
+64 bytes/block
+47 bit address range
+PAGE 65
+© Carnegie Mellon
+65
+Example: Core i7 L1 Data Cache
+B = 64
+S = 64, s = 6
+E = 8, e = 3
+C = 64 x 64 x 8 = 32,768
+Block offset:  6 bits
+Set index: 6 bits
+Tag: 35 bits
+Stack Address:
+0x00007f7262a1e010
+Block offset: 0x10
+Set index:  0x0
+Tag: 0x7f7262a1e
+32 kB 8-way set associative
+64 bytes/block
+47 bit address range
+0000 0001 0000
+PAGE 66
+© Carnegie Mellon
+66
+128m
+32m
+8m
+2m
+512k
+128k
+32k
+0
+4000
+8000
+12000
+16000
+20000
+24000
+28000
+32000
+s1
+s3
+s5
+s7
+s9
+s11
+Size (bytes)
+Read throughput (MB/s)
+Stride (x8 bytes)
+The Memory Mountain
+Slopes 
+of spatial 
+locality
+Ridges 
+of temporal 
+locality
+L1
+Mem
+L2
+L3
+Aggressive 
+prefetching
+Core i5 Haswell
+3.1 GHz
+32 KB L1 d-cache
+256 KB L2 cache
+8 MB L3 cache
+64 B block size
+PAGE 67
+© Carnegie Mellon
+67
+0
+5000
+10000
+15000
+20000
+25000
+30000Read throughput (MB/s)
+Working set size (bytes)
+Cache Capacity Effects from 
+Memory Mountain
+Core i7 Haswell
+3.1 GHz
+32 KB L1 d-cache
+256 KB L2 cache
+8 MB L3 cache
+64 B block size
+Slice through 
+memory 
+mountain with 
+stride=8
+L1L2L3Main Memory
+PAGE 68
+© Carnegie Mellon
+68
+0
+5000
+10000
+15000
+20000
+25000
+30000
+35000
+s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12
+MB/sec
+Throughput for size = 128K
+Measured
+Cache Block Size Effects from 
+Memory Mountain
+Core i7 Haswell
+2.26 GHz
+32 KB L1 d-cache
+256 KB L2 cache
+8 MB L3 cache
+64 B block size
+Miss rate = s/8
+Miss rate = 1.0
+Stride s
+PAGE 69
+© Carnegie Mellon
+69
+0
+5000
+10000
+15000
+20000
+25000
+30000
+35000
+s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12
+MB/sec
+Throughput for size = 128K
+Measured
+Model
+Modeling Block Size Effects 
+from Memory Mountain
+Core i7 Haswell
+2.26 GHz
+32 KB L1 d-cache
+256 KB L2 cache
+8 MB L3 cache
+64 B block size
+Stride s
+PAGE 70
+© Carnegie Mellon
+70
+128m
+32m
+8m
+2m
+512k
+128k
+32k
+0
+2000
+4000
+6000
+8000
+10000
+12000
+14000
+16000
+18000
+20000
+s1
+s3
+s5
+s7
+s9
+s11
+Size (bytes)
+Read throughput (MB/s)
+Stride (x8 bytes)
+No 
+prefetching
+2008 Memory Mountain
+Core 2 Duo
+2.4 GHz
+32 KB L1 d-cache
+6MB L2 cache
+64 B block size
+PAGE 71
+© Carnegie Mellon
+71
+Matrix Multiplication (jik)
+/* jik */
+for (j=0; j<n; j++) {
+  for (i=0; i<n; i++) {
+    sum = 0.0;
+    for (k=0; k<n; k++)
+      sum += a[i][k] * b[k][j];
+    c[i][j] = sum
+  }
+}
+A B C
+(i,*)
+(*,j)
+(i,j)
+Inner loop:
+Row-wise Column-
+wise
+Fixed
+Misses per inner loop iteration:
+  A B C
+  0.25 1.0 0.0
+matmult/mm.c
+Block size = 32B (four doubles)
+PAGE 72
+© Carnegie Mellon
+72
+Matrix Multiplication (ikj)
+/* ikj */
+for (i=0; i<n; i++) {
+  for (k=0; k<n; k++) {
+    r = a[i][k];
+    for (j=0; j<n; j++)
+      c[i][j] += r * b[k][j];
+  }
+}
+A B C
+(i,*)
+(i,k) (k,*)
+Inner loop:
+Row-wise Row-wiseFixed
+Misses per inner loop iteration:
+  A B C
+  0.0 0.25 0.25
+matmult/mm.c
+Block size = 32B (four doubles)
+PAGE 73
+© Carnegie Mellon
+73
+Matrix Multiplication (kji)
+/* kji */
+for (k=0; k<n; k++) {
+  for (j=0; j<n; j++) {
+    r = b[k][j];
+    for (i=0; i<n; i++)
+      c[i][j] += a[i][k] * r;
+  }
+} 
+A B C
+(*,j)
+(k,j)
+Inner loop:
+(*,k)
+FixedColumn-
+wise
+Column-
+wise
+Misses per inner loop iteration:
+  A B C
+  1.0 0.0 1.0
+matmult/mm.c
+Block size = 32B (four doubles)

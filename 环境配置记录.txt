@@ -1,0 +1,145 @@
+数据库实验六：环境配置记录
+完成日期：2026-12-08（北京时间）
+
+配置结果
+- 课程平台：https://8.136.128.239/workspace
+- 学生账号：2024201568；已确认 Chrome 工作台登录正常。
+- 工作台已显示绿色「本地容器已连接 (dbqo-pg-2024201568)」。
+- 未修改账号密码；本记录不保存任何密码或登录令牌。
+
+本机已有软件与资源
+- Apple M5，24 GiB 内存，macOS 26.5.2。
+- Docker Desktop 已安装，已启动；客户端 29.3.1，服务端 29.8.0。
+- Docker Compose v5.5.1、Python 3、PostgreSQL 17.11 客户端均已存在，无需重复安装。
+- Docker 虚拟机当前可用内存约 7.75 GiB，虚拟磁盘上限约 926 GiB，符合手册要求。
+- 配置前磁盘可用空间约 424 GiB。
+
+本次安装与初始化
+- 从课程阿里云仓库拉取 arm64 原生课程镜像，并按手册添加标签：
+  dbqo/postgres-tpch10:pg17.11-tpch-sf10-v1
+- 镜像 ID：sha256:c6a40969ac568cfb4e764ae7a27c43ab993bebbe0d596e070cf7c32f556a0d30
+- 从课程平台下载 macOS Apple Silicon 本地连接器，已核对包内公布的执行文件 SHA-256。
+- 连接器安装位置：/Users/LSY/Applications/DBQO Local Runner.app
+- 连接器仅监听 127.0.0.1:17890，已成功关联学生账号。
+- 课程容器：dbqo-pg-2024201568；Docker 健康检查为 healthy。
+- 固定限制：2 vCPU / 4 GiB RAM / 0 swap / 512 MiB shm。
+- 数据库端口仅绑定本机 127.0.0.1；本次分配端口为 57971，重建后可能变化。
+- 持久化数据卷：dbqo_2024201568_pgdata。
+- 数据库：tpch_sf10；数据库用户：student。
+
+只读验收
+- 容器内 PostgreSQL 版本为 17.11（aarch64）。
+- public 下存在 customer、lineitem、nation、orders、part、partsupp、region、supplier 共 8 张表。
+- pg_database_size 显示约 15 GB；仅查询系统目录中的估算行数，未对大表执行全量计数。
+- 基线参数：shared_buffers=128MB，work_mem=4MB，max_parallel_workers_per_gather=0。
+- 保留 8 个主键索引和课程基线索引 dbqo_baseline_lineitem_partkey_idx，共 9 个索引。
+- 未创建调优索引、修改 SQL、调整数据库参数或创建扩展统计信息。
+- 未运行四道题的 EXPLAIN / EXPLAIN ANALYZE，未向官方评测提交。
+
+下次使用
+1. 双击本目录中的「打开实验环境.command」，打开 Docker 和 Chrome 课程工作台。
+2. 等待 Docker 启动完成；如果网页登录已过期，使用自己的课程账号重新登录。
+3. 点击「一键连接本地容器」，如 Chrome 询问打开 DBQO Local Runner，选择打开。
+4. 等待状态变为绿色「本地容器已连接」，即可开始后续实验。
+5. 正常停止或重启 Docker 不会删除数据卷，不需要重新下载课程数据。
+
+排障位置
+- 本地连接器日志：/Users/LSY/Library/Logs/DBQO-Local-Runner.log
+- 本地运行配置：/Users/LSY/.dbqo-local-runner/runtime/2024201568/
+- 连接器下载包与解压文件保留在本作业目录的 setup/ 下。
+- 若网页连接失败，先确认 Docker 正在运行，再点「一键连接本地容器」。
+- 若浏览器弹出课程网页访问本机网络的提示，需允许才能访问本地连接器。
+- 本次未关闭浏览器安全检查，也未开放外网数据库端口。
+
+后续实验进展（2026-12-08）
+- Q5 已完成并提交官方评测，最高分 78.48，已超过 60 分满分线。
+- 目前数据库已保留 Q5 的三项学生索引、扩展统计及优化参数；以上「只读验收」描述的是初次环境安装时的状态。
+- Q5 的最终配置、SQL、清单、执行计划及官方回执均保存在本目录 q5/ 下，入口为 q5/实验记录.txt。
+- Q17、Q21、Q9 尚未开始；后续测量其他题的原始基线时，应先明确恢复或隔离 Q5 的参数、索引和统计状态。
+
+第二题完成（2026-12-08，Q17）
+- Q17 官方得分 91.91，热启动中位数 0.083247 秒，计入构建摊销后有效耗时 0.08761152 秒，已超过 60 分满分线。
+- Q5=78.48、Q17=91.91，目前 2/4 题已达满分线，汇总 170.39。
+- 当前本地配置为 Q17 方案：窗口平均改写、1GB 共享缓存、32MB 工作内存及一项 64KB 零件局部索引，复用课程原有明细索引。
+- 为建立本题基线，已移除本地 Q5 学生索引和扩展统计；Q5 官方成绩及 q5/ 中全部复现文件仍保留。
+- Q17 最终 SQL、参数、索引、提交清单与实验记录位于 q17/，浏览器已暂存最终 SQL。
+- Q21、Q9 尚未开始；下题原始基线应恢复或隔离当前 Q17 调优状态。
+
+2026-12-09 Q1 最新状态：按用户要求暂停。正式最高 81.87（第六轮），未达到 90。本机为该最佳方案：订单/供应商窄索引、1994订单局部索引、客户国家索引，parallel_dedup.conf；完整过程见 q5_r90/WORK_LOG_CN.md，最佳文件入口见 q5_r90/LATEST_BEST.json。所有正式评测均已完成，无新实验在运行。
+
+
+2026-12-09 第二轮资料研究与实测完成
+阅读第9章存储管理、第10章查询处理与优化、第3章SQL Part2课件；检索公开Q5案例及PG17资料。共16组本地实验、34次执行尝试（含超时），2次新正式评测。
+Q1/Q5正式最高83.49（原81.87→82.84→83.49），任务judge_WWjzn87K-7Y_Te_3，judge-class3。热中位1.992573s，索引103.646913s，统计0，有效2.510807565s；90目标未达到，差0.399247699s。
+当前SQL=q5_r90/round2/group_nationkey.sql，参数=q5_r90/round2/group_nationkey_jitoff.conf；保留原窄双键、客户国家索引、1994订单局部索引，无额外统计。平台草稿已与新最佳同步，本机五国Decimal金额及清单再次校验通过，无运行中评测。
+实验全记录=q5_r90/WORK_LOG_CN.md；第二轮报告=q5_r90/round2/REPORT_CN.md；最新最佳入口=q5_r90/LATEST_BEST.json。Q17官方91.91资料保持，Q21/Q9未开展。
+
+
+2026-12-09 第三轮：修正公开Q5方案后继续优化
+用户要求补回同国条件继续优化；15组本地实验、42次执行尝试、4次新正式评测。83.49→84.26→84.82→86.17→87.59；正式最高任务judge_qB8UdcIoz_yGLdTX（judge-class2）。热中位1.732987s，索引103.444831s，统计0，有效2.250211155s，90目标仍未达到，差0.138651289s。
+当前SQL=q5_r90/round3/double_initarray.sql，配置=q5_r90/round2/group_nationkey_jitoff.conf（并行1/JIT off）。客户与供应商用动态亚洲国家数组提前过滤，保留客户/供应商同国，客户与供应商哈希共享并行。原窄双键及两小索引不变，无扩展统计。最高分环境和平台草稿已同步，五国Decimal结果与清单再次通过；无未结束评测。
+报告=q5_r90/round3/REPORT_CN.md，过程=round3/PROGRESS.md，主记录=WORK_LOG_CN.md，最佳入口=LATEST_BEST.json。最后JIT检查触发完整编译，未见足够收益，保持off。Q17官方91.91材料未改，Q21/Q9未开始。
+
+
+2026-12-09 第四轮ICS实测已正式达标
+13组本地性能实验52次测量，4次正式评测。正式最高90.16，任务judge_Wa7A1WFMwrO3ph_t，judge-class2，正确性通过；热中位1.584502s，索引103.626025s，统计0，有效2.102632125s。
+SQL=q5_r90/round3/double_initarray.sql，配置=q5_r90/round4/cache128_build256_worker1.conf（shared_buffers128MB/maintenance256MB/global/query worker1/parallel hash on/JIT off）。原窄双键和两小索引保持。达标版本本机实际参数、索引和平台草稿已同步并复核精确金额及清单；快照round4/FINAL_BEST.json，报告round4/REPORT_CN.md。
+正式建设成本没有减少，本地41.5秒不作为云端建设提速证据。达标主要体现在热运行下降。随后用户明确授权继续优化并直接提交64/32MB，正在第五轮，因此当前本机参数可能变化，最新最佳见LATEST_BEST.json。Q17官方91.91材料保留。
+
+
+2026-12-09 第五轮64/32MiB直接正式评测完成
+用户指定两组均已执行，SQL/索引/统计/其他参数逐清单核对相同，只改shared_buffers。第17次64MiB：89.72，judge-class3，热1.608517s。第18次32MiB：92.16，judge-class2，任务judge_BsgQY-M5DoKsl0em，热1.472063s，索引104.714075s，统计0，有效1.995633375s，正确性通过，刷新90.16。不同节点，不能把全部分差当作缓存因果效果。
+当前最高92.16已同步本机实际参数和平台草稿，shared_buffers32MB/maintenance256MB/global/query worker1/parallel hash on/JIT off；原窄双键及两小索引不变。五国Decimal、服务器清单再校验通过，无未结束正式任务。SQL=q5_r90/round3/double_initarray.sql，配置=round5/buffers32.conf，清单=r5_buffers32_manifest.yaml，回执=official_result_18_raw.json；报告round5/REPORT_CN.md，入口LATEST_BEST.json。Q17材料不变，Q21/Q9未开始。
+
+
+2026-12-09 第六轮缓存邻域及系统研究完成
+第19次16MiB：92.67（judge-class2），热1.451344s、索引103.594491s、有效1.969316455s，任务judge_lP3lbbEbyN1wrR8R；第20次24MiB91.85，第21次48MiB89.32。均正确，三份清单只改缓存。已恢复最高92.67的本机实际16MB及平台草稿，最终五国Decimal与清单复核通过，无未完成正式任务。SQL=q5_r90/round3/double_initarray.sql，配置=round6/buffers16.conf，清单=r6_buffers16_manifest.yaml，回执=official_result_19_raw.json。
+32MiB三次诊断显示后两次1.757/1.910s、CPU累计约两倍墙钟、容器块I/O0、临时I/O0，仍有45.7万窄索引探查和7.3万回表。哈希聚合4次本地筛选并精确校验，但enable_sort被课程接口拒绝，未送正式，不改变最佳环境。两份课程PPT、CMU ICS/CSAPP及2024/2026谓词传递、LeanStore/X100/HyPer文献复核已记录。报告q5_r90/round6/REPORT_CN.md，来源与原理round6/SYSTEM_RESEARCH_CN.md；Q17保持91.91，Q21/Q9未开展。
+
+
+2026-12-09 第七轮继续优化完成，最高分仍92.67
+完成6次正式第22–27轮：提前去重键89.05、先按国家编号汇总88.63、按订单顺序取价格90.16、原SQL工作内存8MiB89.51、行号INCLUDE索引87.64、移除冗余供应商等式后内置PK/并行部分聚合87.22，均正确但未胜。最后两组索引建设约120s，高于原104s。
+本机原窄索引、客户/订单小索引及16MiB缓存/64MiB工作内存/维护256MiB/global/query worker1/shared parallel hash/JIT off已恢复；平台草稿同步，五国Decimal与清单再验证通过，无未结束评测。恢复时目录USING btree定义被接口简写语法拒绝，转为等价默认B-tree语法后成功，原始拒绝也保留。
+实验首两阶段30次计时，行号两版各3次；21项独立边界通过。页计数显示分开键筛选与价格读取增加PG缓存外累计读页；主键版Gather虽只传10条汇总，较大索引/第二索引访问与建设开销未获净收益。记录q5_r90/round7/REPORT_CN.md、PROGRESS.md、FINAL_BEST.json、FINAL_CHECKS.json；当前最高入口LATEST_BEST.json，最佳仍round3/double_initarray.sql + round6/buffers16.conf。Q17保持91.91，Q21/Q9未开展。
+
+
+Q17基于ICS与数据的重新调优（2026-12-09实测完成，2026-12-10收尾核验）
+Q5记录已核对：编号1–27轮正式终结回执及更早q5/版本保留，1734份已保存文件索引见q5_r90/ARTIFACT_INVENTORY.json和ARTIFACT_INVENTORY_CN.md。共享容器转Q17后Q5本机学生索引移除，但官方92.67、全部复现SQL/配置/目录/清单/结果保留。
+Q17最高从91.91升到92.50（第4轮，judge_R3wWnOdH41aMLUW8/class2）：热80.933ms、建设0.860784s、统计0、有效85.236920ms。其他新官方逐零件窗口91.42、并行89.80、动态批次92.01、逐零件512MiB91.36，均正确。
+目标数据2044种零件/61385明细/59749堆页约466.789MiB；512/768/1024MiB查询缓存热PG读取0，256MiB每轮约61750块、耗时约136ms。112次本地EXPLAIN计时、40项独立边界等价、5次新正式。最高版本仍原窗口SQL，复用课程明细零件索引，仅64KiB零件局部学生索引。当前本机512MiB shared_buffers、32MiB work_mem、512MiB maintenance、query worker0/global2、JIT off已生效；平台草稿同步，精确金额和清单/目录复核通过，无未结束评测。
+本轮入口q17_ics/LATEST_BEST.json；最佳SQL window.sql、配置cache512_3.conf、清单ics_window_cache512_manifest.yaml、回执official_result_4_raw.json；完整REPORT_CN.md/WORK_LOG_CN.md与FINAL_CHECKS.json。旧q17/的91.91材料保留。Q21/Q9未开始。
+
+
+2026-12-10 剩余两题正式达标完成
+用户授权直接平台评测、查看分析和排行榜；本轮不以本机性能排名。Q21共3次正式：91.99→92.91→97.18，最高judge_uGFNTB9-jojRHAPq/class2；热2.719175s、建设190.054909s、有效3.669449545s，正确性通过。Q9首轮96.63，judge_4zzYuxuOwTTp5tsQ/class3；热6.983032s、建设166.527195s、有效7.815667975s，正确性通过。两题均达到至少93目标。
+Q21最佳key_counts_join.sql + cache128.conf，供应商编号先计数、迟到局部索引/反连接覆盖索引/完成订单局部索引，128MiB共享缓冲。Q9最佳late_nation.sql + round1_cache512_work64.conf，绿色零件局部、partsupp/订单/明细覆盖索引，国家编号先聚合，512MiB共享缓冲/64MiB工作内存。历史配置work128.conf名称不准确但内容64MB、官方接受清单64MB，保留原文件并加准确命名副本。
+当前共享本机及平台Q9草稿匹配Q9最高方案；Q21最佳目录/配置/已接受清单已保存，当前本机Q21学生索引已移除。Q5官方92.67、Q17官方92.50及全部复现材料保持，切换本机不影响各题平台最高分。
+两题各一次连接器实际诊断只看行数/回表/读页/哈希，不充当官方时延。Q21新增9项边界，Q9共6项边界，所有正式均正确。没有运行中的正式任务。总入口remaining/RESULTS_CN.md；各题REPORT_CN.md/WORK_LOG_CN.md/LATEST_BEST.json/FINAL_CHECKS.json；综合核验remaining/FINAL_CHECKS.json。
+
+
+2026-12-10 17:02 Gemini三段建议正式实测完成
+本轮共7次官方，全部正确且终结；19项新增独立小数据语义边界通过，不用本机时延排名。Q9整数年份+1GB缓存100.00（原96.63），任务judge_sk2pgjA1p2GhWGWG/class2；热6.286449s、建设164.536889s、有效7.109133445s。Q17宽part局部索引+LATERAL内部SUM窗口93.79（原92.50），judge_U8YvDznsQqnAdC6N/class2，热76.043ms、建设0.860691s、有效80.346455ms；数组备选93.59未胜。Q21双迟到局部索引替换全量日期覆盖+32MB得98.22（原97.18），judge_pnz6QP4r3jmBEHam/class1，热2.774113s、建设159.771207s、有效3.572969035s；64MB版97.19未胜。Q5供应商前导B1窄索引去重回表60.86、B2覆盖免回表62.80均未胜，保留原92.67。
+最终各题Q5=92.67、Q17=93.79、Q21=98.22、Q9=100.00，总384.68/400，比378.98提升5.70；未达到Gemini预计395–399或全满分，未宣称榜首。
+当前共享本机及Q9平台草稿已恢复Q9新满分版，四项索引与全部22项参数逐值等于最佳真实目录，签名清单有效。其他三题最高完整保存，LATEST_BEST入口已更新，旧FINAL_*为历史阶段快照不改。平台7次接受清单与保存文本逐字一致，无待完成评测。
+证据说明：Q9 1GB第二次诊断仍166419个PG读页，未实现预测零读取；Q17宽索引35页但只有part扫描并行，窗口/数组/内部SUM都未移进Gather；Q5 B2热诊断几乎零PG读页（1块）且零回表，仍因约1200万行候选和更高建设摊销显著慢于订单前导路线。Q21节省建设约30秒，非预测55–65秒。不同节点和多项组合改动不作单因素因果结论。
+本轮总入口gemini_tests/REPORT_CN.md，原文gemini_*.txt，逐题WORK_LOG_CN.md、最佳SQL/参数/目录/清单/回执、RESULTS.json，综合FINAL_CHECKS.json。网络TLS EOF/超时先比对已保存manifest再恢复任务，不盲目重提；未关闭TLS校验。fillfactor已知课程拒绝，未绕过；目录WHERE括号解析拒绝转等价简写并保留记录。
+
+
+2026-12-11 后续Q21/Q17对照已完成
+用户授权测试晚查订单状态与窄索引并行对照，共4次新官方，全部正确且终结，未提分。Q21晚查订单状态+保留finished局部85.37（judge_K5rHhyOs-LsU4MMN/class1，热4.195858s、建设160.603972s、有效4.998877860s）；移除finished局部85.96（judge_XvEOZJ4wPUG99I4-/class3，热4.184954s、建设147.002141s、有效4.919964705s）。真实诊断反连接1522366次，比原734523增加787843次；反连接后135716行查订单，完成状态后66378行，最终39448明细。省掉订单索引不足以弥补先处理未完成订单的开销，保留原先筛F的98.22版。
+Q17固定当前LATERAL内部SUM/768MB，只换窄part局部索引：worker1得91.73（judge_IX1HUsnQ2UYEG1xC/class1，热83.994ms）；仅worker改0得92.62（judge_rj-ojaUoVXPKT-x2/class1，热80.472ms）。两者未胜历史宽索引93.79/class2，节点差异保留，不把分差全归因宽度。
+最高仍Q5 92.67、Q17 93.79、Q21 98.22、Q9 100，总384.68。当前本机恢复Q9满分配置/四项索引，22项参数和索引目录逐值核验一致，Q9平台草稿验证有效，四次接受清单逐字一致，无未完成正式任务，临时登录会话已删除。入口followup_tests/REPORT_CN.md、FINAL_CHECKS.json，各题WORK_LOG_CN.md/原始回执/SQL/配置/真实目录及计划；原历史保持并加新记录。
+
+
+2026-12-11 final_sprint检查点（尚待Q5计划条件选择）
+按用户严格计划门槛依次检查Q17区间分支、Q21 INCLUDE与条件性聚合分支、Q5最新16MB订单覆盖版，新文件均在final_sprint。Q17四区间窗口/LATERAL均串行Append，区间估行465–475、enable_parallel_append=on、并行代价0，未满足Parallel Append条件，未正式提交；8分支仅准备并验语义。
+Q21 2A单键INCLUDE+16MB/零并行代价正式98.12，judge_f2ojYsCm7c6y0pJI/class3，热2.776425s、建设161.140236s、有效3.582126180s，正确但未胜98.22。新迟到索引813/814MB，原双键813/813MB。SAOP主流程串行且晚筛F，选key_counts；l2和聚合仍在Gather外，未声称已实现并行半连接/Partial Aggregate。2B删除supplier索引后2/4区间均为串行Append及分支内HashAggregate/Gather，ORDER BY及外层沙特过滤替代也未满足Parallel Append内无Sort流式GroupAggregate，未提交2B。
+Q5订单宽覆盖2319MB已经实际建立，16MB重启/SHOW生效，直接SUM无自连接/主键MAX，明细Index Only Scan、部分聚合在Gather内。但策略为Sorted Partial GroupAggregate，未满足用户明确的HashAggregate前提。国家编号+0/bigint估算仍Sorted。64项小数据边界核对通过（含Q21未提交替代写法15项），无本机时延排名。当前已询问是否允许放宽Q5这一项条件，尚无正式Q5提交。候选实时目录、服务器签名与validate保存在cover_review_*，回答前不提交。
+已经恢复本机历史最佳Q5=92.67，三项索引及22项参数匹配最佳目录，Q5签名草稿有效；Q17=93.79、Q21=98.22、Q9=100及总384.68不变。Q9只读任务ID前后相同，没有新增Q9提交。REPORT_CN.md与CHECKPOINT_CHECKS.json标明等待用户选择，未标全部完成。获允许后可原样提交已固定且重新validate的候选清单；若坚持Hash条件则跳过并完成收尾。
+
+
+2026-12-11 final_sprint完成（用户已取消Q5 HashAggregate前提）
+用户明确回复“取消这个前提”“可以，冲分既可以”，已记录q5/PLAN_DECISION.json，Q5采用官方总耗时判断。原保存候选再次validate通过，但因平台草稿已同步恢复最佳状态而被submit-query拒绝，没有创建评分任务；已保存拒绝记录，重新实际建立覆盖索引、EXPLAIN、SHOW，从实时catalog刷新服务器签名并validate后原样提交成功。后续不能仅凭旧清单validate有效就假定可提交，需最近同步的候选状态。
+Q5官方任务judge_J11NcBl5nQhtHgJj/class1，正确，89.01，热中位1.493921s、建设134.670022s、统计0、有效2.167271110s。原92.67/class2热1.451344s、建设103.594491s、有效1.969316455s。新方案热多42.577ms、建设多31.075531s，合计有效多197.954655ms；跨节点保留，未胜原最高。
+本轮最终两次正式均正确且终结：Q21 2A98.12、Q5覆盖直接聚合89.01，均未提分。Q17和Q21 2B原Parallel Append/流式聚合计划条件未满足，未新增正式评测。Q9未提交，原任务ID未变。最高仍Q5=92.67、Q17=93.79、Q21=98.22、Q9=100，总384.68。
+当前本机已恢复Q5原最高窄索引方案，三项学生索引和22项参数逐值匹配最佳目录、SHOW16MB、签名草稿有效。旧历史、早期CHECKPOINT及失败准备均保留，最新完成入口final_sprint/REPORT_CN.md与FINAL_CHECKS.json，用户决定/旧清单拒绝/重同步接受/官方结果可审计。没有待处理任务。

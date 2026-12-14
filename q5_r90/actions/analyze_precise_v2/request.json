@@ -1,0 +1,5 @@
+{
+  "query_id": "tpch_q5",
+  "action": "analyze",
+  "sql": "ANALYZE lineitem"
+}

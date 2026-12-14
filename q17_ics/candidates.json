@@ -1,0 +1,27 @@
+{
+  "2": {
+    "name": "ics_lateral_window",
+    "sql": "lateral_window.sql",
+    "config": "baseline.conf"
+  },
+  "3": {
+    "name": "ics_parallel_window",
+    "sql": "window.sql",
+    "config": "parallel8k.conf"
+  },
+  "4": {
+    "name": "ics_window_cache512",
+    "sql": "window.sql",
+    "config": "cache512_3.conf"
+  },
+  "5": {
+    "name": "ics_batch_window512",
+    "sql": "batch_window.sql",
+    "config": "cache512_3.conf"
+  },
+  "6": {
+    "name": "ics_lateral_window512",
+    "sql": "lateral_window.sql",
+    "config": "cache512_3.conf"
+  }
+}

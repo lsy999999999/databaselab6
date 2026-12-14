@@ -1,0 +1,39 @@
+{
+  "case": "rewrite_parameters",
+  "started_at": "2026-12-08T20:32:02.310999+08:00",
+  "settings": {},
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 1448.729,
+      "planning_ms": 1.19,
+      "wall_seconds": 1.5075435834005475,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 158.412,
+      "planning_ms": 0.336,
+      "wall_seconds": 0.23340487480163574,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 164.455,
+      "planning_ms": 0.278,
+      "wall_seconds": 0.2178583750501275,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 168.844,
+      "planning_ms": 0.304,
+      "wall_seconds": 0.2223259573802352,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 164.455,
+  "completed_at": "2026-12-08T20:32:04.593372+08:00"
+}

@@ -1,0 +1,28 @@
+{
+  "case": "r2_zero_bounds1",
+  "started_at": "2026-12-09T01:17:38.607961+08:00",
+  "settings": {
+    "max_parallel_workers_per_gather": "1",
+    "statement_timeout": "45000"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 37544.458,
+      "planning_ms": 1.632,
+      "wall_seconds": 37.78336758352816,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 35743.072,
+      "planning_ms": 22.523,
+      "wall_seconds": 36.43536025006324,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 35743.072,
+  "completed_at": "2026-12-09T01:18:52.988816+08:00"
+}

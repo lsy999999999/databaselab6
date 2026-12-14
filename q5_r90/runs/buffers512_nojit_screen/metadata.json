@@ -1,0 +1,27 @@
+{
+  "case": "buffers512_nojit_screen",
+  "started_at": "2026-12-08T23:45:51.847105+08:00",
+  "settings": {
+    "jit": "off"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 4177.739,
+      "planning_ms": 7.472,
+      "wall_seconds": 4.261683000251651,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 2352.124,
+      "planning_ms": 3.244,
+      "wall_seconds": 2.4683339577168226,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 2352.124,
+  "completed_at": "2026-12-08T23:45:58.739942+08:00"
+}

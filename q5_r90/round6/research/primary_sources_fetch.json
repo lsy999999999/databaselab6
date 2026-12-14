@@ -1,0 +1,50 @@
+[
+  {
+    "name": "cmu213",
+    "url": "https://www.cs.cmu.edu/~213/schedule.html",
+    "resolved": "https://www.cs.cmu.edu/~213/schedule.html",
+    "bytes": 31972,
+    "type": "text/html",
+    "file": "cmu213.html"
+  },
+  {
+    "name": "csapp",
+    "url": "https://csapp.cs.cmu.edu/3e/students.html",
+    "resolved": "https://csapp.cs.cmu.edu/3e/students.html",
+    "bytes": 9135,
+    "type": "text/html; charset=UTF-8",
+    "file": "csapp.html"
+  },
+  {
+    "name": "predicate",
+    "url": "https://www.cidrdb.org/cidr2024/papers/p22-yang.pdf",
+    "resolved": "https://www.cidrdb.org/cidr2024/papers/p22-yang.pdf",
+    "bytes": 1866214,
+    "type": "application/pdf",
+    "file": "predicate.pdf"
+  },
+  {
+    "name": "leanstore",
+    "url": "https://db.in.tum.de/~leis/papers/leanstore.pdf",
+    "resolved": "https://db.in.tum.de/~leis/papers/leanstore.pdf",
+    "bytes": 457104,
+    "type": "application/pdf",
+    "file": "leanstore.pdf"
+  },
+  {
+    "name": "x100",
+    "url": "https://www.cidrdb.org/cidr2005/papers/P19.pdf",
+    "resolved": "https://www.cidrdb.org/cidr2005/papers/P19.pdf",
+    "bytes": 248467,
+    "type": "application/pdf",
+    "file": "x100.pdf"
+  },
+  {
+    "name": "hyper",
+    "url": "https://www.vldb.org/pvldb/vol4/p539-neumann.pdf",
+    "resolved": "https://www.vldb.org/pvldb/vol4/p539-neumann.pdf",
+    "bytes": 572852,
+    "type": "application/pdf",
+    "file": "hyper.pdf"
+  }
+]

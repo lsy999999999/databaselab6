@@ -1,0 +1,409 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 4545.6,
+      "Total Cost": 4545.6,
+      "Plan Rows": 1,
+      "Plan Width": 34,
+      "Output": [
+        "s.s_name",
+        "((sum((count(*))))::bigint)"
+      ],
+      "Plans": [
+        {
+          "Node Type": "Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 4545.6,
+          "Total Cost": 4545.6,
+          "Plan Rows": 1,
+          "Plan Width": 34,
+          "Output": [
+            "s.s_name",
+            "((sum((count(*))))::bigint)"
+          ],
+          "Sort Key": [
+            "((sum((count(*))))::bigint) DESC",
+            "s.s_name"
+          ],
+          "Plans": [
+            {
+              "Node Type": "Aggregate",
+              "Strategy": "Sorted",
+              "Partial Mode": "Simple",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 4545.56,
+              "Total Cost": 4545.59,
+              "Plan Rows": 1,
+              "Plan Width": 34,
+              "Output": [
+                "s.s_name",
+                "(sum((count(*))))::bigint"
+              ],
+              "Group Key": [
+                "s.s_name"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 4545.56,
+                  "Total Cost": 4545.57,
+                  "Plan Rows": 1,
+                  "Plan Width": 34,
+                  "Output": [
+                    "s.s_name",
+                    "(count(*))"
+                  ],
+                  "Sort Key": [
+                    "s.s_name"
+                  ],
+                  "Plans": [
+                    {
+                      "Node Type": "Nested Loop",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Join Type": "Inner",
+                      "Startup Cost": 3191.88,
+                      "Total Cost": 4545.55,
+                      "Plan Rows": 1,
+                      "Plan Width": 34,
+                      "Output": [
+                        "s.s_name",
+                        "(count(*))"
+                      ],
+                      "Inner Unique": true,
+                      "Plans": [
+                        {
+                          "Node Type": "Aggregate",
+                          "Strategy": "Sorted",
+                          "Partial Mode": "Simple",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Startup Cost": 3191.59,
+                          "Total Cost": 4544.23,
+                          "Plan Rows": 1,
+                          "Plan Width": 12,
+                          "Output": [
+                            "l1.l_suppkey",
+                            "count(*)"
+                          ],
+                          "Group Key": [
+                            "l1.l_suppkey"
+                          ],
+                          "Plans": [
+                            {
+                              "Node Type": "Gather Merge",
+                              "Parent Relationship": "InitPlan",
+                              "Subplan Name": "InitPlan 1",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Startup Cost": 3165.93,
+                              "Total Cost": 3189.46,
+                              "Plan Rows": 2353,
+                              "Plan Width": 4,
+                              "Output": [
+                                "sk.s_suppkey"
+                              ],
+                              "Workers Planned": 1,
+                              "Plans": [
+                                {
+                                  "Node Type": "Sort",
+                                  "Parent Relationship": "Outer",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Startup Cost": 3165.92,
+                                  "Total Cost": 3171.8,
+                                  "Plan Rows": 2353,
+                                  "Plan Width": 4,
+                                  "Output": [
+                                    "sk.s_suppkey"
+                                  ],
+                                  "Sort Key": [
+                                    "sk.s_suppkey"
+                                  ],
+                                  "Plans": [
+                                    {
+                                      "Node Type": "Hash Join",
+                                      "Parent Relationship": "Outer",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Join Type": "Inner",
+                                      "Startup Cost": 1.32,
+                                      "Total Cost": 3034.15,
+                                      "Plan Rows": 2353,
+                                      "Plan Width": 4,
+                                      "Output": [
+                                        "sk.s_suppkey"
+                                      ],
+                                      "Inner Unique": true,
+                                      "Hash Cond": "(sk.s_nationkey = n.n_nationkey)",
+                                      "Plans": [
+                                        {
+                                          "Node Type": "Seq Scan",
+                                          "Parent Relationship": "Outer",
+                                          "Parallel Aware": true,
+                                          "Async Capable": false,
+                                          "Relation Name": "supplier",
+                                          "Schema": "public",
+                                          "Alias": "sk",
+                                          "Startup Cost": 0.0,
+                                          "Total Cost": 2852.24,
+                                          "Plan Rows": 58824,
+                                          "Plan Width": 8,
+                                          "Output": [
+                                            "sk.s_suppkey",
+                                            "sk.s_name",
+                                            "sk.s_address",
+                                            "sk.s_nationkey",
+                                            "sk.s_phone",
+                                            "sk.s_acctbal",
+                                            "sk.s_comment"
+                                          ]
+                                        },
+                                        {
+                                          "Node Type": "Hash",
+                                          "Parent Relationship": "Inner",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Startup Cost": 1.31,
+                                          "Total Cost": 1.31,
+                                          "Plan Rows": 1,
+                                          "Plan Width": 4,
+                                          "Output": [
+                                            "n.n_nationkey"
+                                          ],
+                                          "Plans": [
+                                            {
+                                              "Node Type": "Seq Scan",
+                                              "Parent Relationship": "Outer",
+                                              "Parallel Aware": false,
+                                              "Async Capable": false,
+                                              "Relation Name": "nation",
+                                              "Schema": "public",
+                                              "Alias": "n",
+                                              "Startup Cost": 0.0,
+                                              "Total Cost": 1.31,
+                                              "Plan Rows": 1,
+                                              "Plan Width": 4,
+                                              "Output": [
+                                                "n.n_nationkey"
+                                              ],
+                                              "Filter": "(n.n_name = 'SAUDI ARABIA'::bpchar)"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "Node Type": "Nested Loop",
+                              "Parent Relationship": "Outer",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Join Type": "Inner",
+                              "Startup Cost": 2.13,
+                              "Total Cost": 1354.75,
+                              "Plan Rows": 1,
+                              "Plan Width": 4,
+                              "Output": [
+                                "l1.l_suppkey"
+                              ],
+                              "Inner Unique": true,
+                              "Plans": [
+                                {
+                                  "Node Type": "Nested Loop",
+                                  "Parent Relationship": "Outer",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Join Type": "Semi",
+                                  "Startup Cost": 1.69,
+                                  "Total Cost": 1353.83,
+                                  "Plan Rows": 1,
+                                  "Plan Width": 12,
+                                  "Output": [
+                                    "l1.l_suppkey",
+                                    "l1.l_orderkey",
+                                    "l2.l_orderkey"
+                                  ],
+                                  "Inner Unique": false,
+                                  "Plans": [
+                                    {
+                                      "Node Type": "Nested Loop",
+                                      "Parent Relationship": "Outer",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Join Type": "Anti",
+                                      "Startup Cost": 1.13,
+                                      "Total Cost": 1320.08,
+                                      "Plan Rows": 1,
+                                      "Plan Width": 8,
+                                      "Output": [
+                                        "l1.l_suppkey",
+                                        "l1.l_orderkey"
+                                      ],
+                                      "Inner Unique": false,
+                                      "Plans": [
+                                        {
+                                          "Node Type": "Index Only Scan",
+                                          "Parent Relationship": "Outer",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Scan Direction": "Forward",
+                                          "Index Name": "idx_2024201568_q21_late_supplier",
+                                          "Relation Name": "lineitem",
+                                          "Schema": "public",
+                                          "Alias": "l1",
+                                          "Startup Cost": 0.56,
+                                          "Total Cost": 45.77,
+                                          "Plan Rows": 1977,
+                                          "Plan Width": 8,
+                                          "Output": [
+                                            "l1.l_suppkey",
+                                            "l1.l_orderkey"
+                                          ],
+                                          "Index Cond": "(l1.l_suppkey = ANY ((InitPlan 1).col1))"
+                                        },
+                                        {
+                                          "Node Type": "Index Only Scan",
+                                          "Parent Relationship": "Inner",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Scan Direction": "Forward",
+                                          "Index Name": "idx_2024201568_q21_late_order",
+                                          "Relation Name": "lineitem",
+                                          "Schema": "public",
+                                          "Alias": "l3",
+                                          "Startup Cost": 0.56,
+                                          "Total Cost": 2.02,
+                                          "Plan Rows": 48,
+                                          "Plan Width": 8,
+                                          "Output": [
+                                            "l3.l_orderkey",
+                                            "l3.l_suppkey"
+                                          ],
+                                          "Index Cond": "(l3.l_orderkey = l1.l_orderkey)",
+                                          "Filter": "(l3.l_suppkey <> l1.l_suppkey)"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "Node Type": "Index Scan",
+                                      "Parent Relationship": "Inner",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Scan Direction": "Forward",
+                                      "Index Name": "lineitem_pkey",
+                                      "Relation Name": "lineitem",
+                                      "Schema": "public",
+                                      "Alias": "l2",
+                                      "Startup Cost": 0.56,
+                                      "Total Cost": 33.73,
+                                      "Plan Rows": 144,
+                                      "Plan Width": 8,
+                                      "Output": [
+                                        "l2.l_orderkey",
+                                        "l2.l_partkey",
+                                        "l2.l_suppkey",
+                                        "l2.l_linenumber",
+                                        "l2.l_quantity",
+                                        "l2.l_extendedprice",
+                                        "l2.l_discount",
+                                        "l2.l_tax",
+                                        "l2.l_returnflag",
+                                        "l2.l_linestatus",
+                                        "l2.l_shipdate",
+                                        "l2.l_commitdate",
+                                        "l2.l_receiptdate",
+                                        "l2.l_shipinstruct",
+                                        "l2.l_shipmode",
+                                        "l2.l_comment"
+                                      ],
+                                      "Index Cond": "(l2.l_orderkey = l1.l_orderkey)",
+                                      "Filter": "(l2.l_suppkey <> l1.l_suppkey)"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "Node Type": "Index Only Scan",
+                                  "Parent Relationship": "Inner",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Scan Direction": "Forward",
+                                  "Index Name": "idx_2024201568_q21_finished",
+                                  "Relation Name": "orders",
+                                  "Schema": "public",
+                                  "Alias": "o",
+                                  "Startup Cost": 0.43,
+                                  "Total Cost": 0.93,
+                                  "Plan Rows": 1,
+                                  "Plan Width": 4,
+                                  "Output": [
+                                    "o.o_orderkey"
+                                  ],
+                                  "Index Cond": "(o.o_orderkey = l1.l_orderkey)"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "Node Type": "Index Scan",
+                          "Parent Relationship": "Inner",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Scan Direction": "Forward",
+                          "Index Name": "supplier_pkey",
+                          "Relation Name": "supplier",
+                          "Schema": "public",
+                          "Alias": "s",
+                          "Startup Cost": 0.29,
+                          "Total Cost": 1.31,
+                          "Plan Rows": 1,
+                          "Plan Width": 30,
+                          "Output": [
+                            "s.s_suppkey",
+                            "s.s_name",
+                            "s.s_address",
+                            "s.s_nationkey",
+                            "s.s_phone",
+                            "s.s_acctbal",
+                            "s.s_comment"
+                          ],
+                          "Index Cond": "(s.s_suppkey = l1.l_suppkey)"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Settings": {
+      "effective_cache_size": "3GB",
+      "jit": "off",
+      "max_parallel_workers": "2",
+      "max_parallel_workers_per_gather": "1",
+      "parallel_setup_cost": "0",
+      "parallel_tuple_cost": "0",
+      "random_page_cost": "0.5",
+      "work_mem": "64MB"
+    }
+  }
+]

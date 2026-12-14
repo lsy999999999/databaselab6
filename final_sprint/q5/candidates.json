@@ -1,0 +1,20 @@
+{
+  "1": {
+    "name": "sprint_q5_cover_group_live",
+    "sql": "cover_direct.sql",
+    "config": "cover16.conf",
+    "catalog": "sprint_q5_cover_group_live_catalog.json",
+    "plan_decision": "PLAN_DECISION.json",
+    "previous_rejected_preparation": {
+      "name": "sprint_q5_cover_group",
+      "sql": "cover_direct.sql",
+      "config": "cover16.conf",
+      "catalog": "sprint_q5_cover_group_catalog.json",
+      "source_manifest": "cover_review_manifest.yaml",
+      "source_catalog": "cover_review_catalog.json",
+      "source_manifest_sha256": "c822dd55b6430cfdaa230fd17b8da4d5f7a97ebf8f2b6ad6ef6b54d3aedb8746",
+      "plan_decision": "PLAN_DECISION.json"
+    },
+    "submission_rejection": "saved_manifest_submission_rejection.json"
+  }
+}

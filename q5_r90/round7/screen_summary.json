@@ -1,0 +1,136 @@
+[
+  {
+    "name": "baseline_start",
+    "file": "baseline.sql",
+    "settings": {},
+    "runs": [
+      {
+        "execution_ms": 3817.257,
+        "wall_seconds": 3.998976499773562
+      },
+      {
+        "execution_ms": 1783.863,
+        "wall_seconds": 1.8899594163522124
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "dedup_keys",
+    "file": "dedup_keys.sql",
+    "settings": {},
+    "runs": [
+      {
+        "execution_ms": 2278.468,
+        "wall_seconds": 2.3843601252883673
+      },
+      {
+        "execution_ms": 1205.261,
+        "wall_seconds": 1.2983698323369026
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "dedup_keys_group",
+    "file": "dedup_keys_group.sql",
+    "settings": {},
+    "runs": [
+      {
+        "execution_ms": 2022.06,
+        "wall_seconds": 2.115192166529596
+      },
+      {
+        "execution_ms": 1469.213,
+        "wall_seconds": 1.595974374562502
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "one_initarray",
+    "file": "one_initarray.sql",
+    "settings": {},
+    "runs": [
+      {
+        "execution_ms": 2597.73,
+        "wall_seconds": 2.7403275836259127
+      },
+      {
+        "execution_ms": 1661.103,
+        "wall_seconds": 1.760475667193532
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "work16",
+    "file": "baseline.sql",
+    "settings": {
+      "work_mem": "16MB"
+    },
+    "runs": [
+      {
+        "execution_ms": 2274.404,
+        "wall_seconds": 2.39080729149282
+      },
+      {
+        "execution_ms": 2056.024,
+        "wall_seconds": 2.2172486670315266
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "work8",
+    "file": "baseline.sql",
+    "settings": {
+      "work_mem": "8MB"
+    },
+    "runs": [
+      {
+        "execution_ms": 1713.548,
+        "wall_seconds": 1.8122697081416845
+      },
+      {
+        "execution_ms": 967.391,
+        "wall_seconds": 1.0393556244671345
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "work32",
+    "file": "baseline.sql",
+    "settings": {
+      "work_mem": "32MB"
+    },
+    "runs": [
+      {
+        "execution_ms": 2251.822,
+        "wall_seconds": 2.3719416661188006
+      },
+      {
+        "execution_ms": 3498.867,
+        "wall_seconds": 3.6875212090089917
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "baseline_end",
+    "file": "baseline.sql",
+    "settings": {},
+    "runs": [
+      {
+        "execution_ms": 1510.936,
+        "wall_seconds": 1.6482496671378613
+      },
+      {
+        "execution_ms": 2539.638,
+        "wall_seconds": 2.7152016246691346
+      }
+    ],
+    "exact_decimal": true
+  }
+]

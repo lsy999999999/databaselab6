@@ -1,0 +1,5 @@
+{
+  "query_id": "tpch_q9",
+  "action": "index",
+  "sql": "CREATE INDEX idx_2024201568_q9_green ON part (p_partkey) WHERE p_name LIKE '%green%'"
+}

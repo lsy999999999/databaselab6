@@ -1,0 +1,36 @@
+{
+  "query_id": "tpch_q9",
+  "official_score": 96.63,
+  "target_score": 93,
+  "status": "completed_target_reached",
+  "files": {
+    "sql": "late_nation.sql",
+    "config": "round1_cache512_work64.conf",
+    "manifest": "q9_v1_cover_late_nation_manifest.yaml",
+    "official_receipt": "official_result_1_raw.json",
+    "catalog": "q9_v1_cover_late_nation_catalog.json"
+  },
+  "task_id": "judge_4zzYuxuOwTTp5tsQ",
+  "timing": {
+    "amortized_setup_seconds": 0.8326359750000001,
+    "baseline_seconds": 81.31941499999999,
+    "effective_seconds": 7.815667975,
+    "effective_speedup": 10.404666019605315,
+    "index_build_seconds": 166.527195,
+    "measured_runs_ms": [
+      6992.024,
+      6983.032,
+      6983.509,
+      6888.741,
+      6909.759
+    ],
+    "raw_speedup": 11.645287462523441,
+    "setup_amortization_runs": 200,
+    "setup_seconds": 166.527195,
+    "speedup": 11.645287462523441,
+    "statistics_build_seconds": 0.0,
+    "tuned_seconds": 6.983032,
+    "warmup_ms": 16668.055
+  },
+  "local_state": "Current local indexes/config and signed platform draft match best accepted official candidate. Correctness confirmed by official reference comparison; no local performance ranking. No pending task for this query."
+}

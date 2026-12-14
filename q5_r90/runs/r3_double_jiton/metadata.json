@@ -1,0 +1,42 @@
+{
+  "case": "r3_double_jiton",
+  "started_at": "2026-12-09T02:11:28.604057+08:00",
+  "settings": {
+    "jit": "on",
+    "statement_timeout": "45000"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 8816.209,
+      "planning_ms": 1.751,
+      "wall_seconds": 8.969806499779224,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 5598.351,
+      "planning_ms": 14.767,
+      "wall_seconds": 5.984251582995057,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 8391.024,
+      "planning_ms": 6.022,
+      "wall_seconds": 8.522163791581988,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 13231.602,
+      "planning_ms": 7.109,
+      "wall_seconds": 13.406384125351906,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 8391.024,
+  "completed_at": "2026-12-09T02:12:05.690095+08:00"
+}

@@ -1,0 +1,39 @@
+{
+  "case": "forced_order_default",
+  "started_at": "2026-12-08T23:58:30.597554+08:00",
+  "settings": {},
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 6564.172,
+      "planning_ms": 6.004,
+      "wall_seconds": 6.64812820777297,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 6012.069,
+      "planning_ms": 3.2,
+      "wall_seconds": 6.109001167118549,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 9440.576,
+      "planning_ms": 1.957,
+      "wall_seconds": 9.573613416403532,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 7057.615,
+      "planning_ms": 5.128,
+      "wall_seconds": 7.249082417227328,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 7057.615,
+  "completed_at": "2026-12-08T23:59:00.314806+08:00"
+}

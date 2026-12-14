@@ -1,0 +1,25 @@
+{
+  "case": "bulk_semijoin_screen",
+  "started_at": "2026-12-08T22:44:40.117752+08:00",
+  "settings": {},
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 3641.834,
+      "planning_ms": 1.042,
+      "wall_seconds": 3.724936041980982,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 3524.017,
+      "planning_ms": 2.308,
+      "wall_seconds": 3.616052291356027,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3524.017,
+  "completed_at": "2026-12-08T22:44:47.540868+08:00"
+}

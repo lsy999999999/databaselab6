@@ -1,0 +1,4 @@
+{
+  "query_id": "tpch_q17",
+  "sql": "SELECT SUM(t.part_rev)/7.0 AS avg_yearly\nFROM part p CROSS JOIN LATERAL (\n SELECT SUM(x.ep) FILTER (WHERE x.qty<a.thresh) AS part_rev\n FROM (SELECT 0.2*AVG(l.l_quantity) AS thresh,\n array_agg(ROW(l.l_quantity,l.l_extendedprice)) AS items\n FROM lineitem l WHERE l.l_partkey=p.p_partkey) a\n CROSS JOIN LATERAL unnest(a.items) AS x(qty numeric,ep numeric)\n) t WHERE p.p_brand='Brand#23' AND p.p_container='MED BOX';\n"
+}

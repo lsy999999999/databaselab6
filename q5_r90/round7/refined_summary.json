@@ -1,0 +1,116 @@
+[
+  {
+    "name": "baseline_control1",
+    "sql": "baseline.sql",
+    "settings": {},
+    "runs": [
+      {
+        "execution_ms": 2760.683,
+        "wall_seconds": 2.89878383371979
+      },
+      {
+        "execution_ms": 1379.682,
+        "wall_seconds": 1.5308585008606315
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "keys_nation",
+    "sql": "dedup_keys_nation.sql",
+    "settings": {},
+    "runs": [
+      {
+        "execution_ms": 1076.105,
+        "wall_seconds": 1.3586953338235617
+      },
+      {
+        "execution_ms": 5505.324,
+        "wall_seconds": 5.617563749663532
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "keys_ordered",
+    "sql": "dedup_keys_ordered.sql",
+    "settings": {},
+    "runs": [
+      {
+        "execution_ms": 1237.179,
+        "wall_seconds": 1.3276427928358316
+      },
+      {
+        "execution_ms": 1104.449,
+        "wall_seconds": 1.168827916495502
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "keys_nation_group",
+    "sql": "dedup_keys_nation_group.sql",
+    "settings": {},
+    "runs": [
+      {
+        "execution_ms": 1026.097,
+        "wall_seconds": 1.095275916159153
+      },
+      {
+        "execution_ms": 956.951,
+        "wall_seconds": 1.0216495841741562
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "keys_nation_work8",
+    "sql": "dedup_keys_nation.sql",
+    "settings": {
+      "work_mem": "8MB"
+    },
+    "runs": [
+      {
+        "execution_ms": 1179.742,
+        "wall_seconds": 1.2553913332521915
+      },
+      {
+        "execution_ms": 1828.644,
+        "wall_seconds": 1.9050099160522223
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "baseline_control2",
+    "sql": "baseline.sql",
+    "settings": {},
+    "runs": [
+      {
+        "execution_ms": 1480.182,
+        "wall_seconds": 1.5890794172883034
+      },
+      {
+        "execution_ms": 1134.36,
+        "wall_seconds": 1.2084890427067876
+      }
+    ],
+    "exact_decimal": true
+  },
+  {
+    "name": "keys_nation_confirm",
+    "sql": "dedup_keys_nation.sql",
+    "settings": {},
+    "runs": [
+      {
+        "execution_ms": 1919.388,
+        "wall_seconds": 1.9915103754028678
+      },
+      {
+        "execution_ms": 1881.955,
+        "wall_seconds": 1.952124667353928
+      }
+    ],
+    "exact_decimal": true
+  }
+]

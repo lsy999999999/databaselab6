@@ -1,0 +1,194 @@
+[
+  {
+    "name": "window",
+    "sequence": 1,
+    "runs": [
+      {
+        "execution_ms": 409.642,
+        "wall_seconds": 0.5079545425251126
+      },
+      {
+        "execution_ms": 79.486,
+        "wall_seconds": 0.15944708418101072
+      },
+      {
+        "execution_ms": 71.941,
+        "wall_seconds": 0.14232858456671238
+      },
+      {
+        "execution_ms": 74.333,
+        "wall_seconds": 0.13698762468993664
+      }
+    ],
+    "warm_median_ms": 74.333,
+    "exact_decimal": true
+  },
+  {
+    "name": "lateral_window",
+    "sequence": 2,
+    "runs": [
+      {
+        "execution_ms": 66.591,
+        "wall_seconds": 0.11628408450633287
+      },
+      {
+        "execution_ms": 63.104,
+        "wall_seconds": 0.12006495799869299
+      },
+      {
+        "execution_ms": 63.303,
+        "wall_seconds": 0.1213811244815588
+      },
+      {
+        "execution_ms": 59.494,
+        "wall_seconds": 0.11097470950335264
+      }
+    ],
+    "warm_median_ms": 63.104,
+    "exact_decimal": true
+  },
+  {
+    "name": "lateral_sum",
+    "sequence": 3,
+    "runs": [
+      {
+        "execution_ms": 64.388,
+        "wall_seconds": 0.12419316545128822
+      },
+      {
+        "execution_ms": 77.649,
+        "wall_seconds": 0.14557816553860903
+      },
+      {
+        "execution_ms": 70.557,
+        "wall_seconds": 0.13272804114967585
+      },
+      {
+        "execution_ms": 57.683,
+        "wall_seconds": 0.10915625002235174
+      }
+    ],
+    "warm_median_ms": 70.557,
+    "exact_decimal": true
+  },
+  {
+    "name": "array_record",
+    "sequence": 4,
+    "runs": [
+      {
+        "execution_ms": 52.394,
+        "wall_seconds": 0.10204212553799152
+      },
+      {
+        "execution_ms": 52.457,
+        "wall_seconds": 0.0986949997022748
+      },
+      {
+        "execution_ms": 53.285,
+        "wall_seconds": 0.10944058280438185
+      },
+      {
+        "execution_ms": 57.108,
+        "wall_seconds": 0.11192033439874649
+      }
+    ],
+    "warm_median_ms": 53.285,
+    "exact_decimal": true
+  },
+  {
+    "name": "group_array_record",
+    "sequence": 5,
+    "runs": [
+      {
+        "execution_ms": 64.087,
+        "wall_seconds": 0.11410591658204794
+      },
+      {
+        "execution_ms": 72.585,
+        "wall_seconds": 0.1255087498575449
+      },
+      {
+        "execution_ms": 104.942,
+        "wall_seconds": 0.16815325058996677
+      },
+      {
+        "execution_ms": 66.62,
+        "wall_seconds": 0.12168087437748909
+      }
+    ],
+    "warm_median_ms": 72.585,
+    "exact_decimal": true
+  },
+  {
+    "name": "group_array_inline",
+    "sequence": 6,
+    "runs": [
+      {
+        "execution_ms": 78.95,
+        "wall_seconds": 0.12951070815324783
+      },
+      {
+        "execution_ms": 61.035,
+        "wall_seconds": 0.11086391564458609
+      },
+      {
+        "execution_ms": 70.311,
+        "wall_seconds": 0.11936279200017452
+      },
+      {
+        "execution_ms": 68.703,
+        "wall_seconds": 0.12293979153037071
+      }
+    ],
+    "warm_median_ms": 68.703,
+    "exact_decimal": true
+  },
+  {
+    "name": "means_lateral",
+    "sequence": 7,
+    "runs": [
+      {
+        "execution_ms": 58.374,
+        "wall_seconds": 0.16273287497460842
+      },
+      {
+        "execution_ms": 55.057,
+        "wall_seconds": 0.10003870911896229
+      },
+      {
+        "execution_ms": 55.347,
+        "wall_seconds": 0.09863454196602106
+      },
+      {
+        "execution_ms": 53.457,
+        "wall_seconds": 0.10036333464086056
+      }
+    ],
+    "warm_median_ms": 55.057,
+    "exact_decimal": true
+  },
+  {
+    "name": "window",
+    "sequence": 8,
+    "runs": [
+      {
+        "execution_ms": 64.046,
+        "wall_seconds": 0.1166118336841464
+      },
+      {
+        "execution_ms": 69.33,
+        "wall_seconds": 0.11790345795452595
+      },
+      {
+        "execution_ms": 62.702,
+        "wall_seconds": 0.11665033269673586
+      },
+      {
+        "execution_ms": 62.264,
+        "wall_seconds": 0.1210699575021863
+      }
+    ],
+    "warm_median_ms": 62.702,
+    "exact_decimal": true
+  }
+]

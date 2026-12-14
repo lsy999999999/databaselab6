@@ -1,0 +1,27 @@
+{
+  "case": "supplier_first_nojit_screen",
+  "started_at": "2026-12-08T23:52:58.379215+08:00",
+  "settings": {
+    "jit": "off"
+  },
+  "repeats": 1,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 2849.722,
+      "planning_ms": 1.788,
+      "wall_seconds": 2.899822457693517,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 3711.388,
+      "planning_ms": 1.455,
+      "wall_seconds": 3.7745270002633333,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 3711.388,
+  "completed_at": "2026-12-08T23:53:05.134686+08:00"
+}

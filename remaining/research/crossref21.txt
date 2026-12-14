@@ -1,0 +1,42 @@
+[
+  {
+    "title": [
+      "Query Optimization in OODBMS: Identifying Subquery for Complex Query Management"
+    ],
+    "DOI": "10.5121/csit.2014.4414",
+    "URL": "https://doi.org/10.5121/csit.2014.4414",
+    "abstract": null
+  },
+  {
+    "title": [
+      "Query Optimization in OODBMS: Identifying Subquery for Query Management"
+    ],
+    "DOI": "10.5121/ijdms.2014.6204",
+    "URL": "https://doi.org/10.5121/ijdms.2014.6204",
+    "abstract": null
+  },
+  {
+    "title": [
+      "Advanced Join Query Optimization Using Firefly and Reinforcement Learning Techniques on TPC-H Dataset"
+    ],
+    "DOI": "10.62441/nano-ntp.v20is14.57",
+    "URL": "https://doi.org/10.62441/nano-ntp.v20is14.57",
+    "abstract": null
+  },
+  {
+    "title": [
+      "Efficient Query Re-optimization with Judicious Subquery Selections"
+    ],
+    "DOI": "10.1145/3589330",
+    "URL": "https://doi.org/10.1145/3589330",
+    "abstract": "<jats:p>Query re-optimization is an adaptive query processing technique that re-invokes the optimizer at certain points in query execution. The goal is to dynamically correct the cardinality estimation errors using the statistics collected at runtime to adjust the query plan to improve the overall performance. We identify a key weakness in existing re-optimization algorithms: their subquery division and re-optimization trigger strategies rely heavily on the optimizer's initial plan, which can be far away from optimal. We, therefore, propose QuerySplit, a novel re-optimization algorithm that skips the potentially misleading global plan and instead generates subqueries directly from the logical plan as the basic re-optimization units. By developing a cost function that prioritizes the execution of less \"damaging\" subqueries, QuerySplit successfully postpones (sometimes avoids) the execution of complex large joins to maximize their probability of having smaller input sizes. We implemented QuerySplit in PostgreSQL and compared our solution against four state-of-the-art re-optimization algorithms using the Join Order Benchmark. Our experiments show that QuerySplit reduces the benchmark execution time by 35% compared to the second-best alternative. The performance gap between QuerySplit and an optimal optimizer is within 4%.</jats:p>"
+  },
+  {
+    "title": [
+      "Recursive axioms in deductive databases: The query/subquery approach"
+    ],
+    "DOI": "10.1016/0167-9236(86)90084-9",
+    "URL": "https://doi.org/10.1016/0167-9236(86)90084-9",
+    "abstract": null
+  }
+]

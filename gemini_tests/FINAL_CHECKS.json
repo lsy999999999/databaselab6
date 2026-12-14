@@ -1,0 +1,85 @@
+{
+  "q5": {
+    "best_score": 92.67,
+    "all_tests_terminal": true,
+    "attempts": [
+      {
+        "round": "1",
+        "task_id": "judge_G9ZZzIlny40NmCLL",
+        "score": 60.86,
+        "official_correctness": true,
+        "accepted_manifest_matches_saved": true
+      },
+      {
+        "round": "2",
+        "task_id": "judge_SFKHfYckfFD2Qn3g",
+        "score": 62.8,
+        "official_correctness": true,
+        "accepted_manifest_matches_saved": true
+      }
+    ],
+    "best_manifest_valid": true
+  },
+  "q17": {
+    "best_score": 93.79,
+    "all_tests_terminal": true,
+    "attempts": [
+      {
+        "round": "1",
+        "task_id": "judge_U8YvDznsQqnAdC6N",
+        "score": 93.79,
+        "official_correctness": true,
+        "accepted_manifest_matches_saved": true
+      },
+      {
+        "round": "2",
+        "task_id": "judge_TEcgmNhY9y2zyYbQ",
+        "score": 93.59,
+        "official_correctness": true,
+        "accepted_manifest_matches_saved": true
+      }
+    ],
+    "best_manifest_valid": true
+  },
+  "q21": {
+    "best_score": 98.22,
+    "all_tests_terminal": true,
+    "attempts": [
+      {
+        "round": "1",
+        "task_id": "judge_pnz6QP4r3jmBEHam",
+        "score": 98.22,
+        "official_correctness": true,
+        "accepted_manifest_matches_saved": true
+      },
+      {
+        "round": "2",
+        "task_id": "judge_0YNCs4_gLWHTh4OG",
+        "score": 97.19,
+        "official_correctness": true,
+        "accepted_manifest_matches_saved": true
+      }
+    ],
+    "best_manifest_valid": true
+  },
+  "q9": {
+    "best_score": 100.0,
+    "all_tests_terminal": true,
+    "attempts": [
+      {
+        "round": "1",
+        "task_id": "judge_sk2pgjA1p2GhWGWG",
+        "score": 100.0,
+        "official_correctness": true,
+        "accepted_manifest_matches_saved": true
+      }
+    ],
+    "best_manifest_valid": true
+  },
+  "current_local_query": "tpch_q9",
+  "q9_catalog_matches_best": true,
+  "q9_all_22_settings_match_best": true,
+  "q9_final_manifest_valid": true,
+  "verified_at": "2026-12-10T17:02:33.130678+08:00",
+  "total_score": 384.68
+}

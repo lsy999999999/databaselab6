@@ -1,0 +1,4 @@
+{"version" : "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit", "maintenance_workers" : "2", "shared_buffers" : "1GB", "jit" : "on", "workers" : "1"}
+CREATE INDEX idx_2024201568_q5_customer_nation ON public.customer USING btree (c_nationkey, c_custkey)
+CREATE INDEX idx_2024201568_q5_order_supplier ON public.lineitem USING btree (l_orderkey, l_suppkey)
+CREATE INDEX idx_2024201568_q5_orders_1994 ON public.orders USING btree (o_orderkey) INCLUDE (o_custkey) WHERE ((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))

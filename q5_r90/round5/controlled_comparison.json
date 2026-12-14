@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "only_manifest_difference": "shared_buffers64MBvs32MB",
+  "same_rewrite_indexes_statistics_and_other_settings": true,
+  "baseline128_other_fields_also_identical": true
+}

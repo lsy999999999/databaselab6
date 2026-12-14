@@ -1,0 +1,283 @@
+[
+  {
+    "depth": 0,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Total Cost": 76432.31
+  },
+  {
+    "depth": 1,
+    "Node Type": "Append",
+    "Parallel Aware": false,
+    "Plan Rows": 4,
+    "Plan Width": 32,
+    "Total Cost": 76432.29
+  },
+  {
+    "depth": 2,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Total Cost": 19137.88
+  },
+  {
+    "depth": 3,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Join Type": "Inner",
+    "Plan Rows": 472,
+    "Plan Width": 32,
+    "Total Cost": 19136.69
+  },
+  {
+    "depth": 4,
+    "Node Type": "Index Only Scan",
+    "Parallel Aware": false,
+    "Index Name": "idx_2024201568_q17_part_filter",
+    "Alias": "p",
+    "Plan Rows": 472,
+    "Plan Width": 4,
+    "Total Cost": 11.84,
+    "Index Cond": "(p.p_partkey < 500000)"
+  },
+  {
+    "depth": 4,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Total Cost": 40.51
+  },
+  {
+    "depth": 5,
+    "Node Type": "Subquery Scan",
+    "Parallel Aware": false,
+    "Alias": "t",
+    "Plan Rows": 11,
+    "Plan Width": 8,
+    "Total Cost": 40.47
+  },
+  {
+    "depth": 6,
+    "Node Type": "WindowAgg",
+    "Parallel Aware": false,
+    "Plan Rows": 34,
+    "Plan Width": 45,
+    "Total Cost": 39.96
+  },
+  {
+    "depth": 7,
+    "Node Type": "Index Scan",
+    "Parallel Aware": false,
+    "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+    "Alias": "l",
+    "Plan Rows": 34,
+    "Plan Width": 13,
+    "Total Cost": 39.53,
+    "Index Cond": "(l.l_partkey = p.p_partkey)"
+  },
+  {
+    "depth": 2,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Total Cost": 19179.61
+  },
+  {
+    "depth": 3,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Join Type": "Inner",
+    "Plan Rows": 473,
+    "Plan Width": 32,
+    "Total Cost": 19178.41
+  },
+  {
+    "depth": 4,
+    "Node Type": "Index Only Scan",
+    "Parallel Aware": false,
+    "Index Name": "idx_2024201568_q17_part_filter",
+    "Alias": "p_1",
+    "Plan Rows": 473,
+    "Plan Width": 4,
+    "Total Cost": 13.04,
+    "Index Cond": "((p_1.p_partkey >= 500000) AND (p_1.p_partkey < 1000000))"
+  },
+  {
+    "depth": 4,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Total Cost": 40.51
+  },
+  {
+    "depth": 5,
+    "Node Type": "Subquery Scan",
+    "Parallel Aware": false,
+    "Alias": "t_1",
+    "Plan Rows": 11,
+    "Plan Width": 8,
+    "Total Cost": 40.47
+  },
+  {
+    "depth": 6,
+    "Node Type": "WindowAgg",
+    "Parallel Aware": false,
+    "Plan Rows": 34,
+    "Plan Width": 45,
+    "Total Cost": 39.96
+  },
+  {
+    "depth": 7,
+    "Node Type": "Index Scan",
+    "Parallel Aware": false,
+    "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+    "Alias": "l_1",
+    "Plan Rows": 34,
+    "Plan Width": 13,
+    "Total Cost": 39.53,
+    "Index Cond": "(l_1.l_partkey = p_1.p_partkey)"
+  },
+  {
+    "depth": 2,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Total Cost": 18855.28
+  },
+  {
+    "depth": 3,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Join Type": "Inner",
+    "Plan Rows": 465,
+    "Plan Width": 32,
+    "Total Cost": 18854.1
+  },
+  {
+    "depth": 4,
+    "Node Type": "Index Only Scan",
+    "Parallel Aware": false,
+    "Index Name": "idx_2024201568_q17_part_filter",
+    "Alias": "p_2",
+    "Plan Rows": 465,
+    "Plan Width": 4,
+    "Total Cost": 12.88,
+    "Index Cond": "((p_2.p_partkey >= 1000000) AND (p_2.p_partkey < 1500000))"
+  },
+  {
+    "depth": 4,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Total Cost": 40.51
+  },
+  {
+    "depth": 5,
+    "Node Type": "Subquery Scan",
+    "Parallel Aware": false,
+    "Alias": "t_2",
+    "Plan Rows": 11,
+    "Plan Width": 8,
+    "Total Cost": 40.47
+  },
+  {
+    "depth": 6,
+    "Node Type": "WindowAgg",
+    "Parallel Aware": false,
+    "Plan Rows": 34,
+    "Plan Width": 45,
+    "Total Cost": 39.96
+  },
+  {
+    "depth": 7,
+    "Node Type": "Index Scan",
+    "Parallel Aware": false,
+    "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+    "Alias": "l_2",
+    "Plan Rows": 34,
+    "Plan Width": 13,
+    "Total Cost": 39.53,
+    "Index Cond": "(l_2.l_partkey = p_2.p_partkey)"
+  },
+  {
+    "depth": 2,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Total Cost": 19259.5
+  },
+  {
+    "depth": 3,
+    "Node Type": "Nested Loop",
+    "Parallel Aware": false,
+    "Join Type": "Inner",
+    "Plan Rows": 475,
+    "Plan Width": 32,
+    "Total Cost": 19258.3
+  },
+  {
+    "depth": 4,
+    "Node Type": "Index Only Scan",
+    "Parallel Aware": false,
+    "Index Name": "idx_2024201568_q17_part_filter",
+    "Alias": "p_3",
+    "Plan Rows": 475,
+    "Plan Width": 4,
+    "Total Cost": 11.89,
+    "Index Cond": "(p_3.p_partkey >= 1500000)"
+  },
+  {
+    "depth": 4,
+    "Node Type": "Aggregate",
+    "Parallel Aware": false,
+    "Partial Mode": "Simple",
+    "Plan Rows": 1,
+    "Plan Width": 32,
+    "Total Cost": 40.51
+  },
+  {
+    "depth": 5,
+    "Node Type": "Subquery Scan",
+    "Parallel Aware": false,
+    "Alias": "t_3",
+    "Plan Rows": 11,
+    "Plan Width": 8,
+    "Total Cost": 40.47
+  },
+  {
+    "depth": 6,
+    "Node Type": "WindowAgg",
+    "Parallel Aware": false,
+    "Plan Rows": 34,
+    "Plan Width": 45,
+    "Total Cost": 39.96
+  },
+  {
+    "depth": 7,
+    "Node Type": "Index Scan",
+    "Parallel Aware": false,
+    "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+    "Alias": "l_3",
+    "Plan Rows": 34,
+    "Plan Width": 13,
+    "Total Cost": 39.53,
+    "Index Cond": "(l_3.l_partkey = p_3.p_partkey)"
+  }
+]

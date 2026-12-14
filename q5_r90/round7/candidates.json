@@ -1,0 +1,32 @@
+{
+  "22": {
+    "name": "r7_dedup_keys",
+    "sql": "round7/dedup_keys.sql",
+    "config": "round6/buffers16.conf"
+  },
+  "23": {
+    "name": "r7_keys_nation_group",
+    "sql": "round7/dedup_keys_nation_group.sql",
+    "config": "round6/buffers16.conf"
+  },
+  "24": {
+    "name": "r7_keys_ordered",
+    "sql": "round7/dedup_keys_ordered.sql",
+    "config": "round6/buffers16.conf"
+  },
+  "25": {
+    "name": "r7_work8",
+    "sql": "round3/double_initarray.sql",
+    "config": "round7/work8.conf"
+  },
+  "26": {
+    "name": "r7_exact_line",
+    "sql": "round7/exact_line.sql",
+    "config": "round7/exact_line.conf"
+  },
+  "27": {
+    "name": "r7_exact_line_pk",
+    "sql": "round7/exact_line_pk.sql",
+    "config": "round7/exact_line.conf"
+  }
+}

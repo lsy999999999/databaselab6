@@ -1,0 +1,4 @@
+{
+  "query_id": "tpch_q5",
+  "sql": "SELECT n.n_name, SUM(li.l_extendedprice * (1 - li.l_discount)) AS revenue\nFROM region r\nJOIN nation n ON n.n_regionkey = r.r_regionkey\nJOIN customer c ON c.c_nationkey = n.n_nationkey\nJOIN orders o ON o.o_custkey = c.c_custkey\nJOIN lineitem k ON k.l_orderkey = o.o_orderkey\n  AND k.l_orderkey >= o.o_orderkey AND k.l_orderkey <= o.o_orderkey\nJOIN supplier s ON s.s_suppkey = k.l_suppkey AND s.s_nationkey = c.c_nationkey\nJOIN lineitem li ON li.l_orderkey = k.l_orderkey AND li.l_linenumber = k.l_linenumber\n  AND li.l_suppkey = k.l_suppkey\nWHERE r.r_name = 'ASIA'\n  AND o.o_orderdate >= DATE '1994-01-01'\n  AND o.o_orderdate < DATE '1995-01-01'\nGROUP BY n.n_name\nORDER BY revenue DESC;\n"
+}
