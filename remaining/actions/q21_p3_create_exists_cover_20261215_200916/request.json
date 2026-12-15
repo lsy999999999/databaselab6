@@ -1,0 +1,5 @@
+{
+  "query_id": "tpch_q21",
+  "action": "index",
+  "sql": "CREATE INDEX idx_2024201568_q21_exists_cover\nON lineitem (l_orderkey)\nINCLUDE (l_suppkey)"
+}

@@ -1,0 +1,5 @@
+{
+  "query_id": "tpch_q21",
+  "action": "index",
+  "sql": "DROP INDEX IF EXISTS idx_2024201568_q21_exists_cover"
+}
