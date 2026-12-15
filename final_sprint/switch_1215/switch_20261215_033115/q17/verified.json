@@ -1,0 +1,14 @@
+{
+  "cases": [
+    "standard",
+    "endpoints",
+    "empty",
+    "nullqty",
+    "nanqty"
+  ],
+  "full": "3295493.512857142857",
+  "used": [
+    "dbqo_baseline_lineitem_partkey_idx",
+    "idx_2024201568_q17_part_par"
+  ]
+}

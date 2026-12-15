@@ -1,0 +1,17 @@
+{
+  "cases": [
+    "part(p_partkey,p_brand,p_container) AS (VALUES(1,'Brand#23','MED BOX'),(2,'Brand#23','MED BOX'),(3,'Other','MED BOX'),(4,'Brand#23','MED BOX'),(-5,'Brand#23','MED BOX')),\nlineitem(l_orderkey,l_linenumber,l_partkey,l_quantity,l_extendedprice) AS (VALUES\n(10,1,1,1.00::numeric(15,2),10.00::numeric(15,2)),(11,1,1,9.00,100.00),\n(12,1,2,1.00,20.00),(13,1,2,10.00,200.00),(14,1,2,20.00,300.00),(15,1,2,1.00,30.00),\n(16,1,3,0.00,999.00),(17,1,-5,0.00,5.00),(18,1,-5,1.00,7.00),(19,1,-5,20.00,-10.00))",
+    "part(p_partkey,p_brand,p_container) AS (VALUES(1,'X','MED BOX'),(2,'X','MED BOX'),(3,'Other','MED BOX'),(4,'X','MED BOX'),(-5,'X','MED BOX')),\nlineitem(l_orderkey,l_linenumber,l_partkey,l_quantity,l_extendedprice) AS (VALUES\n(10,1,1,1.00::numeric(15,2),10.00::numeric(15,2)),(11,1,1,9.00,100.00),\n(12,1,2,1.00,20.00),(13,1,2,10.00,200.00),(14,1,2,20.00,300.00),(15,1,2,1.00,30.00),\n(16,1,3,0.00,999.00),(17,1,-5,0.00,5.00),(18,1,-5,1.00,7.00),(19,1,-5,20.00,-10.00))",
+    "part(p_partkey,p_brand,p_container) AS (VALUES(1,'Brand#23','MED BOX'),(2,'Brand#23','MED BOX'),(3,'Other','MED BOX'),(4,'Brand#23','MED BOX'),(-5,'Brand#23','MED BOX')),\nlineitem(l_orderkey,l_linenumber,l_partkey,l_quantity,l_extendedprice) AS (VALUES\n(10,1,1,1.00::numeric(15,2),10.00::numeric(15,2)),(11,1,1,9.00,100.00),\n(12,1,2,1.00,20.00),(13,1,2,10.00,200.00),(14,1,2,20.00,300.00),(15,1,2,1.00,30.00),\n(16,1,3,0.00,999.00),(17,1,-5,0.00,5.00),(18,1,-5,1.00,7.00),(19,1,-5,NULL::numeric,-10.00))",
+    "part(p_partkey,p_brand,p_container) AS (VALUES(1,'Brand#23','MED BOX'),(2,'Brand#23','MED BOX'),(3,'Other','MED BOX'),(4,'Brand#23','MED BOX'),(-5,'Brand#23','MED BOX')),\nlineitem(l_orderkey,l_linenumber,l_partkey,l_quantity,l_extendedprice) AS (VALUES\n(10,1,1,1.00::numeric(15,2),10.00::numeric(15,2)),(11,1,1,9.00,100.00),\n(12,1,2,1.00,20.00),(13,1,2,10.00,200.00),(14,1,2,20.00,300.00),(15,1,2,1.00,30.00),\n(16,1,3,0.00,999.00),(17,1,-5,0.00,5.00),(18,1,-5,1.00,7.00),(19,1,-5,'NaN'::numeric,-10.00))",
+    "part(p_partkey,p_brand,p_container) AS (VALUES(1,'Brand#23','MED BOX'),(2,'Brand#23','MED BOX'),(3,'Other','MED BOX'),(4,'Brand#23','MED BOX'),(-5,'Brand#23','MED BOX')),\nlineitem(l_orderkey,l_linenumber,l_partkey,l_quantity,l_extendedprice) AS (VALUES\n(10,1,1,1.00::numeric(15,2),10.00::numeric(15,2)),(11,1,1,9.00,100.00),\n(12,1,2,1.00,'NaN'::numeric),(13,1,2,10.00,200.00),(14,1,2,20.00,300.00),(15,1,2,1.00,30.00),\n(16,1,3,0.00,999.00),(17,1,-5,0.00,5.00),(18,1,-5,1.00,7.00),(19,1,-5,20.00,-10.00))",
+    "part(p_partkey,p_brand,p_container) AS (VALUES(1,'Brand#23','MED BOX'),(2,'Brand#23','MED BOX'),(3,'Other','MED BOX'),(4,'Brand#23','MED BOX'),(-5,'Brand#23','MED BOX')),\nlineitem(l_orderkey,l_linenumber,l_partkey,l_quantity,l_extendedprice) AS (VALUES\n(10,1,1,1.00::numeric(15,2),10.00::numeric(15,2)),(11,1,1,9.01,100.00),\n(12,1,2,1.00,20.00),(13,1,2,10.00,200.00),(14,1,2,20.00,300.00),(15,1,2,1.00,30.00),\n(16,1,3,0.00,999.00),(17,1,-5,0.00,5.00),(18,1,-5,1.00,7.00),(19,1,-5,20.00,-10.00))"
+  ],
+  "queries": [
+    "local_rows",
+    "once",
+    "flat_pairs",
+    "best"
+  ],
+  "passed": 24
+}

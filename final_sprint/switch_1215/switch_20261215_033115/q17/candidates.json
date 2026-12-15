@@ -1,0 +1,8 @@
+{
+  "1": {
+    "name": "local_rows_serial",
+    "sql": "candidate.sql",
+    "config": "settings.conf",
+    "catalog": "local_rows_serial_catalog.json"
+  }
+}

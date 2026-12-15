@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "source": "local-runner",
+  "query_id": "tpch_q5",
+  "sql": "DROP INDEX idx_2024201568_q21_finished",
+  "rows": [],
+  "message": "\u672c\u673a PostgreSQL \u8c03\u4f18\u52a8\u4f5c\u5df2\u6267\u884c\u3002",
+  "workspace": {
+    "student_id": "2024201568",
+    "container_name": "dbqo-pg-2024201568",
+    "database": "tpch_sf10",
+    "db_host": "127.0.0.1",
+    "db_port": 57971,
+    "engine": "postgresql",
+    "runner_username": "student",
+    "container_network": "dbqo_2024201568_net",
+    "data_volume": "dbqo_2024201568_pgdata",
+    "isolation_mode": "local-runner",
+    "local_runner_port": 17890,
+    "status": "running",
+    "provider": "local-runner",
+    "execution_available": true,
+    "image": "dbqo/postgres-tpch10:pg17.11-tpch-sf10-v1",
+    "resources": {
+      "cpus": "2",
+      "memory": "4g",
+      "memory_swap": "4g",
+      "shm": "512m"
+    }
+  }
+}

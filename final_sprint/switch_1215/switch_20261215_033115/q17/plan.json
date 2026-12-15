@@ -1,0 +1,139 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Aggregate",
+      "Strategy": "Plain",
+      "Partial Mode": "Simple",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 78239.28,
+      "Total Cost": 78239.29,
+      "Plan Rows": 1,
+      "Plan Width": 32,
+      "Plans": [
+        {
+          "Node Type": "Nested Loop",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Join Type": "Inner",
+          "Startup Cost": 41.73,
+          "Total Cost": 78234.57,
+          "Plan Rows": 1885,
+          "Plan Width": 32,
+          "Inner Unique": false,
+          "Plans": [
+            {
+              "Node Type": "Index Only Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "idx_2024201568_q17_part_par",
+              "Relation Name": "part",
+              "Alias": "p",
+              "Startup Cost": 0.28,
+              "Total Cost": 65.95,
+              "Plan Rows": 1885,
+              "Plan Width": 4
+            },
+            {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Simple",
+              "Parent Relationship": "Inner",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 41.45,
+              "Total Cost": 41.46,
+              "Plan Rows": 1,
+              "Plan Width": 32,
+              "Plans": [
+                {
+                  "Node Type": "Index Scan",
+                  "Parent Relationship": "InitPlan",
+                  "Subplan Name": "CTE items",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "dbqo_baseline_lineitem_partkey_idx",
+                  "Relation Name": "lineitem",
+                  "Alias": "lineitem",
+                  "Startup Cost": 0.44,
+                  "Total Cost": 39.53,
+                  "Plan Rows": 34,
+                  "Plan Width": 13,
+                  "Index Cond": "(l_partkey = p.p_partkey)"
+                },
+                {
+                  "Node Type": "Nested Loop",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Inner",
+                  "Startup Cost": 0.77,
+                  "Total Cost": 1.88,
+                  "Plan Rows": 11,
+                  "Plan Width": 18,
+                  "Inner Unique": false,
+                  "Join Filter": "(i.l_quantity < ((0.2 * avg(items.l_quantity))))",
+                  "Plans": [
+                    {
+                      "Node Type": "Aggregate",
+                      "Strategy": "Plain",
+                      "Partial Mode": "Simple",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 0.77,
+                      "Total Cost": 0.78,
+                      "Plan Rows": 1,
+                      "Plan Width": 32,
+                      "Plans": [
+                        {
+                          "Node Type": "CTE Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "CTE Name": "items",
+                          "Alias": "items",
+                          "Startup Cost": 0.0,
+                          "Total Cost": 0.68,
+                          "Plan Rows": 34,
+                          "Plan Width": 18
+                        }
+                      ]
+                    },
+                    {
+                      "Node Type": "CTE Scan",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "CTE Name": "items",
+                      "Alias": "i",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 0.68,
+                      "Plan Rows": 34,
+                      "Plan Width": 36
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Settings": {
+      "effective_cache_size": "3GB",
+      "jit": "off",
+      "max_parallel_workers": "2",
+      "max_parallel_workers_per_gather": "0",
+      "min_parallel_index_scan_size": "8kB",
+      "parallel_setup_cost": "0",
+      "parallel_tuple_cost": "0",
+      "random_page_cost": "1.1",
+      "work_mem": "32MB"
+    }
+  }
+]

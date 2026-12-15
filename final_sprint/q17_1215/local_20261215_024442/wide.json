@@ -1,0 +1,17 @@
+{
+  "shown": "768MB",
+  "actual": {
+    "effective_cache_size": "393216",
+    "jit": "off",
+    "maintenance_work_mem": "524288",
+    "max_parallel_workers": "2",
+    "max_parallel_workers_per_gather": "1",
+    "min_parallel_index_scan_size": "1",
+    "min_parallel_table_scan_size": "1024",
+    "parallel_setup_cost": "0",
+    "parallel_tuple_cost": "0",
+    "random_page_cost": "1.1",
+    "shared_buffers": "98304",
+    "work_mem": "32768"
+  }
+}

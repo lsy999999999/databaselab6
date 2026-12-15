@@ -1,0 +1,42 @@
+{
+  "case": "q5_hash",
+  "started_at": "2026-12-14T20:20:59.239858+08:00",
+  "settings": {
+    "enable_nestloop": "off",
+    "enable_mergejoin": "off"
+  },
+  "repeats": 3,
+  "runs": [
+    {
+      "phase": "first",
+      "execution_ms": 33037.408,
+      "planning_ms": 6.084,
+      "wall_seconds": 33.149249707348645,
+      "notices": ""
+    },
+    {
+      "phase": "warm_1",
+      "execution_ms": 28565.237,
+      "planning_ms": 19.867,
+      "wall_seconds": 28.789671417325735,
+      "notices": ""
+    },
+    {
+      "phase": "warm_2",
+      "execution_ms": 34757.13,
+      "planning_ms": 7.369,
+      "wall_seconds": 35.12638599984348,
+      "notices": ""
+    },
+    {
+      "phase": "warm_3",
+      "execution_ms": 27603.227,
+      "planning_ms": 14.486,
+      "wall_seconds": 27.810560290701687,
+      "notices": ""
+    }
+  ],
+  "method": "First execution kept separately; median uses subsequent executions only.",
+  "warm_median_ms": 28565.237,
+  "completed_at": "2026-12-14T20:23:04.245082+08:00"
+}

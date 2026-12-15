@@ -1,0 +1,72 @@
+{
+  "index": "286720",
+  "reference": "3295493.512857142857",
+  "local_rows": "3295493.512857142857",
+  "once": "3295493.512857142857",
+  "flat_pairs": "3295493.512857142857",
+  "best": "3295493.512857142857",
+  "plan_19_best": {
+    "ms": 83.26,
+    "reads": 0,
+    "hits": 67554,
+    "temp": 0,
+    "line_scans": [
+      2044
+    ],
+    "workers": [
+      1
+    ]
+  },
+  "plan_22_local_rows": {
+    "ms": 78.443,
+    "reads": 0,
+    "hits": 67553,
+    "temp": 0,
+    "line_scans": [
+      2044
+    ],
+    "workers": []
+  },
+  "plan_25_once": {
+    "ms": 79.063,
+    "reads": 0,
+    "hits": 67553,
+    "temp": 0,
+    "line_scans": [
+      2044
+    ],
+    "workers": []
+  },
+  "plan_28_flat_pairs": {
+    "ms": 101.748,
+    "reads": 0,
+    "hits": 67553,
+    "temp": 0,
+    "line_scans": [
+      2044
+    ],
+    "workers": []
+  },
+  "plan_31_best": {
+    "ms": 85.221,
+    "reads": 0,
+    "hits": 67553,
+    "temp": 0,
+    "line_scans": [
+      2044
+    ],
+    "workers": []
+  },
+  "plan_34_best": {
+    "ms": 215.135,
+    "reads": 0,
+    "hits": 67554,
+    "temp": 0,
+    "line_scans": [
+      2044
+    ],
+    "workers": [
+      1
+    ]
+  }
+}
